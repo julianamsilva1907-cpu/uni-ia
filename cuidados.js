@@ -40,7 +40,14 @@ box.innerHTML=`<svg id="care-svg" viewBox="0 0 1000 700" preserveAspectRatio="xM
 <div class="care-cap" id="care-cap"></div><div class="care-bar"><i id="care-bar"></i></div>`;
 document.body.appendChild(box);
 const svg=$('#care-svg');
-function fitView(){const tall=innerWidth/innerHeight<1.2;svg.setAttribute('viewBox',tall?'110 0 830 700':'0 0 1000 700');svg.setAttribute('preserveAspectRatio',tall?'xMidYMid meet':'xMidYMid slice')}
+/* a brincadeira inteira cabe entre os botoes de cima e a legenda de baixo, em qualquer tela */
+function fitView(){
+const W=innerWidth,H=innerHeight,top=H<520?64:88,bot=H<520?80:118;
+const [x0,w0]=W/H<1.2?[110,830]:[0,1000];
+const s=Math.min(W/w0,(H-top-bot)/700),vw=W/s,vh=H/s,extra=(H-top-bot)/s-700;
+svg.setAttribute('viewBox',`${x0+w0/2-vw/2} ${-top/s-extra/2} ${vw} ${vh}`);
+svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+}
 addEventListener('resize',fitView);fitView();
 let line='';
 function tell(t){line=t;$('#care-cap').textContent=t;return U.say(t)}

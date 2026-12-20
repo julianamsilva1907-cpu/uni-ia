@@ -38,5 +38,21 @@
 #stage.vid #pet{opacity:0}
 #pet.near~#univ{height:136%;bottom:-32%;z-index:3}
 #pet.dirty~#univ{filter:sepia(.18) brightness(.96)}
-#app.painting #univ{height:58%}
-@media (orientation:landscape){#app.painting #univ{left:80%;height:100%;bottom:0}}
+/* pintura: a Uni fica na coluna dela, sem passar por cima das ferramentas */
+@media (orientation:landscape){
+#app.painting #pet{left:50%;height:50%;bottom:4%}
+#app.painting #univ{left:50%;height:72%;bottom:-4%}
+.ps{grid-template-areas:"tl cv pal" "tl sub pal"}
+.ps .tl{grid-template-columns:repeat(3,clamp(52px,5.6vw,80px));grid-auto-rows:minmax(48px,1fr);align-content:stretch}
+.ps .tl .tb{font-size:clamp(24px,4.6vh,36px)}
+.ps .tl .tb small{font-size:12px}
+.ps .pal{grid-template-columns:repeat(2,clamp(40px,4vw,56px));grid-auto-rows:clamp(40px,8vh,56px)}
+}
+@media (orientation:portrait){#app.painting #univ{left:80%;height:118%;bottom:-12%}}
+@media (max-height:520px){.care-cap{font-size:17px;padding:8px 18px;bottom:26px}.care-top button{width:46px;height:46px}.care-steps{font-size:20px}.care-steps span{width:34px;height:34px}}
+/* dormindo: deitada na cama */
+#stage.vid.night #univ{content:url(uni/cama.webp);height:auto;width:min(92%,135vh);left:50%;bottom:-2%}
+#stage.vid.night .zzz{left:auto;right:12%;top:22%}
+#stage.vid.night #univ{transform-origin:50% 100%;animation:respira 4.2s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.018)}}
+@media (orientation:portrait) and (min-width:700px){.ps .tl .tb{width:68px;height:68px;font-size:31px}.ps .tl .tb small{font-size:11px}.ps .pal .sw-b{width:48px;height:48px}.ps .pal{grid-auto-rows:48px}}
