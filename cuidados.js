@@ -235,7 +235,7 @@ else if(k==='clean')need={k,ic:'🛁',say:"I'm dirty! Can you give me a bath?",g
 else if(k==='energy')need={k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep()};
 else need={k,ic:'🎈',say:"I'm bored. Let's play!",go:()=>U.go('play')};
 want.innerHTML=`<span>${need.ic}</span>`;want.hidden=U.tab()==='paint';
-if(Date.now()-asked>25000&&!cur&&$('#splash').style.display==='none'&&!$('#micarea')){asked=Date.now();U.say(need.say)}
+if(Date.now()-asked>25000&&!cur&&!document.querySelector('#jogo.on')&&$('#splash').style.display==='none'&&!$('#micarea')){asked=Date.now();U.say(need.say)}
 }
 want.onclick=async()=>{if(!need)return;const n=need;await U.say(n.say);n.go()};
 setInterval(check,3000);

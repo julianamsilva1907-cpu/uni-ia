@@ -1,0 +1,28 @@
+/* Voz gravada da Uni. Se alguma frase não tiver gravação, o app usa a voz do aparelho. */
+(()=>{
+const NUM='zero one two three four five six seven eight nine ten'.split(' ');
+const chave=s=>(s.toLowerCase().replace(/’/g,"'").match(/[a-z0-9']+/g)||[]).map(t=>/^\d+$/.test(t)&&+t<=10?NUM[+t]:t).join(' ');
+const buffers={};let man=null,ctx=null,fontes=[],vez=0;
+const carregando=fetch('voz/manifesto.json').then(r=>r.json()).then(m=>{man=m}).catch(()=>{});
+const AC=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+const abrir=nome=>buffers[nome]||(buffers[nome]=fetch(`voz/${nome}.mp3`).then(r=>r.arrayBuffer()).then(a=>AC().decodeAudioData(a)).catch(e=>{delete buffers[nome];throw e}));
+document.addEventListener('pointerdown',()=>{AC().resume();carregando.then(()=>man&&new Set(Object.values(man).map(v=>v[0])).forEach(n=>abrir(n).catch(()=>{})))},{once:true,capture:true});
+function partes(texto,kid){
+if(!man)return null;
+if(kid)texto=texto.split(kid).join('friend');
+const fr=(texto.match(/[^.!?]+[.!?]*/g)||[]).map(chave).filter(f=>f&&f!=='zzz');
+return fr.length&&fr.every(f=>man[f])?fr.map(f=>man[f]):null;
+}
+function parar(){vez++;fontes.forEach(f=>{try{f.stop()}catch(e){}});fontes=[]}
+async function tocar(lista,velocidade){
+parar();const id=vez;const c=AC();await c.resume();
+const bufs=await Promise.all(lista.map(p=>abrir(p[0])));
+if(id!==vez)return;
+let t=c.currentTime+.02;
+const fins=lista.map((p,i)=>{const s=c.createBufferSource();s.buffer=bufs[i];s.playbackRate.value=velocidade;s.connect(c.destination);
+const dur=p[2]-p[1];s.start(t,p[1],dur);t+=dur/velocidade+.12;fontes.push(s);
+return new Promise(r=>s.onended=r)});
+await fins[fins.length-1];
+}
+window.Voz={partes,tocar,parar,pronto:carregando};
+})();

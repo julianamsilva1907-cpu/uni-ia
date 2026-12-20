@@ -301,6 +301,7 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <link rel="stylesheet" href="cuidados.css">
 <style>.pk-tabs{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:2;background:#fff;padding:6px 0}.pk-tab{padding:10px 16px;border-radius:99px;background:#f0ecff;font-weight:700;font-size:16px}.pk-tab.on{background:var(--violet);color:#fff}.pk img{width:100%;aspect-ratio:4/3;display:block;background:#fff;border-radius:10px}</style>
 <script src="desenhos.js"></script>
+<link rel="stylesheet" href="jogos.css">
 </head>
 <body>
 <div id="scene" aria-hidden="true">
@@ -472,6 +473,14 @@ if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 const pet=$('#pet');
 function setTalking(v){pet.classList.toggle('talk',v)}
 function speak(text,o={}){
+window.Voz&&Voz.parar();
+const gravado=S.sound&&!o.kid&&window.Voz&&Voz.partes(text,S.kid);
+if(gravado){
+try{speechSynthesis.cancel()}catch(e){}
+setTalking(true);
+const limite=gravado.reduce((n,p)=>n+p[2]-p[1],0)*1500+2500;
+return Promise.race([Voz.tocar(gravado,Math.max(.75,Math.min(1.3,(o.pitch||1.35)/1.35))),new Promise(r=>setTimeout(r,limite))]).catch(()=>{}).then(()=>setTalking(false));
+}
 return new Promise(res=>{
 const ms=Math.min(6000,1200+text.length*95);
 if(!S.sound||!hasTTS){setTimeout(res,Math.min(2200,500+text.length*45));return}
@@ -576,7 +585,7 @@ const TOPICS=[
 {em:'☀️',t:"It's sunny.",r:"Sunny! Let's play outside!"},
 {em:'🌧️',t:"It's rainy.",r:"Rainy! Splash, splash! Take an umbrella."},
 {em:'☁️',t:"It's cloudy.",r:"Cloudy! The sky is gray."}]},
-{q:"What animal do you like?",o:[['cat','🐱'],['dog','🐶'],['horse','🐴'],['bunny','🐰'],['fish','🐟']].map(([n,e])=>({em:e,t:"I like "+(n==='bunny'?'bunnies':n+'s')+".",r:"Me too! "+(n==='bunny'?'Bunnies':n[0].toUpperCase()+n.slice(1)+'s')+" are great!"}))}
+{q:"What animal do you like?",o:[['cat','🐱'],['dog','🐶'],['horse','🐴'],['bunny','🐰'],['fish','🐟']].map(([n,e])=>({em:e,t:"I like "+(n==='bunny'?'bunnies':n==='fish'?'fish':n+'s')+".",r:"Me too! "+(n==='bunny'?'Bunnies':n==='fish'?'Fish':n[0].toUpperCase()+n.slice(1)+'s')+" are great!"}))}
 ];
 let order=[],oi=0,topic=null;
 function nextTopic(){if(oi>=order.length){order=shuffle(TOPICS.map((_,i)=>i));oi=0;if(topic)order=order.filter(i=>TOPICS[i]!==topic).concat([])}topic=TOPICS[order[oi++]]}
@@ -600,7 +609,7 @@ panel.insertAdjacentHTML('beforeend',`<div style="text-align:center"><button cla
 A.more=()=>go('talk');
 const FOODS=[
 {e:'🍎',n:'apple',c:'red',v:18},{e:'🍌',n:'banana',c:'yellow',v:18},{e:'🥕',n:'carrot',c:'orange',v:18},
-{e:'🍓',n:'strawberry',c:'red',v:16},{e:'🥦',n:'broccoli',c:'green',v:20},{e:'🥛',n:'milk',c:'white',v:16,none:1},
+{e:'🍓',n:'strawberry',c:'red',v:16},{e:'🥦',n:'broccoli',c:'green',v:20,none:1},{e:'🥛',n:'milk',c:'white',v:16,none:1},
 {e:'🍞',n:'bread',c:'brown',v:18,none:1},{e:'🧀',n:'cheese',c:'yellow',v:16,none:1},{e:'🥚',n:'egg',c:'white',v:16},
 {e:'💧',n:'water',c:'cold',v:8,none:1,adj:1},{e:'🍰',n:'cake',c:'sweet',v:10,treat:1},{e:'🍕',n:'pizza',c:'hot',v:16,none:1,adj:1}
 ];
@@ -746,13 +755,13 @@ if(!silent){say("Good morning, {kid}! I feel great!");addStar(1);anim('jump',180
 }
 A.wake=async()=>{wakeUp();await wait(2500);go('daily')};
 R.play=()=>{
+const card=(k,v)=>{const s=window.Jogos?Jogos.total(k):0;return `<button class="item" data-a="jg" data-v="${k}"><span class="em">${v.ic}</span>${v.nome}<small style="opacity:.55">${s}/${v.n} ⭐</small></button>`};
 panel.innerHTML=`<div class="card"><p class="hint">Let's play! 🎉</p><div class="grid">
-<button class="item" data-a="game" data-v="colors"><span class="em">🎈</span>Colors</button>
-<button class="item" data-a="game" data-v="count"><span class="em">🔢</span>Counting</button>
-<button class="item" data-a="game" data-v="animals"><span class="em">🐶</span>Animals</button>
+${window.Jogos?Object.entries(Jogos.lista).map(([k,v])=>card(k,v)).join(''):''}
 <button class="item" data-a="dance"><span class="em">💃</span>Dance!</button></div></div>`;
 say("Let's play! Which game do you want?");
 };
+A.jg=(b,k)=>{++flow;Jogos.abrir(k)};
 A.dance=async()=>{
 const id=++flow;bump({fun:25});anim('dance',7000);
 await say("Let's dance! Clap your hands!");if(id!==flow)return;
@@ -762,40 +771,6 @@ await say("Great dancing, {kid}!");if(id!==flow)return;addStar(1);
 const ANIMALS=[['cat','🐱'],['dog','🐶'],['cow','🐮'],['pig','🐷'],['duck','🦆'],['lion','🦁'],['frog','🐸'],['fish','🐟'],['horse','🐴'],['monkey','🐵'],['rabbit','🐰'],['elephant','🐘']];
 const THINGS=[['apple','apples','🍎'],['star','stars','⭐'],['duck','ducks','🦆'],['ball','balls','⚽'],['flower','flowers','🌸'],['fish','fish','🐟']];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-function makeQ(kind){
-if(kind==='colors'){
-const c=shuffle(COLORS).slice(0,4),tg=rnd(c);
-return {prompt:`Tap the ${tg[0]} balloon!`,show:'',opts:c.map(x=>({html:`<div class="balloon" style="background:${x[1]}"></div>`,ok:x===tg,wrong:`That is ${x[0]}. Try again!`,right:`Great! ${cap(x[0])}! The balloon is ${x[0]}!`}))};
-}
-if(kind==='count'){
-const th=rnd(THINGS),n=1+Math.floor(Math.random()*6);
-let ns=new Set([n]);while(ns.size<3)ns.add(1+Math.floor(Math.random()*6));
-const nm=n===1?th[0]:th[1];
-return {prompt:`How many ${th[1]}?`,show:th[2].repeat(n),opts:shuffle([...ns]).map(x=>({html:String(x),num:1,ok:x===n,wrong:`That is ${NUM[x-1]}. Let's count again!`,right:`Yes! ${cap(NUM[n-1])} ${nm}!`}))};
-}
-const a=shuffle(ANIMALS).slice(0,4),tg=rnd(a);
-return {prompt:`Where is the ${tg[0]}?`,show:'',opts:a.map(x=>({html:x[1],ok:x===tg,wrong:`That is ${art(x[0])} ${x[0]}. Try again!`,right:`Yes! ${cap(art(x[0]))} ${x[0]}!`}))};
-}
-A.game=(b,kind)=>{
-const id=++flow;let round=0,score=0;
-const next=()=>{
-if(id!==flow)return;
-if(round>=5){
-panel.innerHTML=`<div class="card center"><div class="big">🏆</div><p class="prompt" style="justify-content:center">You did it!</p><button class="btn" data-a="game" data-v="${kind}">Play again</button><button class="btn alt" data-a="backp">Back</button></div>`;
-bump({fun:20});addStar(2);anim('dance',4000);say("You did it, {kid}! Great job! Hooray!");return;
-}
-round++;const q=makeQ(kind);
-panel.innerHTML=`<button class="back" data-a="backp">Back</button><div class="card"><p class="prompt"><span style="flex:1">${q.prompt}</span><button data-a="hear" aria-label="Listen">${svgI(SPK)}</button></p><div class="hint">Round ${round} of 5</div><div class="rowemoji">${q.show}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt ${o.num?'num':''}" data-a="pick" data-v="${i}">${o.html}</button>`).join('')}</div></div>`;
-A.hear=()=>speak(q.prompt);
-A.pick=async(bt,i)=>{
-const o=q.opts[i];
-if(o.ok){panel.querySelectorAll('.opt').forEach(x=>x.disabled=true);score++;chime(true);burst(6);anim('jump',1500);await say(o.right);await wait(500);next()}
-else{chime(false);bt.classList.add('bad');setTimeout(()=>bt.classList.remove('bad'),450);say(o.wrong)}
-};
-say(q.prompt);
-};
-next();
-};
 A.backp=()=>go('play');
 let hold=null;
 const gear=$('#gear');
@@ -1343,7 +1318,7 @@ bump({hunger:-1.5,fun:-1.2,clean:-0.8,energy:-0.8});
 let idleT=0;
 setInterval(()=>{
 if($('#splash').style.display!=='none'&&getComputedStyle($('#splash')).display!=='none')return;
-if(sleeping||pet.classList.contains('talk'))return;
+if(sleeping||pet.classList.contains('talk')||document.querySelector('#jogo.on'))return;
 if(++idleT<4)return;idleT=0;
 if(S.hunger<30)say("I'm hungry! Can I have some food?");
 else if(S.clean<30)say("I want a bath, please!");
@@ -1376,10 +1351,12 @@ f.append(s.slice(i));t.replaceWith(f);
 }
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.isConnected)upgrade(n)}).observe(document.body,{childList:true,subtree:true});
 upgrade(document.body);
-window.U={say,bump,addStar,chime,anim,go,sleep,S:()=>S,tab:()=>tab};
+window.U={words:()=>WORDS,say,bump,addStar,chime,anim,go,sleep,S:()=>S,tab:()=>tab};
 })();
 </script>
+<script src="voz.js"></script>
 <script src="cuidados.js"></script>
+<script src="jogos.js"></script>
 <script src="uni-video.js"></script>
 </body>
 </html>
