@@ -303,6 +303,7 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <script src="desenhos.js"></script>
 <link rel="stylesheet" href="jogos.css">
 <link rel="stylesheet" href="aprender.css">
+<link rel="stylesheet" href="danca.css">
 </head>
 <body>
 <div id="scene" aria-hidden="true">
@@ -768,12 +769,7 @@ ${window.Jogos?Object.entries(Jogos.lista).map(([k,v])=>card(k,v)).join(''):''}
 say("Let's play! Which game do you want?");
 };
 A.jg=(b,k)=>{++flow;Jogos.abrir(k)};
-A.dance=async()=>{
-const id=++flow;bump({fun:25});anim('dance',7000);
-await say("Let's dance! Clap your hands!");if(id!==flow)return;
-await say("Stomp your feet! Turn around!");if(id!==flow)return;
-await say("Great dancing, {kid}!");if(id!==flow)return;addStar(1);
-};
+A.dance=()=>{++flow;Danca.abrir()};
 const ANIMALS=[['cat','🐱'],['dog','🐶'],['cow','🐮'],['pig','🐷'],['duck','🦆'],['lion','🦁'],['frog','🐸'],['fish','🐟'],['horse','🐴'],['monkey','🐵'],['rabbit','🐰'],['elephant','🐘']];
 const THINGS=[['apple','apples','🍎'],['star','stars','⭐'],['duck','ducks','🦆'],['ball','balls','⚽'],['flower','flowers','🌸'],['fish','fish','🐟']];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -1365,6 +1361,7 @@ window.U={words:()=>WORDS,save:()=>save(),say,bump,addStar,chime,anim,go,sleep,S
 <script src="cuidados.js"></script>
 <script src="jogos.js"></script>
 <script src="aprender.js"></script>
+<script src="danca.js"></script>
 <script src="uni-video.js"></script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+#danca{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;gap:10px;padding:14px;background:radial-gradient(circle at 50% 10%,#7b4fd6,#1d1647 75%) center/cover;color:#fff;overflow:hidden}
+#danca.on{display:flex}
+#danca button{font-family:inherit;cursor:pointer;border:0}
+#danca em{font-style:normal}
+.dc-volta{position:absolute;left:14px;top:14px;width:54px;height:54px;border-radius:50%;background:#fff;color:#2b2150;font-size:24px;z-index:3}
+#danca h2{margin:8px 0 4px;font-size:30px}
+.dc-lista{flex:1;min-height:0;width:min(1100px,100%);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;padding-top:6px}
+#danca .dc-musica{position:relative;border-radius:26px;background:center/cover;border:5px solid #fff;color:#fff;box-shadow:0 12px 26px #0006;min-height:130px}
+.dc-musica em{position:absolute;left:12px;top:8px;font-size:40px}
+.dc-musica b{position:absolute;left:0;right:0;bottom:0;padding:24px 8px 10px;font-size:22px;background:linear-gradient(#0000,#000b);border-radius:0 0 20px 20px}
+.dc-musica i{font-style:normal;position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:#ff4f9a;display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 7px #fff8}
+.dc-barra{width:min(520px,50%);height:14px;margin-top:20px;border-radius:9px;background:#0006;overflow:hidden}
+.dc-barra i{display:block;height:100%;width:0;background:#ffe66d}
+.dc-estrelas{position:absolute;right:14px;top:18px;background:#0008;border-radius:99px;padding:8px 18px;font-size:24px}
+.dc-frase{display:flex;align-items:center;gap:12px;background:#fff;color:#2b2150;border-radius:99px;padding:10px 26px;font-weight:800;font-size:clamp(20px,3.4vw,34px);box-shadow:0 8px 20px #0005;z-index:2;text-align:center}
+.dc-frase em{font-size:1.4em}
+.dc-frase.pop{animation:dc-pop .45s}
+.dc-uni{flex:1;min-height:0;width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 12px #0006);transform:scale(1.35);transform-origin:50% 100%;pointer-events:none}
+#danca .dc-botao{position:absolute;right:4%;bottom:5%;width:128px;height:128px;border-radius:50%;background:linear-gradient(135deg,#ff5fa8,#7657ff);font-size:64px;box-shadow:0 0 0 10px #fff7;animation:dc-bate 1s ease-in-out infinite;z-index:3}
+#danca .dc-botao.bate{animation:dc-pop .3s}
+.dc-voa{position:absolute;bottom:22%;font-size:52px;animation:dc-voa 1.1s ease-out forwards;pointer-events:none;z-index:4}
+.dc-fim{display:flex;gap:18px;align-items:center}
+#danca .dc-fim button{width:84px;height:84px;border-radius:50%;background:#fff;font-size:38px}
+#danca .dc-fim .grande{width:110px;height:110px;background:#2fbf71;font-size:52px}
+.dc-botao em img,.dc-fim img{width:64px;height:64px}
+.dc-frase em img{width:1em;height:1em}
+.dc-musica em img{width:40px;height:40px}
+@keyframes dc-pop{40%{transform:scale(1.18)}}
+@keyframes dc-bate{50%{transform:scale(1.08)}}
+@keyframes dc-voa{to{transform:translateY(-55vh) rotate(40deg);opacity:0}}
+@media (orientation:portrait){.dc-lista{grid-template-columns:repeat(2,1fr)}.dc-barra{margin-top:66px}#danca .dc-botao{bottom:3%}.dc-uni{transform:none}}
