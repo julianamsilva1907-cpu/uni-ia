@@ -1,0 +1,69 @@
+.au-hero{position:relative;display:block;border-radius:24px;overflow:hidden;cursor:pointer;margin-bottom:12px;box-shadow:0 10px 26px #0003}
+.au-hero>img{display:block;width:100%;height:min(30vh,260px);object-fit:cover}
+.au-hero b{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-size:20px;background:linear-gradient(#0000,#000a)}
+.au-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:#7657ff;color:#fff;display:grid;place-items:center;font-size:38px;box-shadow:0 0 0 8px #fff9;animation:au-pulsa 1.3s infinite}
+.au-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.au-card{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;background:#eee;aspect-ratio:4/3;cursor:pointer}
+.au-card>img{width:100%;height:100%;object-fit:cover;display:block}
+.au-card span{position:absolute;right:4px;bottom:4px;background:#fffd;border-radius:99px;padding:2px 8px;font-size:13px}
+.au-card:disabled>img{filter:grayscale(1) blur(2px);opacity:.55}
+.au-card.vez{outline:4px solid #7657ff;animation:au-pulsa 1.3s infinite}
+
+#aula{position:fixed;inset:0;z-index:60;display:none;grid-template:"top top" auto "meio lado" 1fr/1fr min(300px,28vw);gap:12px;padding:14px;background:radial-gradient(circle at 30% 20%,#5b3fb8,#1d1647 70%);color:#fff;font-family:inherit}
+#aula.on{display:grid}
+#aula button{font-family:inherit;cursor:pointer;border:0}
+#aula em{font-style:normal}
+.au-top{grid-area:top;display:flex;align-items:center;justify-content:space-between}
+.au-volta,.au-ouvir{width:54px;height:54px;border-radius:50%;background:#fff;color:#2b2150;font-size:24px}
+.au-passos{display:flex;gap:10px}
+.au-passos i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;font-size:22px;opacity:.55}
+.au-passos i.on{background:#fff;opacity:1;transform:scale(1.15)}
+.au-passos i.ok{background:#2fbf71;opacity:1}
+.au-meio{grid-area:meio;min-height:0;min-width:0;container-type:size;display:grid;place-items:center}
+.au-cena{position:relative;width:min(100cqw,133.33cqh);aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #0008;border:5px solid #fff}
+.au-foto{width:100%;height:100%;object-fit:cover;display:block}
+.au-foto.viva{animation:au-viva 1.6s ease-in-out infinite alternate}
+.au-foto.cine{animation:au-cine 12s ease-in-out forwards}
+.au-pontos{position:absolute;inset:0;pointer-events:none}
+#aula .au-ponto{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#ffffff33;border:5px solid #fff;pointer-events:auto;font-size:40px;padding:0}
+#aula .au-ponto.brilha{animation:au-pulsa 1s infinite;box-shadow:0 0 30px 8px #ffe66d}
+#aula .au-ponto.achado,#aula .au-ponto.certo{background:#fffd;animation:au-pop .4s}
+.au-lado{grid-area:lado;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;min-height:0;text-align:center}
+.au-uni{flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:bottom}
+.au-uni.fala{animation:au-fala .5s ease-in-out infinite alternate}
+.au-uni.quieta{opacity:.5}
+.au-frase{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:30px}
+.au-frase span{display:flex;flex-direction:column;align-items:center;background:#fff;color:#2b2150;border-radius:14px;padding:6px 10px;font-weight:700;font-size:16px;opacity:.55;transition:.3s}
+.au-frase span em{font-size:30px}
+.au-frase span.lido{opacity:1;transform:translateY(-3px)}
+.au-acao{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;min-height:150px;align-content:center}
+.au-acao p{width:100%;margin:2px 0 0;font-weight:700;font-size:18px}
+#aula .au-mic{position:relative;width:118px;height:118px;border-radius:50%;background:linear-gradient(135deg,#ff5fa8,#7657ff);color:#fff;font-size:56px;display:grid;place-items:center;box-shadow:0 0 0 9px #ffffff40}
+.au-mic b{position:absolute;right:-18px;bottom:-14px;font-size:44px;animation:au-mao .9s ease-in-out infinite alternate}
+#aula .au-mic.ouvindo{background:#e5484d;animation:au-pulsa .9s infinite}
+.au-mic.toca{animation:au-fala .4s ease-in-out infinite alternate}
+.au-ondas{display:flex;align-items:center;gap:5px;height:44px;width:100%;justify-content:center}
+.au-ondas i{width:8px;height:12%;border-radius:8px;background:#ffe66d;transition:height .08s}
+#aula .au-grande{width:104px;height:104px;border-radius:50%;background:#2fbf71;font-size:50px}
+#aula .au-op{min-width:84px;padding:10px;border-radius:18px;background:#fff;color:#2b2150;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center}
+.au-op em{font-size:36px}
+#aula .au-op.ok{background:#b7f5d0;animation:au-pop .4s}
+#aula .au-op.nao{opacity:.35}
+#aula .pulsa{animation:au-pulsa 1.2s infinite}
+.au-estrelas{width:100%;font-size:38px;animation:au-pop .6s}
+.au-estrelas img{width:1.2em;height:1.2em}
+.au-card span img{width:14px;height:14px;vertical-align:middle}
+.au-frase em img{width:34px;height:34px}
+.au-op em img,.au-grande em img{width:44px;height:44px}
+.au-mic em img{width:60px;height:60px}
+@keyframes au-pulsa{50%{transform:scale(1.09)}}
+@keyframes au-pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}}
+@keyframes au-fala{to{transform:translateY(-7px) scale(1.02)}}
+@keyframes au-mao{to{transform:translate(-8px,-8px)}}
+@keyframes au-viva{to{transform:scale(1.05) rotate(.6deg)}}
+@keyframes au-cine{0%{transform:scale(1)}50%{transform:scale(1.14) translate(2%,1%)}100%{transform:scale(1.04)}}
+@media (orientation:portrait){
+#aula{grid-template:"top" auto "meio" 1fr "lado" auto/1fr}
+.au-uni{display:none}
+.au-acao{min-height:200px}
+}

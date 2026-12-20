@@ -302,6 +302,7 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <style>.pk-tabs{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:2;background:#fff;padding:6px 0}.pk-tab{padding:10px 16px;border-radius:99px;background:#f0ecff;font-weight:700;font-size:16px}.pk-tab.on{background:var(--violet);color:#fff}.pk img{width:100%;aspect-ratio:4/3;display:block;background:#fff;border-radius:10px}</style>
 <script src="desenhos.js"></script>
 <link rel="stylesheet" href="jogos.css">
+<link rel="stylesheet" href="aprender.css">
 </head>
 <body>
 <div id="scene" aria-hidden="true">
@@ -641,19 +642,22 @@ touch(f.n);const k='eat-'+f.n; if(!S.seen[k]){S.seen[k]=1;addStar(1)}
 R.eat.keep=1; panel.querySelectorAll('button').forEach(x=>x.disabled=false);
 };
 /* ===== camarim ===== */
-const POS={"v0":[[96,292,244,236]],"v1":[[96,292,244,236]],"v2":[[96,292,244,236]],"v3":[[96,292,244,236]],"v4":[[96,292,244,236]],"v5":[[96,292,244,236]],"h0":[[174,57,94,75]],"h1":[[164,58,112,78]],"h2":[[132,72,176,99]],"h3":[[248,68,96,87]],"h4":[[106,23,84,119]],"h5":[[65,48,150,116]],"g0":[[134,153,176,72]],"g1":[[134,148,176,81]],"g2":[[134,153,176,72]],"g3":[[134,158,176,62]],"g4":[[134,152,176,73]],"g5":[[134,148,176,82]],"a0":[[8,156,420,368]],"a1":[[8,156,420,367]],"a2":[[176,284,86,82]],"a3":[[176,284,86,95]],"a4":[[321,275,62,163]],"a5":[[51,386,82,93]],"s0":[[96,503,90,142],[228,503,90,142]],"s1":[[96,502,90,143],[228,502,90,143]],"s2":[[96,508,90,137],[228,509,90,136]],"s3":[[96,518,90,127],[228,518,90,127]],"s4":[[96,505,90,140],[228,504,90,141]],"s5":[[96,481,90,164],[228,482,90,163]]};
+const POS={"v0":[[49,219,341,418]],"v1":[[78,218,293,419]],"v2":[[49,217,341,418]],"v3":[[49,217,341,420]],"v4":[[51,218,337,419]],"v5":[[48,220,336,417]],"h0":[[136,9,157,169]],"h1":[[135,11,159,168]],"h2":[[66,39,279,205]],"h3":[[230,36,134,157]],"h4":[[231,0,70,116]],"h5":[[22,22,365,176]],"g0":[[116,145,207,95]],"g1":[[112,138,206,97]],"g2":[[64,73,255,167]],"g3":[[109,73,237,250]],"g4":[[134,152,176,73]],"g5":[[118,141,202,103]],"a0":[[8,156,420,368]],"a1":[[8,156,420,367]],"a2":[[176,284,86,82]],"a3":[[176,284,86,95]],"a4":[[321,275,62,163]],"a5":[[51,386,82,93]],"s0":[[96,503,90,142],[228,503,90,142]],"s1":[[96,502,90,143],[228,502,90,143]],"s2":[[96,508,90,137],[228,509,90,136]],"s3":[[96,518,90,127],[228,518,90,127]],"s4":[[96,505,90,140],[228,504,90,141]],"s5":[[96,481,90,164],[228,482,90,163]],"t0":[[22,297,344,165]],"t1":[[76,294,288,151]],"t2":[[102,291,228,151]],"t3":[[82,261,274,167]],"t4":[[97,296,240,137]],"q0":[[94,368,242,175]],"q1":[[48,376,334,205]],"q2":[[104,376,210,238]],"q3":[[113,378,190,212]],"q4":[[115,379,193,168]],"q5":[[111,384,199,156]],"j0":[[75,295,285,320]],"j1":[[72,289,288,348]],"j2":[[99,306,228,249]],"j3":[[105,292,210,314]],"z0":[[132,141,184,97]]};
 const ids=(p,n)=>Array.from({length:n},(_,i)=>p+i);
 const NOME={v0:'A pink princess dress',v1:'A yellow flower dress',v2:'A blue snow dress',v3:'A rainbow dress',v4:'A starry night dress',v5:'A red polka dot dress',
 h0:'A golden crown',h1:'A pink tiara',h2:'Flowers in my hair',h3:'A big pink bow',h4:'A party hat',h5:'A sun hat',
 g0:'Heart glasses',g1:'Star glasses',g2:'Purple glasses',g3:'Blue glasses',g4:'Rainbow glasses',g5:'Flower glasses',
 s0:'Pink ballet shoes',s1:'Purple boots',s2:'White sneakers',s3:'Red shoes',s4:'Golden shoes',s5:'Yellow rain boots',
 a0:'Fairy wings',a1:'Butterfly wings',a2:'A pearl necklace',a3:'A heart necklace',a4:'A magic wand',a5:'A little bag',
+t0:'A white T-shirt with a heart',t1:'A lilac blouse',t2:'A striped T-shirt',t3:'A yellow hoodie',t4:'A flower blouse',
+q0:'A denim skirt',q1:'A ballerina skirt',q2:'Blue jeans',q3:'Pink leggings with stars',q4:'Denim shorts',q5:'Purple shorts',
+j0:'Cloud pajamas',j1:'Moon pajamas',j2:'A lilac nightgown',j3:'Denim overalls',z0:'A sleep mask',
 b1:'Pink blush',b2:'Peach blush',b3:'Rose blush',e1:'Purple eye shadow',e2:'Blue eye shadow',e3:'Golden eye shadow',
 l1:'Pink lipstick',l2:'Red lipstick',l3:'Purple lipstick',k1:'A star sticker',k2:'A heart sticker',k3:'Sparkles'};
 const COR={b1:'#ff5fa8',b2:'#ff9a6b',b3:'#e8456b',e1:'#8b5cf6',e2:'#2fb4ff',e3:'#f5b301',l1:'#ff4fa3',l2:'#e11d48',l3:'#9d4edd'};
-const CAT={vest:['👗','Dresses',ids('v',6)],cab:['👑','Head',ids('h',6)],ocu:['🕶️','Glasses',ids('g',6)],sap:['👠','Shoes',ids('s',6)],
+const CAT={vest:['👗','Dresses',ids('v',6)],top:['👚','Tops',ids('t',5)],baixo:['👖','Bottoms',[...ids('q',6),'j3']],pj:['🌙','Pajamas',[...ids('j',3),'z0']],cab:['👑','Head',ids('h',6)],ocu:['🕶️','Glasses',['g0','g1','g2','g3','g5']],sap:['👠','Shoes',ids('s',6)],
 ace:['✨','Magic',ids('a',6)],mk:['💄','Makeup',['b1','b2','b3','e1','e2','e3','l1','l2','l3','k1','k2','k3']]};
-const slot=id=>({v:'vest',h:'cab',g:'ocu',s:'sap',b:'blush',e:'sombra',l:'batom',k:'adesivo'})[id[0]]||['asa','asa','colar','colar','mao','bolsa'][+id[1]];
+const slot=id=>({v:'vest',j:'vest',t:'top',q:'baixo',z:'ocu',h:'cab',g:'ocu',s:'sap',b:'blush',e:'sombra',l:'batom',k:'adesivo'})[id[0]]||['asa','asa','colar','colar','mao','bolsa'][+id[1]];
 const star=(x,y,r,c)=>{let p='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;p+=(x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)+' '}return `<polygon points="${p}" fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`};
 const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 12 C-30 -10 -14 -28 0 -14 C14 -28 30 -10 0 12Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;
 function maquiagem(id){
@@ -674,9 +678,9 @@ if(!S.w)S.w={};
 const roupa=document.createElement('div');roupa.id='roupa';pet.after(roupa);
 function drawOutfit(){
 const w=S.w,p=k=>w[k]?pecas(w[k]):'';
-roupa.innerHTML=p('asa')+`<img class="base" alt="" src="uni/parada.png">`+
+roupa.innerHTML=p('asa')+`<img class="base" alt="" src="uni/roupa/base.webp">`+
 `<svg viewBox="0 0 431 650">${DEFS}${['blush','sombra','batom','adesivo'].map(k=>w[k]?maquiagem(w[k]):'').join('')}</svg>`+
-p('sap')+p('vest')+p('colar')+`<img class="base" alt="" src="uni/roupa/bracos.webp">`+p('bolsa')+p('mao')+p('ocu')+p('cab');
+p('baixo')+p('top')+p('vest')+p('sap')+p('colar')+p('bolsa')+p('mao')+p('ocu')+p('cab');
 }
 let wearCat='vest',antes=[];
 const guarda=()=>{antes.push(JSON.stringify(S.w));if(antes.length>40)antes.shift()};
@@ -701,7 +705,9 @@ A.cat=(b,c)=>{wearCat=c;flow++;R.wearRefresh()};
 A.wear=(b,id)=>{
 const k=slot(id);guarda();
 if(S.w[k]===id){delete S.w[k];mudou();say("Bye-bye!");return}
-S.w[k]=id;mudou();anim('wiggle',800);chime&&chime();
+S.w[k]=id;
+if(k==='vest'){delete S.w.top;delete S.w.baixo}else if(k==='top'||k==='baixo')delete S.w.vest;
+mudou();anim('wiggle',800);chime&&chime();
 const key='wear-'+id;if(!S.seen[key]){S.seen[key]=1;addStar(1)}
 bump({fun:4});say(NOME[id]+'! '+rnd(['So pretty!','I love it!','Look at me!','Beautiful!']));
 };
@@ -709,7 +715,7 @@ A.desfazer=()=>{if(!antes.length)return;S.w=JSON.parse(antes.pop());mudou();say(
 A.tirar=()=>{guarda();S.w={};mudou();say("All clean and simple!")};
 A.surprise=()=>{
 guarda();const um=c=>rnd(CAT[c][2]);S.w={};
-[um('vest'),um('cab'),um('sap'),um('ace'),rnd(['b1','b2','b3']),rnd(['l1','l2','l3'])].forEach(id=>S.w[slot(id)]=id);
+[...(Math.random()<.5?[um('vest')]:[um('top'),rnd(ids('q',6))]),um('cab'),um('sap'),um('ace'),rnd(['b1','b2','b3']),rnd(['l1','l2','l3'])].forEach(id=>S.w[slot(id)]=id);
 if(Math.random()<.4)S.w.ocu=um('ocu');
 mudou();anim('jump',1800);say("Wow! So fancy! I love my new look!");
 };
@@ -982,6 +988,7 @@ A.more=()=>{const id=++flow;LS={id,steps:buildPlan(true),i:0};if(LS.steps.length
 A.lstop=()=>{flow++;LS=null;try{speechSynthesis.cancel()}catch(e){}go('learn')};
 A.lhome=()=>go('learn');
 R.learn=()=>{
+if(window.Aprender){Aprender.inicio(panel);const h0=new Date().getHours();if(!greeted){greeted=true;say(`${h0<12?'Good morning':h0<18?'Good afternoon':'Good evening'}, {kid}! My name is {pet}. I'm a unicorn! Let's learn English together!`)}else say('Tap a story to start!');return}
 const lg=L(),min=Math.floor(lg.sec/60),pct=Math.min(100,Math.round(lg.sec/(S.goal*60)*100));
 const known=WORDS.filter(w=>S.words[w.id]&&S.words[w.id].intro);
 const hasAny=known.length>0;
@@ -1351,12 +1358,13 @@ f.append(s.slice(i));t.replaceWith(f);
 }
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.isConnected)upgrade(n)}).observe(document.body,{childList:true,subtree:true});
 upgrade(document.body);
-window.U={words:()=>WORDS,say,bump,addStar,chime,anim,go,sleep,S:()=>S,tab:()=>tab};
+window.U={words:()=>WORDS,save:()=>save(),say,bump,addStar,chime,anim,go,sleep,S:()=>S,tab:()=>tab};
 })();
 </script>
 <script src="voz.js"></script>
 <script src="cuidados.js"></script>
 <script src="jogos.js"></script>
+<script src="aprender.js"></script>
 <script src="uni-video.js"></script>
 </body>
 </html>
