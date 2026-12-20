@@ -631,61 +631,78 @@ await say(`Yummy, ${A_}${f.n}! ${fact}`+(f.treat?" A treat!":"")+(thanks?' '+tha
 touch(f.n);const k='eat-'+f.n; if(!S.seen[k]){S.seen[k]=1;addStar(1)}
 R.eat.keep=1; panel.querySelectorAll('button').forEach(x=>x.disabled=false);
 };
-const TR='translate(252 94) rotate(20) scale(.55) translate(-200 -112)';
-const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 12 C-30 -10 -14 -28 0 -14 C14 -28 30 -10 0 12Z" fill="${c}"/>`;
-const WEAR={
-hats:[
-{id:'party',say:"A pink party hat!",svg:()=>`<path d="M200 25 L150 115 Q200 128 250 115 Z" fill="#f472b6"/><circle cx="200" cy="25" r="10" fill="#fcd34d"/><path d="M178 70 h44 M165 95 h70" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>`},
-{id:'crown',say:"A golden crown! You are a princess!",svg:()=>`<path d="M140 112 L150 50 L175 80 L200 40 L225 80 L250 50 L260 112 Z" fill="#facc15" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/><circle cx="200" cy="40" r="7" fill="#ef4444"/><circle cx="150" cy="50" r="6" fill="#3b82f6"/><circle cx="250" cy="50" r="6" fill="#30a46c"/>`},
-{id:'cap',say:"A blue cap!",svg:()=>`<path d="M122 122 Q124 58 200 56 Q276 58 278 122 Z" fill="#3b82f6"/><path d="M255 116 Q320 110 335 130 Q300 140 250 130 Z" fill="#1d4ed8"/>`},
-{id:'flower',say:"A pretty flower!",svg:()=>`<g>${[0,72,144,216,288].map(a=>`<circle cx="${200+28*Math.cos(a*Math.PI/180)}" cy="${100+28*Math.sin(a*Math.PI/180)}" r="18" fill="#ff8fc7"/>`).join('')}<circle cx="200" cy="100" r="15" fill="#facc15"/></g>`},
-{id:'bow',say:"A big red bow!",svg:()=>`<path d="M200 100 L140 70 L140 130 Z M200 100 L260 70 L260 130 Z" fill="#ef4444"/><circle cx="200" cy="100" r="12" fill="#b91c1c"/>`}
-],
-glasses:[
-{id:'round',say:"Round glasses! So smart!",svg:()=>`<g fill="rgba(255,255,255,.3)" stroke="#334155" stroke-width="6"><circle cx="160" cy="190" r="32"/><circle cx="240" cy="190" r="32"/></g><path d="M192 188 h16" stroke="#334155" stroke-width="6"/>`},
-{id:'sun',say:"Cool sunglasses!",svg:()=>`<rect x="124" y="166" width="68" height="46" rx="18" fill="#111827"/><rect x="208" y="166" width="68" height="46" rx="18" fill="#111827"/><path d="M192 184 h16" stroke="#111827" stroke-width="6"/><path d="M136 178 l14 -2 M220 178 l14 -2" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`},
-{id:'heart',say:"Heart glasses! I love them!",svg:()=>heart(160,190,1.5,'#ef4444')+heart(240,190,1.5,'#ef4444')+`<path d="M190 186 h20" stroke="#ef4444" stroke-width="5"/>`}
-],
-tops:COLORS.map(([n,h])=>({id:n,say:`A ${n} t-shirt!`,svg:()=>`<path d="M108 290 Q200 262 292 290 L306 396 Q200 428 94 396 Z" fill="${h}"/><path d="M108 290 Q200 262 292 290 L306 396 Q200 428 94 396 Z" fill="url(#shade)"/><path d="M168 280 Q200 306 232 280" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="5"/><circle cx="200" cy="350" r="14" fill="rgba(255,255,255,.55)"/>`})),
-extras:[
-{id:'bowred',say:"A red bow tie!",svg:()=>`<path d="M200 298 L162 278 L162 318 Z M200 298 L238 278 L238 318 Z" fill="#ef4444"/><circle cx="200" cy="298" r="9" fill="#b91c1c"/>`},
-{id:'scarfblue',say:"A blue scarf!",svg:()=>`<path d="M118 286 Q200 326 282 286 L286 314 Q200 352 114 314 Z" fill="#3b82f6"/><path d="M236 320 L258 376 L226 380 L212 328 Z" fill="#2563eb"/>`},
-{id:'scarfpink',say:"A pink scarf!",svg:()=>`<path d="M118 286 Q200 326 282 286 L286 314 Q200 352 114 314 Z" fill="#f472b6"/><path d="M236 320 L258 376 L226 380 L212 328 Z" fill="#ec4899"/>`},
-{id:'necklace',say:"A shiny necklace!",svg:()=>`<path d="M140 288 Q200 340 260 288" fill="none" stroke="#facc15" stroke-width="6"/><circle cx="200" cy="322" r="12" fill="#a78bfa" stroke="#facc15" stroke-width="4"/>`}
-]
-};
-const CAT={hats:['👒','Hats','hat'],glasses:['🕶️','Glasses','glasses'],tops:['👕','T-shirts','top'],extras:['🎀','Extras','extra']};
-const SLOT={hats:'L-hat',glasses:'L-glasses',tops:'L-top',extras:'L-extra'};
-const VB={hats:'165 25 160 120',glasses:'110 150 180 80',tops:'90 270 220 160',extras:'100 260 200 130'};
-let wearCat='hats';
-function wrapFor(cat,svg){return cat==='hats'?`<g transform="${TR}">${svg}</g>`:svg}
-function drawOutfit(){
-for(const cat in WEAR){
-const k=CAT[cat][2],it=WEAR[cat].find(x=>x.id===S[k]);
-$('#'+SLOT[cat]).innerHTML=it?wrapFor(cat,it.svg()):'';
+/* ===== camarim ===== */
+const POS={"v0":[[96,292,244,236]],"v1":[[96,292,244,236]],"v2":[[96,292,244,236]],"v3":[[96,292,244,236]],"v4":[[96,292,244,236]],"v5":[[96,292,244,236]],"h0":[[174,57,94,75]],"h1":[[164,58,112,78]],"h2":[[132,72,176,99]],"h3":[[248,68,96,87]],"h4":[[106,23,84,119]],"h5":[[65,48,150,116]],"g0":[[134,153,176,72]],"g1":[[134,148,176,81]],"g2":[[134,153,176,72]],"g3":[[134,158,176,62]],"g4":[[134,152,176,73]],"g5":[[134,148,176,82]],"a0":[[8,156,420,368]],"a1":[[8,156,420,367]],"a2":[[176,284,86,82]],"a3":[[176,284,86,95]],"a4":[[321,275,62,163]],"a5":[[51,386,82,93]],"s0":[[96,503,90,142],[228,503,90,142]],"s1":[[96,502,90,143],[228,502,90,143]],"s2":[[96,508,90,137],[228,509,90,136]],"s3":[[96,518,90,127],[228,518,90,127]],"s4":[[96,505,90,140],[228,504,90,141]],"s5":[[96,481,90,164],[228,482,90,163]]};
+const ids=(p,n)=>Array.from({length:n},(_,i)=>p+i);
+const NOME={v0:'A pink princess dress',v1:'A yellow flower dress',v2:'A blue snow dress',v3:'A rainbow dress',v4:'A starry night dress',v5:'A red polka dot dress',
+h0:'A golden crown',h1:'A pink tiara',h2:'Flowers in my hair',h3:'A big pink bow',h4:'A party hat',h5:'A sun hat',
+g0:'Heart glasses',g1:'Star glasses',g2:'Purple glasses',g3:'Blue glasses',g4:'Rainbow glasses',g5:'Flower glasses',
+s0:'Pink ballet shoes',s1:'Purple boots',s2:'White sneakers',s3:'Red shoes',s4:'Golden shoes',s5:'Yellow rain boots',
+a0:'Fairy wings',a1:'Butterfly wings',a2:'A pearl necklace',a3:'A heart necklace',a4:'A magic wand',a5:'A little bag',
+b1:'Pink blush',b2:'Peach blush',b3:'Rose blush',e1:'Purple eye shadow',e2:'Blue eye shadow',e3:'Golden eye shadow',
+l1:'Pink lipstick',l2:'Red lipstick',l3:'Purple lipstick',k1:'A star sticker',k2:'A heart sticker',k3:'Sparkles'};
+const COR={b1:'#ff5fa8',b2:'#ff9a6b',b3:'#e8456b',e1:'#8b5cf6',e2:'#2fb4ff',e3:'#f5b301',l1:'#ff4fa3',l2:'#e11d48',l3:'#9d4edd'};
+const CAT={vest:['👗','Dresses',ids('v',6)],cab:['👑','Head',ids('h',6)],ocu:['🕶️','Glasses',ids('g',6)],sap:['👠','Shoes',ids('s',6)],
+ace:['✨','Magic',ids('a',6)],mk:['💄','Makeup',['b1','b2','b3','e1','e2','e3','l1','l2','l3','k1','k2','k3']]};
+const slot=id=>({v:'vest',h:'cab',g:'ocu',s:'sap',b:'blush',e:'sombra',l:'batom',k:'adesivo'})[id[0]]||['asa','asa','colar','colar','mao','bolsa'][+id[1]];
+const star=(x,y,r,c)=>{let p='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;p+=(x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)+' '}return `<polygon points="${p}" fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`};
+const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 12 C-30 -10 -14 -28 0 -14 C14 -28 30 -10 0 12Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+function maquiagem(id){
+const c=COR[id],n=id[0];
+if(n==='b')return `<g fill="${c}" opacity=".45" filter="url(#mkb)"><ellipse cx="150" cy="231" rx="19" ry="11"/><ellipse cx="297" cy="226" rx="18" ry="11"/></g>`;
+if(n==='e')return `<g fill="none" stroke="${c}" stroke-linecap="round" opacity=".6" stroke-width="10" filter="url(#mks)"><path d="M150 180 Q168 158 200 170"/><path d="M247 166 Q275 154 293 176"/></g>`;
+if(n==='l')return `<path d="M203 239 Q214 244 225 243 Q237 243 247 236 Q241 255 226 256 Q210 256 203 239Z" fill="${c}" opacity=".85"/>`;
+if(id==='k1')return star(296,228,15,'#facc15');
+if(id==='k2')return heart(150,232,.8,'#ff4fa3');
+return star(146,226,8,'#7dd3fc')+star(160,242,5,'#f9a8d4')+star(292,222,5,'#c4b5fd')+star(304,238,8,'#fde047');
 }
+const DEFS='<defs><filter id="mkb" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><filter id="mks" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>';
+const pc=(v,t)=>(v/t*100).toFixed(2)+'%';
+function pecas(id){
+return POS[id].map(([x,y,w,h],i)=>`<img alt="" src="uni/roupa/${id}${POS[id].length>1?'ed'[i]:''}.webp" style="left:${pc(x,431)};top:${pc(y,650)};width:${pc(w,431)};height:${pc(h,650)}">`).join('');
+}
+if(!S.w)S.w={};
+const roupa=document.createElement('div');roupa.id='roupa';pet.after(roupa);
+function drawOutfit(){
+const w=S.w,p=k=>w[k]?pecas(w[k]):'';
+roupa.innerHTML=p('asa')+`<img class="base" alt="" src="uni/parada.png">`+
+`<svg viewBox="0 0 431 650">${DEFS}${['blush','sombra','batom','adesivo'].map(k=>w[k]?maquiagem(w[k]):'').join('')}</svg>`+
+p('sap')+p('vest')+p('colar')+`<img class="base" alt="" src="uni/roupa/bracos.webp">`+p('bolsa')+p('mao')+p('ocu')+p('cab');
+}
+let wearCat='vest',antes=[];
+const guarda=()=>{antes.push(JSON.stringify(S.w));if(antes.length>40)antes.shift()};
+function miniatura(id){
+if(POS[id])return `<span class="mini">${POS[id].map((_,i)=>`<img alt="" src="uni/roupa/${id}${POS[id].length>1?'ed'[i]:''}.webp">`).join('')}</span>`;
+if(id[0]==='k')return `<svg class="pv" viewBox="-24 -24 48 48">${id==='k1'?star(0,0,18,'#facc15'):id==='k2'?heart(0,2,1.3,'#ff4fa3'):star(-8,-4,11,'#7dd3fc')+star(10,8,8,'#f9a8d4')+star(9,-11,6,'#fde047')}</svg>`;
+const c=COR[id];
+if(id[0]==='l')return `<svg class="pv" viewBox="0 0 48 48"><rect x="16" y="24" width="16" height="20" rx="3" fill="#2b2140"/><rect x="18" y="17" width="12" height="9" fill="#d9b25f"/><path d="M19 17 V9 L29 4 V17Z" fill="${c}"/></svg>`;
+if(id[0]==='e')return `<svg class="pv" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#2b2140"/><circle cx="24" cy="24" r="15" fill="${c}"/><circle cx="19" cy="18" r="4" fill="#fff" opacity=".6"/></svg>`;
+return `<svg class="pv" viewBox="0 0 48 48"><circle cx="22" cy="28" r="17" fill="${c}" opacity=".85"/><path d="M29 18 L44 3" stroke="#d9b25f" stroke-width="6" stroke-linecap="round"/><circle cx="29" cy="18" r="8" fill="${c}"/></svg>`;
 }
 R.wear=()=>{
-const items=WEAR[wearCat];
-panel.innerHTML=`<div class="tabs">${Object.keys(CAT).map(c=>`<button class="tab ${c===wearCat?'on':''}" data-a="cat" data-v="${c}">${CAT[c][0]} ${CAT[c][1]}</button>`).join('')}<button class="tab" data-a="surprise">🎲 Surprise</button></div>
-<div class="card"><div class="grid">${items.map((it,i)=>{
-const bg=wearCat==='tops'?`<ellipse cx="200" cy="335" rx="105" ry="95" fill="url(#pearl)"/>`:wearCat==='extras'?`<ellipse cx="200" cy="335" rx="105" ry="95" fill="url(#pearl)"/><ellipse cx="200" cy="190" rx="120" ry="106" fill="url(#pearl)"/>`:`<ellipse cx="200" cy="190" rx="120" ry="106" fill="url(#pearl)"/>`;
-return `<button class="item ${S[CAT[wearCat][2]]===it.id?'on':''}" data-a="wear" data-v="${i}"><svg class="pv" viewBox="${VB[wearCat]}">${bg}${wrapFor(wearCat,it.svg())}</svg></button>`}).join('')}</div></div>`;
-say("Let's get dressed! What do you want to wear?");
+const vazio=!Object.values(S.w).some(Boolean);
+panel.innerHTML=`<div class="tabs cam-tabs">${Object.keys(CAT).map(c=>`<button class="tab ${c===wearCat?'on':''}" data-a="cat" data-v="${c}">${CAT[c][0]} ${CAT[c][1]}</button>`).join('')}</div>
+<div class="cam-acts"><button class="tab" data-a="desfazer" ${antes.length?'':'disabled'}>↩️ Undo</button><button class="tab" data-a="tirar" ${vazio?'disabled':''}>🧺 Take all off</button><button class="tab" data-a="surprise">🎲 Surprise</button></div>
+<div class="card"><div class="grid cam-grid">${CAT[wearCat][2].map(id=>`<button class="item ${S.w[slot(id)]===id?'on':''}" data-a="wear" data-v="${id}" aria-label="${NOME[id]}">${miniatura(id)}</button>`).join('')}</div></div>`;
+if(R.wear.quiet)R.wear.quiet=0;else say("Welcome to my dressing room! What do you want to wear?");
 };
-A.cat=(b,c)=>{wearCat=c;const sy=panel.scrollTop;flow++;R.wear.quiet=1;
-const keep=lastLine;R.wear();panel.scrollTop=sy};
-A.wear=async(b,i)=>{
-const it=WEAR[wearCat][i],k=CAT[wearCat][2];
-if(S[k]===it.id){S[k]=null;save();drawOutfit();R.wearRefresh();say("Bye-bye!");return}
-S[k]=it.id;save();drawOutfit();R.wearRefresh();anim('wiggle',800);
-const key='wear-'+it.id;if(!S.seen[key]){S.seen[key]=1;addStar(1)}
-bump({fun:4});say(it.say);
+R.wearRefresh=()=>{const sy=panel.scrollTop;R.wear.quiet=1;R.wear();panel.scrollTop=sy};
+const mudou=()=>{save();drawOutfit();R.wearRefresh()};
+A.cat=(b,c)=>{wearCat=c;flow++;R.wearRefresh()};
+A.wear=(b,id)=>{
+const k=slot(id);guarda();
+if(S.w[k]===id){delete S.w[k];mudou();say("Bye-bye!");return}
+S.w[k]=id;mudou();anim('wiggle',800);chime&&chime();
+const key='wear-'+id;if(!S.seen[key]){S.seen[key]=1;addStar(1)}
+bump({fun:4});say(NOME[id]+'! '+rnd(['So pretty!','I love it!','Look at me!','Beautiful!']));
 };
-R.wearRefresh=()=>{const sy=panel.scrollTop;const l=lastLine;R.wear();panel.scrollTop=sy;lastLine=l};
+A.desfazer=()=>{if(!antes.length)return;S.w=JSON.parse(antes.pop());mudou();say("Okay, let's go back!")};
+A.tirar=()=>{guarda();S.w={};mudou();say("All clean and simple!")};
 A.surprise=()=>{
-S.hat=rnd(WEAR.hats).id;S.glasses=rnd(WEAR.glasses).id;S.top=rnd(WEAR.tops).id;S.extra=rnd(WEAR.extras).id;save();drawOutfit();R.wearRefresh();
-anim('jump',1800);say("Wow! So fancy! I love my new look!");
+guarda();const um=c=>rnd(CAT[c][2]);S.w={};
+[um('vest'),um('cab'),um('sap'),um('ace'),rnd(['b1','b2','b3']),rnd(['l1','l2','l3'])].forEach(id=>S.w[slot(id)]=id);
+if(Math.random()<.4)S.w.ocu=um('ocu');
+mudou();anim('jump',1800);say("Wow! So fancy! I love my new look!");
 };
 const ACTS=[
 {id:'teeth',e:'🪥',n:'Brush teeth',target:'🦷',cnt:5,verb:'Brush!',start:"Let's brush our teeth! Brush, brush, brush!",done:"All clean! Sparkly teeth!",st:{clean:20}},

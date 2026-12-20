@@ -56,3 +56,35 @@
 #stage.vid.night #univ{transform-origin:50% 100%;animation:respira 4.2s ease-in-out infinite}
 @keyframes respira{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.018)}}
 @media (orientation:portrait) and (min-width:700px){.ps .tl .tb{width:68px;height:68px;font-size:31px}.ps .tl .tb small{font-size:11px}.ps .pal .sw-b{width:48px;height:48px}.ps .pal{grid-auto-rows:48px}}
+/* camarim */
+#roupa{display:none;position:absolute;left:50%;bottom:3%;transform:translateX(-50%);height:80%;aspect-ratio:431/650;z-index:2;pointer-events:none;transform-origin:50% 100%}
+#roupa img,#roupa svg{position:absolute;max-width:none}
+#roupa .base,#roupa svg{left:0;top:0;width:100%}
+#roupa .base{height:98.15%}
+#roupa svg{height:100%}
+#stage.dressed #roupa{display:block;animation:respira 4s ease-in-out infinite}
+#stage.dressed #pet{opacity:0}
+#stage.dressed #pet.wiggle~#roupa{animation:roupa-mexe .8s ease-in-out}
+#stage.dressed #pet.jump~#roupa{animation:roupa-pula .9s ease-in-out 2}
+#stage.dressed #pet.dance~#roupa{animation:roupa-danca .7s ease-in-out infinite}
+#stage.dressed #pet.near~#roupa{height:104%;bottom:-22%;z-index:3}
+#app.painting #roupa{height:52%;bottom:4%}
+@media (orientation:portrait){#app.painting #roupa{left:80%;height:100%;bottom:0}}
+@keyframes roupa-mexe{25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
+@keyframes roupa-pula{40%{transform:translateX(-50%) translateY(-9%) scale(1.03)}}
+@keyframes roupa-danca{25%{transform:translateX(-58%) rotate(-6deg)}75%{transform:translateX(-42%) rotate(6deg)}}
+body.camarim #scene::after{content:"";position:absolute;inset:0;background:url(uni/sala.jpg) center bottom/cover}
+body.camarim .floor,body.camarim .rug,body.camarim #win{display:none}
+.cam-tabs{flex-wrap:wrap;justify-content:center}
+.cam-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cam-acts button:disabled{opacity:.45}
+.cam-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.cam-grid .item{min-height:104px;position:relative}
+.cam-grid .item.on::after{content:"✕";position:absolute;top:4px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--violet);color:#fff;font:700 12px/22px sans-serif;text-align:center}
+.mini{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:84px}
+.mini img{max-width:100%;max-height:84px;min-width:0;object-fit:contain}
+.mini img:nth-child(2),.mini img:first-child:nth-last-child(2){max-width:48%}
+.cam-grid .pv{width:64px;height:64px;display:block;margin:auto}
+/* maquiagem: rosto de perto, como no espelho */
+#roupa{transition:scale .4s,clip-path .4s}
+body.espelho #stage.dressed #roupa{scale:1.6;transform-origin:50% 8%;clip-path:inset(0 0 45% 0 round 0 0 40px 40px)}

@@ -19,8 +19,12 @@ if(c.contains('talk'))return 'falando';
 return 'parada';
 }
 function atualizar(){
-const S=window.U.S(),vestida=S.hat||S.glasses||S.top||S.extra;
-stage.classList.toggle('vid',!vestida&&window.U.tab()!=='wear'&&!img.dataset.falhou);
+const S=window.U.S(),cam=window.U.tab()==='wear';
+const arrumada=(cam||Object.values(S.w||{}).some(Boolean))&&!stage.classList.contains('night');
+document.body.classList.toggle('camarim',cam);
+document.body.classList.toggle('espelho',cam&&!!document.querySelector('.cam-tabs .on[data-v=mk]'));
+stage.classList.toggle('dressed',arrumada);
+stage.classList.toggle('vid',!arrumada&&!img.dataset.falhou);
 const e=estado();
 if(e!==atual){atual=e;img.src=src(e)}
 }
@@ -28,5 +32,6 @@ img.onerror=()=>{img.dataset.falhou=1;stage.classList.remove('vid')};
 new MutationObserver(atualizar).observe(pet,{attributes:true,attributeFilter:['class']});
 new MutationObserver(atualizar).observe(stage,{attributes:true,attributeFilter:['class']});
 setInterval(atualizar,400);
+document.addEventListener('click',()=>setTimeout(atualizar,0));
 atualizar();
 })();
