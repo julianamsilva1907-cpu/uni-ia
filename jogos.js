@@ -230,7 +230,7 @@ U.say(n>1?"Watch out for the cloud!":"Eat all the fruit!");
 }
 
 /* ---------- lógica: um unicórnio por linha, coluna e cor, sem se encostar ---------- */
-const TINTAS=['#ffd1e3','#cfe6ff','#fff0b3','#d5f5df','#e6d8ff','#ffdcc2'];
+const TINTAS=['#ff6fae','#3d8bff','#ffd21f','#22b868','#9b5cf6','#ff8a2a'];
 function solucoes(reg,N_,max=2){let q=0;const col=[],usa=new Set(),cor=new Set();
 (function vai(y){if(q>=max)return;if(y===N_){q++;return}
 for(let x=0;x<N_;x++){if(usa.has(x)||cor.has(reg[y][x])||(y&&Math.abs(col[y-1]-x)<2))continue;
@@ -270,20 +270,62 @@ U.say("One unicorn in each color!");
 
 /* ---------- quebra-cabeça ---------- */
 const QUADROS=['jg/q0.jpg','jg/q1.jpg','jg/q2.jpg','jg/q3.jpg','jg/q4.jpg','jg/q5.jpg'];
-function quebra(n,id){
-const src=QUADROS[(n-1)%6],L=n<=4?2:n<=9?3:4,C=n<=4?3:n<=9?4:4;
-let postas=0;
-tela(`Level ${n}`,`<div class="j-quebra"><div class="j-quadro" style="--w:${C};--h:${L}"><img src="${src}" alt=""></div><div class="j-pecas" style="--w:${C};--h:${L}"></div></div>`,()=>mapa('quebra'));
+/* contorno de uma peça de encaixe: e = [cima, direita, baixo, esquerda], 1 sai, -1 entra, 0 reto */
+function contorno(c,x,y,w,h,e){
+const s=Math.min(w,h),P=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],Nn=[[0,-1],[1,0],[0,1],[-1,0]];
+c.moveTo(x,y);
+for(let k=0;k<4;k++){const a=P[k],b=P[(k+1)%4],o=Nn[k];
+if(!e[k]){c.lineTo(...b);continue}
+const pt=(t,d)=>[a[0]+(b[0]-a[0])*t+o[0]*d*s*e[k],a[1]+(b[1]-a[1])*t+o[1]*d*s*e[k]];
+c.bezierCurveTo(...pt(.2,0),...pt(.43,-.02),...pt(.4,.07));
+c.bezierCurveTo(...pt(.29,.27),...pt(.71,.27),...pt(.6,.07));
+c.bezierCurveTo(...pt(.57,-.02),...pt(.8,0),...pt(1,0));}
+c.closePath();
+}
+async function quebra(n,id){
+const src=QUADROS[(n-1)%6],L=n<=4?2:n<=9?3:4,C=n<=4?3:4;
+tela(`Level ${n}`,`<div class="j-quebra"><div class="j-lado"><img class="j-modelo" src="${src}" alt=""><div class="j-quadro"></div></div><div class="j-pecas"></div></div>`,()=>mapa('quebra'));
+const img=new Image();img.src=src;try{await img.decode()}catch(e){}if(id!==vivo)return;
+const corpo=$('.j-body'),BW=corpo.clientWidth-28,BH=corpo.clientHeight-20,deitado=BW>BH;
+const mh=Math.round(Math.min(150,BH*(deitado?.24:.16)));
+const bw=Math.floor(Math.min(deitado?BW*.56:BW,(BH*(deitado?1:.62)-mh-14)*4/3)),bh=Math.floor(bw*3/4);
+const w=bw/C,h=bh/L,m=Math.ceil(Math.min(w,h)*.24),pw=w+2*m,ph=h+2*m,dpr=window.devicePixelRatio||1;
 const q=$('.j-quadro'),pc=$('.j-pecas');
-const vagas=[];
-for(let y=0;y<L;y++)for(let x=0;x<C;x++){const d=document.createElement('div');d.className='j-vaga';q.appendChild(d);vagas.push(d)}
-shuffle(vagas.map((_,i)=>i)).forEach(i=>{const x=i%C,y=Math.floor(i/C);const b=document.createElement('button');b.className='j-peca';
-b.style.cssText=`background-image:url(${src});background-size:${C*100}% ${L*100}%;background-position:${x/(C-1)*100}% ${y/(L-1)*100}%`;pc.appendChild(b);
-arrastar(b,(px,py,toque)=>{if(toque)return false;const r=vagas[i].getBoundingClientRect();
-if(px<r.left-20||px>r.right+20||py<r.top-20||py>r.bottom+20){U.chime(false);return false}
-vagas[i].style.cssText=b.style.cssText;vagas[i].classList.add('ok');b.remove();postas++;U.chime(true);
-if(postas===vagas.length){q.classList.add('pronto');setTimeout(()=>{if(id===vivo)venceu('quebra',n,3)},900)}else if(postas%3===1)U.say("It fits!");
-return true})});
+$('.j-modelo').style.height=mh+'px';q.style.width=bw+'px';q.style.height=bh+'px';
+const tw=deitado?BW-bw-24:BW,th=deitado?BH:BH-mh-bh-30,N_=L*C;
+let s=0,cols=1;for(let k=1;k<=N_;k++){const t=Math.min((tw-6*k)/k/pw,(th-6*Math.ceil(N_/k))/Math.ceil(N_/k)/ph,1);if(t>s){s=t;cols=k}}
+pc.style.width=cols*(pw*s+6)+'px';
+const tela_=(cw,ch)=>{const cv=document.createElement('canvas');cv.width=cw*dpr;cv.height=ch*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);return [cv,c]};
+const sinal=()=>Math.random()<.5?1:-1;
+const hor=Array.from({length:L+1},(_,y)=>Array.from({length:C},()=>y&&y<L?sinal():0));
+const ver=Array.from({length:L},()=>Array.from({length:C+1},(_,x)=>x&&x<C?sinal():0));
+const bordas=(x,y)=>[-hor[y][x],ver[y][x+1],hor[y+1][x],-ver[y][x]];
+const [guia,gc]=tela_(bw,bh);guia.className='j-guia';gc.strokeStyle='#ffffff55';gc.lineWidth=2;
+for(let y=0;y<L;y++)for(let x=0;x<C;x++){gc.beginPath();contorno(gc,x*w,y*h,w,h,bordas(x,y));gc.stroke()}
+q.appendChild(guia);
+let postas=0;
+shuffle([...Array(N_).keys()]).forEach(i=>{const x=i%C,y=Math.floor(i/C),e=bordas(x,y);
+const [p,c]=tela_(pw,ph);p.className='j-peca';
+c.beginPath();contorno(c,m,m,w,h,e);c.save();c.clip();c.drawImage(img,m-x*w,m-y*h,bw,bh);c.restore();
+c.lineWidth=2.5;c.strokeStyle='#fff';c.stroke();
+const casa=document.createElement('div');casa.className='j-casa';casa.style.cssText=`width:${pw*s}px;height:${ph*s}px`;pc.appendChild(casa);
+const naBandeja=()=>{p.style.cssText=`width:${pw*s}px;height:${ph*s}px`;casa.appendChild(p)};
+naBandeja();
+let pega=null;
+const mover=ev=>{if(!pega||ev.pointerId!==pega)return;p.style.left=ev.clientX-pw/2+'px';p.style.top=ev.clientY-ph/2+'px'};
+const soltar=ev=>{if(!pega||ev.pointerId!==pega)return;pega=null;
+const r=q.getBoundingClientRect(),dx=ev.clientX-(r.left+x*w+w/2),dy=ev.clientY-(r.top+y*h+h/2);
+if(ev.type!=='pointerup'||Math.hypot(dx,dy)>Math.min(w,h)*.5){U.chime(false);naBandeja();return}
+p.style.cssText=`position:absolute;left:${x*w-m}px;top:${y*h-m}px;width:${pw}px;height:${ph}px`;p.classList.add('ok');q.appendChild(p);postas++;U.chime(true);
+if(postas===N_){q.classList.add('pronto');const t=img.cloneNode();t.className='j-inteira';q.appendChild(t);setTimeout(()=>{if(id===vivo)venceu('quebra',n,3)},1400)}
+else if(postas%3===1)U.say("It fits!")};
+p.onpointerdown=ev=>{if(pega||p.classList.contains('ok'))return;ev.preventDefault();pega=ev.pointerId;
+p.style.cssText=`position:fixed;z-index:9;width:${pw}px;height:${ph}px`;el.appendChild(p);mover(ev)};
+addEventListener('pointermove',mover);addEventListener('pointerup',soltar);addEventListener('pointercancel',soltar);
+limpar.push(()=>{removeEventListener('pointermove',mover);removeEventListener('pointerup',soltar);removeEventListener('pointercancel',soltar)});
+});
+const gira=matchMedia('(orientation:landscape)'),virou=()=>{if(id===vivo&&postas<N_)fase('quebra',n)};
+gira.addEventListener('change',virou);limpar.push(()=>gira.removeEventListener('change',virou));
 U.say("Let's build the puzzle!");
 }
 
