@@ -60,18 +60,27 @@ box.classList.add('open');fitView();
 svg.innerHTML=DEFS+TILES();
 const c=cur={dead:false,i:0,targets:[],tool:null,down:false,last:null,dist:0,talk:0,touch:Date.now(),steps:null};
 c.scene=el('g',{},svg);c.fx=el('g',{},svg);c.items=el('g',{},svg);c.top=el('g',{},svg);
-c.foam=el('g',{'pointer-events':'none'},svg);c.toolG=el('g',{'pointer-events':'none'},svg);c.hand=el('g',{'pointer-events':'none',class:'care-hand'},svg);
+c.foam=el('g',{'pointer-events':'none'},svg);c.shelf=el('g',{},svg);c.slots={};c.toolG=el('g',{'pointer-events':'none'},svg);c.hand=el('g',{'pointer-events':'none',class:'care-hand'},svg);
 c.steps=game(c);
 c.idle=setInterval(()=>{if(cur!==c||Date.now()-c.touch<6000)return;c.touch=Date.now();if(!c.busy)tell(line)},1000);
 step(c);
 }
 function dots(c){$('#care-steps').innerHTML=c.steps.map((s,i)=>`<span class="${i<c.i?'ok':i===c.i?'now':''}">${s.icon}</span>`).join('')}
-function setTool(c,name,x,y){
-c.tool=name;c.toolG.innerHTML=name?`<g class="care-tool">${TOOL[name]}</g>`:'';
-c.pos=[x??820,y??560];c.home=c.pos.slice();place(c);
-c.hand.innerHTML='';
-if(name)c.hand.innerHTML=`<g transform="translate(${c.pos[0]+30} ${c.pos[1]+40})"><text font-size="90" class="care-point">👆</text></g>`;
+const MINI={brush:'translate(-30 4) scale(.34)',paste:'translate(-14 6) scale(.4)',soap:'translate(-4 4) scale(.56)',shampoo:'translate(0 6) scale(.42)',sponge:'scale(.55)',shower:'translate(-4 6) scale(.4)',towel:'scale(.46)'};
+const ROTULO={brush:'brush',paste:'toothpaste',soap:'soap',shampoo:'shampoo',sponge:'sponge',shower:'shower',towel:'towel'};
+function prateleira(c,nomes){
+c.slots={};const passo=nomes.length>3?155:175,y0=nomes.length>3?125:200;
+nomes.forEach((n,i)=>{const x=858,y=y0+i*passo;
+const g=G(c.shelf,`<circle r="66" class="care-disc"/><g class="care-ico"><g transform="${MINI[n]}">${TOOL[n]}</g></g><text y="92" text-anchor="middle" class="care-nome">${ROTULO[n]}</text>`,{transform:`translate(${x} ${y})`,class:'care-slot'});
+c.slots[n]={g,x,y};});
 }
+function setTool(c,name){
+c.tool=name;c.down=false;c.toolG.innerHTML='';c.hand.innerHTML='';
+for(const n in c.slots){c.slots[n].g.classList.toggle('vez',n===name);c.slots[n].g.classList.remove('fora')}
+const s=name&&c.slots[name];
+if(s)c.hand.innerHTML=`<g transform="translate(${s.x-110} ${s.y+60})"><text font-size="86" class="care-point">👉</text></g>`;
+}
+function solta(c){if(!c)return;c.down=false;c.toolG.innerHTML='';if(c.tool&&c.slots[c.tool])c.slots[c.tool].g.classList.remove('fora')}
 function place(c){c.toolG.setAttribute('transform',`translate(${c.pos[0]} ${c.pos[1]})`)}
 function addTarget(c,html,x,y,o={}){
 const g=G(o.layer||c.items,`<g class="care-pop">${html}</g>`,{transform:`translate(${x} ${y}) scale(${o.s||1})`});
@@ -83,7 +92,7 @@ if(c.i>=c.steps.length)return;
 const s=c.steps[c.i];c.targets=[];c.busy=false;c.total=0;dots(c);$('#care-bar').style.width=c.i/c.steps.length*100+'%';
 s.start&&s.start(c);
 c.total=c.targets.length;
-tell(s.say);
+c.busy=true;tell(s.say);setTimeout(()=>{if(!c.dead&&c.steps[c.i]===s)c.busy=false},900);
 }
 async function next(c){
 if(c.busy||c.dead)return;c.busy=true;setTool(c,null);U.chime(true);
@@ -104,7 +113,7 @@ function toSvg(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.
 function work(c,x,y,d){
 const s=c.steps[c.i];if(!s||c.busy)return;
 if(s.foam){c.dist+=d;if(c.dist>26){c.dist=0;foamAt(c,x,y,2)}}
-if(s.rinse){[...c.foam.children].forEach(b=>{if(Math.hypot(b.cx.baseVal.value-x,b.cy.baseVal.value-(y+40))<130&&Math.random()<.25)b.remove()})}
+if(s.rinse){[...c.foam.children].forEach(b=>{if(Math.hypot(b.cx.baseVal.value-x,b.cy.baseVal.value-(y+(s.free?0:40)))<130&&Math.random()<.25)b.remove()})}
 let hit=false;
 for(const t of c.targets){
 if(t.hp<=0)continue;
@@ -125,21 +134,24 @@ svg.addEventListener('pointerdown',e=>{
 const c=cur;if(!c)return;e.preventDefault();c.touch=Date.now();
 const s=c.steps[c.i];if(!s||c.busy)return;
 const[x,y]=toSvg(e);
-if(s.tap){if(Math.hypot(x-s.tap[0],y-s.tap[1])<140)next(c);return}
+if(s.tap){if(Math.hypot(x-s.tap[0],y-s.tap[1])<130)next(c);return}
+if(!s.free){const slot=c.slots[c.tool];
+if(!slot||Math.hypot(x-slot.x,y-slot.y)>105){U.chime(false);return}
+slot.g.classList.add('fora');c.toolG.innerHTML=`<g class="care-tool">${TOOL[c.tool]}</g>`;c.hand.innerHTML=''}
 c.down=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}
-c.pos=[x,y];c.last=[x,y];place(c);c.hand.innerHTML='';
+c.pos=[x,y];c.last=[x,y];place(c);
 });
 svg.addEventListener('pointermove',e=>{
 const c=cur;if(!c||!c.down)return;e.preventDefault();c.touch=Date.now();
 const[x,y]=toSvg(e),d=Math.min(90,Math.hypot(x-c.last[0],y-c.last[1]));
 c.last=[x,y];c.pos=[x,y];place(c);work(c,x,y,d);
 });
-['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>{if(cur)cur.down=false}));
-/* a agua enxagua mesmo com o dedo parado */
-setInterval(()=>{const c=cur;if(!c||!c.down)return;const s=c.steps[c.i];if(s&&s.rinse)work(c,c.pos[0],c.pos[1],14)},90);
+['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>solta(cur)));
+/* a agua do chuveiro enxagua mesmo com o dedo parado */
+setInterval(()=>{const c=cur;if(!c||!c.down||c.busy)return;const s=c.steps[c.i];if(s&&s.rinse&&!s.free)work(c,c.pos[0],c.pos[1],14)},90);
 
 async function finish(c,msg,stats){
-if(c.dead)return;c.busy=true;setTool(c,null);dots(c);$('#care-bar').style.width='100%';
+if(c.dead)return;c.busy=true;setTool(c,null);dots(c);$('#care-bar').style.width='100%';U.conta('care');
 for(let i=0;i<14;i++)setTimeout(()=>{if(!c.dead)sparkle(c,150+Math.random()*700,150+Math.random()*450)},i*110);
 U.bump(stats);U.addStar(2);
 await tell(msg);
@@ -156,15 +168,16 @@ G(c.scene,`<ellipse cx="500" cy="380" rx="470" ry="340" fill="url(#c-skin)"/>
 const xs=[232,321,410,499,588,677];
 const tooth=(x,y,up)=>`<rect x="${x}" y="${y}" width="84" height="${up?118:108}" rx="30" fill="url(#c-tooth)" stroke="#cfd9ea" stroke-width="4"/>`;
 G(c.scene,xs.map(x=>tooth(x,262,true)).join('')+xs.map(x=>tooth(x,468,false)).join(''));
+prateleira(c,['paste','brush']);
 const dirt=y=>{[0,1,2,3,4,5].forEach(i=>addTarget(c,i%2?germ():stain(),xs[i]+42,y+(i%2?-8:14),{r:36}))};
 return[
 {icon:'🧴',say:'First, put toothpaste on the brush. Drag the toothpaste!',reach:40,effort:60,
- start:c=>{G(c.items,`<g transform="translate(500 400)">${TOOL.brush}</g>`);addTarget(c,'<circle r="46" fill="#fff" opacity=".65" stroke="#7657ff" stroke-width="8" stroke-dasharray="14 12"/>',448,372,{r:60});setTool(c,'paste',820,150)},
+ start:c=>{G(c.items,`<g transform="translate(500 400)">${TOOL.brush}</g>`);addTarget(c,'<circle r="46" fill="#fff" opacity=".65" stroke="#7657ff" stroke-width="8" stroke-dasharray="14 12"/>',448,372,{r:60});setTool(c,'paste')},
  end:c=>{c.items.innerHTML=''}},
 {icon:'⬆️',say:'Brush the top teeth! Up and down, up and down!',cheer:['Brush, brush, brush!','Up and down!','Bye-bye, germs!'],foam:true,effort:380,
- start:c=>{dirt(300);setTool(c,'brush',820,600)}},
+ start:c=>{dirt(300);setTool(c,'brush')}},
 {icon:'⬇️',say:'Now the bottom teeth! Brush, brush!',cheer:['Brush, brush, brush!','Round and round!','Almost there!'],foam:true,effort:380,
- start:c=>{dirt(520);setTool(c,'brush',820,400)}},
+ start:c=>{dirt(520);setTool(c,'brush')}},
 {icon:'🥤',say:'Rinse! Tap the cup of water.',tap:[870,590],
  start:c=>{const g=G(c.items,`<g class="care-pulse"><path d="M805 520h130l-18 150h-94z" fill="#7657ff"/><path d="M815 540h110l-12 110h-86z" fill="url(#c-water)"/></g>`)},
  end:c=>{c.items.innerHTML='';c.foam.innerHTML='';for(let i=0;i<8;i++)sparkle(c,250+Math.random()*500,300+Math.random()*230);finish(c,'Wow! Look at my shiny teeth! Thank you!',{clean:30})}}
@@ -179,17 +192,22 @@ const water=G(c.scene,`<path d="M545 200h30v390h-30z" fill="url(#c-water)" class
 const hoof=(x,r)=>`<g transform="translate(${x} 420) rotate(${r})"><rect x="-90" y="-60" width="180" height="380" rx="90" fill="url(#c-skin)"/><path d="M-90 -10Q-90 -130 0 -130Q90 -130 90 -10Q90 30 0 30Q-90 30 -90 -10Z" fill="url(#c-hoof)"/></g>`;
 G(c.scene,hoof(350,20)+hoof(660,-20));
 const P=[[330,330],[300,450],[390,400],[680,330],[700,450],[610,400]];
+prateleira(c,['soap','towel']);
+const torneira=(say,icon,liga,antes,depois)=>({icon,say,tap:[540,140],
+ start:c=>{G(c.items,`<circle class="care-pulse" cx="540" cy="140" r="70" fill="none" stroke="#ff5fa2" stroke-width="12"/><g transform="translate(350 170)"><text font-size="100" class="care-point">👉</text></g>`);antes&&antes(c)},
+ end:c=>{c.items.innerHTML='';water.setAttribute('opacity',liga?1:0);depois&&depois(c)}});
 return[
-{icon:'🚰',say:'Turn on the water. Tap the tap!',tap:[540,140],
- start:c=>{G(c.items,`<circle class="care-pulse" cx="540" cy="140" r="70" fill="none" stroke="#ff5fa2" stroke-width="12"/>`);P.forEach(p=>G(c.fx,mud(),{transform:`translate(${p[0]} ${p[1]})`,class:'care-mud'}))},
- end:c=>{c.items.innerHTML='';water.setAttribute('opacity',1)}},
-{icon:'🧼',say:'Soap! Rub, rub, rub your hands.',cheer:['Rub, rub, rub!','Bubbles!','So many bubbles!'],foam:true,effort:420,
- start:c=>{c.fx.innerHTML='';P.forEach(p=>addTarget(c,mud(),p[0],p[1],{r:55}));setTool(c,'soap',850,560)}},
-{icon:'🚿',say:'Now rinse the bubbles with water.',cheer:['Splash, splash!','Bye-bye, bubbles!'],rinse:true,
- start:c=>{if(c.foam.childNodes.length<30)P.forEach(p=>foamAt(c,p[0],p[1],6));setTool(c,'shower',860,200)},
- end:c=>{water.setAttribute('opacity',0)}},
-{icon:'🧻',say:'Dry your hands with the towel.',effort:220,
- start:c=>{P.forEach(p=>addTarget(c,drop(),p[0],p[1],{r:45}));setTool(c,'towel',860,550)},
+torneira('Turn on the water. Tap the tap!','🚰',1,c=>P.forEach(p=>G(c.fx,mud(),{transform:`translate(${p[0]} ${p[1]})`,class:'care-mud'})),c=>P.forEach(p=>G(c.foam,drop(),{transform:`translate(${p[0]+30} ${p[1]-20}) scale(.8)`}))),
+torneira('Now turn off the water. Save water!','🛑',0),
+{icon:'🧼',say:'Take the soap. Rub, rub, rub!',cheer:['Rub, rub, rub!','Bubbles!','So many bubbles!'],foam:true,effort:420,
+ start:c=>{c.fx.innerHTML='';c.foam.innerHTML='';P.forEach(p=>addTarget(c,mud(),p[0],p[1],{r:55}));setTool(c,'soap')}},
+torneira('Turn on the water again. Tap the tap!','🚰',1),
+{icon:'👐',say:'Rub your hands in the water. Bye-bye, bubbles!',cheer:['Splash, splash!','Bye-bye, bubbles!'],rinse:true,free:true,
+ start:c=>{if(c.foam.childNodes.length<30)P.forEach(p=>foamAt(c,p[0],p[1],6));c.hand.innerHTML='<g transform="translate(470 470)"><text font-size="90" class="care-point">👆</text></g>'},
+ end:c=>{c.hand.innerHTML=''}},
+torneira('Turn off the water. Tap the tap!','🛑',0),
+{icon:'🧻',say:'Take the towel. Dry your hands.',effort:220,
+ start:c=>{P.forEach(p=>addTarget(c,drop(),p[0],p[1],{r:45}));setTool(c,'towel')},
  end:c=>finish(c,'Clean hands! You did it!',{clean:25})}
 ];
 }
@@ -201,18 +219,21 @@ G(c.scene,'<rect x="-600" y="610" width="2200" height="600" fill="#cdbdf5"/>');
 c.scene.appendChild(pet);
 G(c.fx,`<path d="M170 455H830Q830 660 640 675H360Q170 660 170 455Z" fill="url(#c-tub)"/><rect x="140" y="430" width="720" height="50" rx="25" fill="#fff"/>
 <g fill="#fff" opacity=".9">${[210,265,330,700,760,800].map((x,i)=>`<circle cx="${x}" cy="${428-i%3*8}" r="${26+i%3*8}"/>`).join('')}</g>
-<g transform="translate(790 410)"><ellipse rx="50" ry="34" fill="#ffd45c"/><circle cx="24" cy="-36" r="28" fill="#ffd45c"/><circle cx="34" cy="-42" r="5" fill="#222"/><path d="M48 -34l26 6-24 10z" fill="#ff8a3d"/></g>`,{'pointer-events':'none'});
+<g transform="translate(215 410)"><ellipse rx="50" ry="34" fill="#ffd45c"/><circle cx="24" cy="-36" r="28" fill="#ffd45c"/><circle cx="34" cy="-42" r="5" fill="#222"/><path d="M48 -34l26 6-24 10z" fill="#ff8a3d"/></g>`,{'pointer-events':'none'});
 const HAIR=[[400,160],[500,135],[600,160],[365,285],[640,285]], MUD=[[405,265],[600,195],[445,390],[555,400],[645,370]];
 MUD.forEach(p=>G(c.scene,mud(),{transform:`translate(${p[0]} ${p[1]}) scale(.6)`,class:'care-mud0'}));
+prateleira(c,['shower','shampoo','sponge','towel']);
 return[
+{icon:'💦',say:'First, take the shower. Make me wet!',cheer:['Splash, splash!','The water is warm!'],effort:120,
+ start:c=>{[...HAIR,[440,400],[560,400]].forEach(p=>addTarget(c,'<circle r="30" fill="#bdf0ff" opacity=".55" stroke="#5cc8f5" stroke-width="6" stroke-dasharray="10 10"/>',p[0],p[1],{r:50}));setTool(c,'shower')}},
 {icon:'🧴',say:'Shampoo time! Wash my hair.',cheer:['Scrub, scrub!','It tickles!','So many bubbles!'],foam:true,effort:200,
- start:c=>{HAIR.forEach(p=>addTarget(c,'<circle r="34" fill="#fff" opacity=".45" stroke="#35d0c0" stroke-width="7" stroke-dasharray="10 10"/>',p[0],p[1],{r:55}));setTool(c,'shampoo',860,180)}},
-{icon:'🧽',say:'Use the sponge. Clean the mud!',cheer:['Scrub my tummy!','Bye-bye, mud!','Hee hee!'],foam:true,effort:380,
- start:c=>{c.scene.querySelectorAll('.care-mud0').forEach(x=>x.remove());MUD.forEach(p=>addTarget(c,mud(),p[0],p[1],{r:55,s:.6}));setTool(c,'sponge',860,560)}},
-{icon:'🚿',say:'Shower! Rinse all the bubbles.',cheer:['Splash, splash!','The water is warm!'],rinse:true,
- start:c=>{if(c.foam.childNodes.length<40)HAIR.forEach(p=>foamAt(c,p[0],p[1],8));setTool(c,'shower',860,150)}},
-{icon:'🧺',say:'I am wet! Dry me with the towel.',effort:220,
- start:c=>{[...HAIR,[500,300],[420,330]].forEach(p=>addTarget(c,drop(),p[0],p[1],{r:45}));setTool(c,'towel',860,560)},
+ start:c=>{HAIR.forEach(p=>addTarget(c,'<circle r="34" fill="#fff" opacity=".45" stroke="#35d0c0" stroke-width="7" stroke-dasharray="10 10"/>',p[0],p[1],{r:55}));setTool(c,'shampoo')}},
+{icon:'🧽',say:'Take the sponge. Clean the mud!',cheer:['Scrub my tummy!','Bye-bye, mud!','Hee hee!'],foam:true,effort:380,
+ start:c=>{c.scene.querySelectorAll('.care-mud0').forEach(x=>x.remove());MUD.forEach(p=>addTarget(c,mud(),p[0],p[1],{r:55,s:.6}));setTool(c,'sponge')}},
+{icon:'🚿',say:'Take the shower again. Rinse all the bubbles.',cheer:['Splash, splash!','The water is warm!'],rinse:true,
+ start:c=>{if(c.foam.childNodes.length<40)HAIR.forEach(p=>foamAt(c,p[0],p[1],8));setTool(c,'shower')}},
+{icon:'🧺',say:'I am wet! Take the towel and dry me.',effort:220,
+ start:c=>{[...HAIR,[500,300],[420,330]].forEach(p=>addTarget(c,drop(),p[0],p[1],{r:45}));setTool(c,'towel')},
  end:c=>finish(c,'I am so clean and fluffy! I love you!',{clean:50,fun:10})}
 ];
 }
@@ -222,20 +243,27 @@ window.Care={teeth:()=>open(teeth),hands:()=>open(hands),bath:()=>open(bath),clo
 /* ---------- a Uni pede o que precisa ---------- */
 const want=document.createElement('button');want.id='want';want.hidden=true;$('#stage').appendChild(want);
 const FOODS=[['apple','🍎'],['banana','🍌'],['carrot','🥕'],['strawberry','🍓'],['milk','🥛'],['cake','🍰']];
-let need=null,asked=0;
+let need=null,asked=Date.now();
+const ocupado=()=>!!cur||!!document.querySelector('#aula.on,#danca.on,#jogo.on')||['learn','paint'].includes(U.tab());
+window.Care.ocupado=ocupado;
+function pedido(k){
+if(k==='hunger'){const f=rnd(FOODS);return{k,food:f[0],ic:f[1],say:`I'm hungry! I want ${f[0]==='milk'||f[0]==='cake'?'some':f[0]==='apple'?'an':'a'} ${f[0]}, please!`,go:()=>{U.quero(f[0]);U.go('eat')}}}
+if(k==='clean')return{k,ic:'🛁',say:"I'm dirty! Can you give me a bath?",go:()=>{U.go('daily');open(bath)}};
+if(k==='energy')return{k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep()};
+if(k==='love')return{k,ic:'💖',say:"I need a hug! Touch me, please.",go:()=>{pet.classList.add('near');setTimeout(()=>pet.classList.remove('near'),6000)}};
+if(k==='study')return{k,ic:'📚',say:"Let's learn together!",go:()=>U.go('learn')};
+return{k,ic:'🎈',say:"I'm bored. Let's play!",go:()=>U.go('play')};
+}
+window.Care.cuidar=async k=>{if($('#stage').classList.contains('night'))return U.go('daily');const n=pedido(k);if(k==='hunger'||k==='study'||k==='fun'){n.go();return}if(k==='love'){U.go('talk');await U.say(n.say);n.go();return}await U.say(n.say);n.go()};
 function check(){
 const S=U.S(),night=$('#stage').classList.contains('night');
-const list=[['hunger',S.hunger],['clean',S.clean],['energy',S.energy],['fun',S.fun]].filter(x=>x[1]<60).sort((a,b)=>a[1]-b[1]);
+const list=['hunger','clean','energy','fun','love','study'].map(k=>[k,S[k]]).filter(x=>x[1]<40).sort((a,b)=>a[1]-b[1]);
 const k=night||!list.length?null:list[0][0];
 $('#pet').classList.toggle('dirty',S.clean<60);
-if(!k){need=null;want.hidden=true;return}
-if(need&&need.k===k){want.hidden=U.tab()==='paint';return}
-if(k==='hunger'){const f=rnd(FOODS);need={k,food:f[0],ic:f[1],say:`I'm hungry! I want ${f[0]==='milk'||f[0]==='cake'?'some':f[0]==='apple'?'an':'a'} ${f[0]}, please!`,go:()=>U.go('eat')}}
-else if(k==='clean')need={k,ic:'🛁',say:"I'm dirty! Can you give me a bath?",go:()=>{U.go('daily');open(bath)}};
-else if(k==='energy')need={k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep()};
-else need={k,ic:'🎈',say:"I'm bored. Let's play!",go:()=>U.go('play')};
-want.innerHTML=`<span>${need.ic}</span>`;want.hidden=U.tab()==='paint';
-if(Date.now()-asked>25000&&!cur&&!document.querySelector('#jogo.on')&&$('#splash').style.display==='none'&&!$('#micarea')){asked=Date.now();U.say(need.say)}
+if(!k||ocupado()){if(!k)need=null;want.hidden=true;return}
+if(!need||need.k!==k){need=pedido(k);want.innerHTML=`<span>${need.ic}</span>`}
+want.hidden=false;
+if(Date.now()-asked>90000&&$('#splash').style.display==='none'&&!$('#micarea')){asked=Date.now();U.say(need.say)}
 }
 want.onclick=async()=>{if(!need)return;const n=need;await U.say(n.say);n.go()};
 setInterval(check,3000);
@@ -274,11 +302,11 @@ const pet=$('#pet');let pd=null,rub=0,lastLove=0;
 pet.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY,Date.now()];rub=0});
 pet.addEventListener('pointermove',e=>{
 if(!pd)return;rub+=Math.hypot(e.movementX,e.movementY);
-if(rub>60){rub=0;heart(e.clientX,e.clientY);if(Date.now()-lastLove>4000){lastLove=Date.now();U.anim('wiggle',900);U.say(rnd(['Hee hee! That tickles!','I love your hugs!','That feels so nice!']));U.bump({fun:5})}}
+if(rub>60){rub=0;heart(e.clientX,e.clientY);if(Date.now()-lastLove>4000){lastLove=Date.now();U.anim('wiggle',900);U.say(rnd(['Hee hee! That tickles!','I love your hugs!','That feels so nice!']));U.bump({love:20,fun:4})}}
 });
 addEventListener('pointerup',e=>{
 if(!pd)return;const tap=Math.hypot(e.clientX-pd[0],e.clientY-pd[1])<12&&Date.now()-pd[2]<400;pd=null;
-if(tap&&!$('#stage').classList.contains('night')){const near=pet.classList.toggle('near');if(near){U.say(rnd(['Here I am!','Hello, my friend!','Look at me!']));setTimeout(()=>pet.classList.remove('near'),4000)}}
+if(tap&&!$('#stage').classList.contains('night')){const near=pet.classList.toggle('near');if(near){U.bump({love:8});U.say(rnd(['Here I am!','Hello, my friend!','Look at me!']));setTimeout(()=>pet.classList.remove('near'),4000)}}
 });
 function heart(x,y){const s=document.createElement('div');s.className='star';s.textContent='💖';s.style.left=x-16+'px';s.style.top=y-16+'px';document.body.appendChild(s);s.animate([{opacity:1},{transform:'translateY(-110px) scale(1.5)',opacity:0}],{duration:900}).onfinish=()=>s.remove()}
 })();

@@ -67,3 +67,27 @@
 .au-uni{display:none}
 .au-acao{min-height:200px}
 }
+
+/* escolha grande: ela reconhece pelo desenho, sem precisar ler */
+.au-escolha{display:none;grid-area:ops;gap:18px;justify-content:center;align-items:stretch}
+#aula.escolha{grid-template:"top top" auto "meio lado" 1fr "ops ops" auto/1fr min(260px,24vw)}
+#aula.escolha .au-escolha{display:flex}
+#aula.escolha .au-acao{display:none}
+#aula .au-escolha .au-op{width:min(30vw,250px);padding:10px 6px;border-radius:28px;border:6px solid #fff;box-shadow:0 12px 26px #0007;transition:transform .2s}
+.au-escolha .au-op em{font-size:clamp(64px,13vh,118px);line-height:1.1}
+.au-escolha .au-op em img{width:1em;height:1em}
+.au-escolha .au-op b{font-size:clamp(18px,3vh,26px)}
+#aula .au-escolha .au-op.falando{transform:translateY(-12px) scale(1.08);border-color:#ffd159;background:#fff6d6}
+#aula .au-escolha .au-op.ok{border-color:#2fbf71}
+.au-vez{width:100%;background:#ffd159;color:#2b2150;border-radius:18px;padding:8px 10px;font-weight:800;font-size:24px;animation:au-pulsa 1.2s infinite}
+.au-vez img{width:1.1em;height:1.1em}
+#aula .au-mic.espera{opacity:.55}
+.au-frase span{font-size:19px}
+.au-frase span em{font-size:40px}
+.au-frase em img{width:46px;height:46px}
+.au-prog{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:8px 16px;margin-bottom:12px;font-weight:800;box-shadow:var(--press)}
+.au-prog div{flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.au-prog i{height:14px;border-radius:9px;background:#e6e0fb}
+.au-prog i.ok{background:linear-gradient(90deg,#1fc593,#7657ff)}
+.au-prog img{width:1.1em;height:1.1em}
+@media (orientation:portrait){#aula.escolha{grid-template:"top" auto "meio" 1fr "lado" auto "ops" auto/1fr}#aula.escolha .au-lado{min-height:0}}

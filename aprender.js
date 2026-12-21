@@ -28,7 +28,8 @@ const dorme=ms=>new Promise(r=>setTimeout(r,ms));
 function inicio(panel){
 const n=proxima(),f=feitas(),alvo=C[Math.min(n,C.length-1)];
 const prox=n<C.length?C[n]:C[Math.floor(Math.random()*C.length)];
-panel.innerHTML=`<div class="au-hero" data-au="${C.indexOf(prox)}"><img src="${prox.img}" alt=""><span class="au-play">▶</span><b>${n?'A new story!':'Tap a story to start!'}</b></div>
+const tot=C.filter(c=>f[c.id]).length;
+panel.innerHTML=`<div class="au-prog"><b>🏅 Level ${Math.min(4,Math.floor(tot/3)+1)}</b><div>${C.map(c=>`<i class="${f[c.id]?'ok':''}"></i>`).join('')}</div><span>${tot}/${C.length}</span></div><div class="au-hero" data-au="${C.indexOf(prox)}"><img src="${prox.img}" alt=""><span class="au-play">▶</span><b>${n?'A new story!':'Tap a story to start!'}</b></div>
 <div class="card">${CAPS.map(([e,nome],k)=>`<div class="sec"><h3>${e} ${nome}</h3></div><div class="au-fila">${C.slice(k*3,k*3+3).map((c,j)=>{const i=k*3+j,ab=i<=n;return `<button class="au-card ${i===n?'vez':''}" data-au="${i}" ${ab?'':'disabled'} aria-label="${c.curta}"><img src="${c.img}" alt="" loading="lazy"><span>${f[c.id]?'⭐'.repeat(Math.min(3,f[c.id])):ab?'▶':'🔒'}</span></button>`}).join('')}</div>`).join('')}</div>`;
 panel.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>abrir(+b.dataset.au));
 void alvo;
@@ -40,7 +41,9 @@ function sair(){fechar();U.go('learn')}
 function palco(c){
 el.innerHTML=`<div class="au-top"><button class="au-volta" aria-label="Back">←</button><div class="au-passos">${['👀','👆','🎤','🎬'].map(e=>`<i>${e}</i>`).join('')}</div><button class="au-ouvir" aria-label="Listen again">🔊</button></div>
 <div class="au-meio"><div class="au-cena"><img class="au-foto" src="${c.img}" alt=""><div class="au-pontos"></div></div></div>
-<div class="au-lado"><img class="au-uni" src="uni/parada.webp" alt=""><div class="au-frase"></div><div class="au-acao"></div></div>`;
+<div class="au-lado"><img class="au-uni" src="uni/parada.webp" alt=""><div class="au-frase"></div><div class="au-acao"></div></div>
+<div class="au-escolha"></div>`;
+el.classList.remove('escolha','filme','fim');
 $('.au-volta').onclick=sair;
 }
 let ultima='';
@@ -94,12 +97,20 @@ if(!await diz('Great job!',id))return false;
 const outros=Object.keys(VERBOS).filter(v=>v!==c.verbo).sort(()=>Math.random()-.5).slice(0,2);
 const ops=[c.verbo,...outros].sort(()=>Math.random()-.5),q=`What is the ${c.quem} doing?`;
 $('.au-pontos').innerHTML='';legenda([[c.eq,q]]);$('.au-frase span').classList.add('lido');
-$('.au-acao').innerHTML=ops.map(v=>`<button class="au-op" data-v="${v}"><em>${VERBOS[v]}</em>${v}</button>`).join('');
-const certo=new Promise(r=>el.querySelectorAll('.au-op').forEach(b=>b.onclick=()=>{
-if(b.dataset.v===c.verbo){b.classList.add('ok');U.chime(true);r()}else{b.classList.add('nao');U.chime(false);U.say('Good try! '+q)}}));
-if(!await diz(q,id))return false;await certo;if(id!==vivo)return false;
+el.classList.add('escolha');
+$('.au-escolha').innerHTML=ops.map(v=>`<button class="au-op" data-v="${v}" aria-label="${v}"><em>${VERBOS[v]}</em><b>${v}</b></button>`).join('');
+const botoes=[...el.querySelectorAll('.au-escolha .au-op')];
+let ouvindo=true;
+const certo=new Promise(r=>botoes.forEach(b=>b.onclick=()=>{
+ouvindo=false;botoes.forEach(x=>x.classList.remove('falando'));
+if(b.dataset.v===c.verbo){b.classList.add('ok');U.chime(true);r()}else{b.classList.add('nao');U.chime(false);U.say(cap(b.dataset.v)+'? Good try! '+q)}}));
+if(!await diz(q,id))return false;
+/* ela não lê: a Uni diz cada opção e acende o desenho */
+for(const b of botoes){if(!ouvindo||id!==vivo)break;b.classList.add('falando');if(!await diz(cap(b.dataset.v)+'?',id))return false;b.classList.remove('falando');await dorme(150)}
+if(ouvindo&&!await diz('Tap the picture!',id))return false;
+await certo;if(id!==vivo)return false;
 if(!await diz(cap(c.verbo)+'. Great job!',id))return false;
-$('.au-acao').innerHTML='';return true;
+$('.au-escolha').innerHTML='';el.classList.remove('escolha');return true;
 }
 
 /* 3. falar: ela grava a própria voz; para sozinho quando faz silêncio */
@@ -134,9 +145,15 @@ spans.forEach((s,i)=>setTimeout(()=>s.classList.add('lido'),350+i*650));
 if(!await diz(frase,id))return false;
 let tentativas=0;
 while(id===vivo){
-$('.au-acao').innerHTML=`<button class="au-mic pulsa" aria-label="Speak"><em>🎤</em><b>👆</b></button><p>Your turn!</p>`;
-const toque=new Promise(r=>$('.au-mic').onclick=r);
-U.say('Your turn! Tap the button and say it.');
+$('.au-acao').innerHTML=`<div class="au-vez">🗣️ Your turn!</div><button class="au-mic espera" aria-label="Speak"><em>🎤</em></button><p>Listen…</p>`;
+let tocou=false;
+const toque=new Promise(r=>$('.au-mic').onclick=()=>{tocou=true;r()});
+/* primeiro o convite e o modelo, devagar; depois o dedo aponta o botão */
+if(!await diz('Your turn! Repeat with me, please.',id))return false;
+spans.forEach(s=>s.classList.remove('lido'));
+spans.forEach((s,i)=>setTimeout(()=>s.classList.add('lido'),200+i*800));
+if(!tocou){ultima=frase;await U.say(frase,{pitch:1.1,rate:.65});if(id!==vivo)return false}
+if(!tocou){const m=$('.au-mic');m.classList.remove('espera');m.classList.add('pulsa');m.insertAdjacentHTML('beforeend','<b>👆</b>');$('.au-acao p').textContent='Tap and speak!';U.say('Tap the button and say it.')}
 await toque;if(id!==vivo)return false;
 window.Voz&&Voz.parar();try{speechSynthesis.cancel()}catch(e){}U.chime(true);await dorme(450);
 $('.au-acao').innerHTML=`<button class="au-mic ouvindo" aria-label="Done"><em>👂</em></button><div class="au-ondas">${'<i></i>'.repeat(9)}</div><p>I'm listening!</p>`;
@@ -147,7 +164,7 @@ await new Promise(r=>$('.au-grande').onclick=r);if(id!==vivo)return false;return
 }
 if(!g.falou&&tentativas++<1){if(!await diz("Good try! Let's try again!",id))return false;continue}
 if(g.falou&&g.url){
-vozes[frase]=g.url;
+vozes[frase]=g.url;U.conta('fala');
 $('.au-acao').innerHTML='<div class="au-mic toca"><em>🎧</em></div><p>That was you!</p>';
 if(!await diz('Listen to you!',id))return false;
 await ouvirDela(g.url);if(id!==vivo)return false;
@@ -195,7 +212,7 @@ if(!await encontrar(c,id))return;
 if(!vez&&!await falar(c,c.curta,curta,id))return;
 if(!await falar(c,c.cheia,cheia,id))return;
 if(!await historia(c,vez?[[c.cheia,cheia]]:[[c.curta,curta],[c.cheia,cheia]],id))return;
-feitas()[c.id]=vez+1;U.save();U.addStar(vez?1:3);U.bump({fun:8});
+feitas()[c.id]=vez+1;(U.S().auD=U.S().auD||{})[c.id]=Date.now();U.conta('story');U.bump({study:35});U.save();U.addStar(vez?1:3);U.bump({fun:8});
 el.classList.add('fim');
 $('.au-acao').innerHTML=`<div class="au-estrelas">⭐⭐⭐</div><button class="au-op mapa" aria-label="Stories"><em>🗺️</em></button>${i+1<C.length?'<button class="au-grande pulsa vai" aria-label="Next story"><em>▶️</em></button>':''}`;
 $('.mapa').onclick=sair;const v=el.querySelector('.vai');if(v)v.onclick=()=>abrir(i+1);

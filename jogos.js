@@ -42,7 +42,7 @@ FASE[g](n,id);
 }
 function venceu(g,n,stars){
 const id=vivo;const p=prog();p[g]=p[g]||{};const novo=!p[g][n];p[g][n]=Math.max(p[g][n]||0,stars);
-U.addStar(novo?stars:1);U.bump({fun:15});
+U.addStar(novo?stars:1);U.bump({fun:15});U.conta('jogo');
 const prox=n<JOGOS[g].n;
 const d=document.createElement('div');d.className='j-fim';
 d.innerHTML=`<div class="j-card"><img src="uni/feliz.webp" alt=""><div class="j-stars">${'⭐'.repeat(stars)}</div><h3>${stars===3?'Amazing!':'Great job!'}</h3>${prox?'<button class="btn" id="j-next">Next level ▶</button>':''}<button class="btn alt" id="j-map">Levels</button></div>`;
@@ -283,7 +283,7 @@ c.bezierCurveTo(...pt(.57,-.02),...pt(.8,0),...pt(1,0));}
 c.closePath();
 }
 async function quebra(n,id){
-const src=QUADROS[(n-1)%6],L=n<=4?2:n<=9?3:4,C=n<=4?3:4;
+const src=QUADROS[(n-1)%6],[L,C]=[[2,3],[3,3],[3,3],[3,4],[3,4],[4,4],[4,4],[4,5],[4,5],[4,6],[4,6],[4,6]][Math.min(n,12)-1];
 tela(`Level ${n}`,`<div class="j-quebra"><div class="j-lado"><img class="j-modelo" src="${src}" alt=""><div class="j-quadro"></div></div><div class="j-pecas"></div></div>`,()=>mapa('quebra'));
 const img=new Image();img.src=src;try{await img.decode()}catch(e){}if(id!==vivo)return;
 const corpo=$('.j-body'),BW=corpo.clientWidth-28,BH=corpo.clientHeight-20,deitado=BW>BH;

@@ -2,7 +2,8 @@
 (()=>{
 const NUM='zero one two three four five six seven eight nine ten'.split(' ');
 const chave=s=>(s.toLowerCase().replace(/’/g,"'").match(/[a-z0-9']+/g)||[]).map(t=>/^\d+$/.test(t)&&+t<=10?NUM[+t]:t).join(' ');
-const buffers={};let man=null,ctx=null,fontes=[],vez=0;
+const buffers={};let man=null,ctx=null,fontes=[],vez=0,vol=1,ganho=null;
+const saida=()=>{if(!ganho){ganho=AC().createGain();ganho.connect(ctx.destination)}ganho.gain.value=vol;return ganho};
 const carregando=fetch('voz/manifesto.json').then(r=>r.json()).then(m=>{man=m}).catch(()=>{});
 const AC=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
 const abrir=nome=>buffers[nome]||(buffers[nome]=fetch(`voz/${nome}.mp3`).then(r=>r.arrayBuffer()).then(a=>AC().decodeAudioData(a)).catch(e=>{delete buffers[nome];throw e}));
@@ -19,10 +20,10 @@ parar();const id=vez;const c=AC();await c.resume();
 const bufs=await Promise.all(lista.map(p=>abrir(p[0])));
 if(id!==vez)return;
 let t=c.currentTime+.02;
-const fins=lista.map((p,i)=>{const s=c.createBufferSource();s.buffer=bufs[i];s.playbackRate.value=velocidade;s.connect(c.destination);
+const fins=lista.map((p,i)=>{const s=c.createBufferSource();s.buffer=bufs[i];s.playbackRate.value=velocidade;s.connect(saida());
 const dur=p[2]-p[1];s.start(t,p[1],dur);t+=dur/velocidade+.12;fontes.push(s);
 return new Promise(r=>s.onended=r)});
 await fins[fins.length-1];
 }
-window.Voz={partes,tocar,parar,pronto:carregando};
+window.Voz={volume:v=>{vol=v;if(ganho)ganho.gain.value=v},partes,tocar,parar,pronto:carregando};
 })();
