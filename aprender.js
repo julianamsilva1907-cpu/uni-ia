@@ -152,7 +152,7 @@ const toque=new Promise(r=>$('.au-mic').onclick=()=>{tocou=true;r()});
 if(!await diz('Your turn! Repeat with me, please.',id))return false;
 spans.forEach(s=>s.classList.remove('lido'));
 spans.forEach((s,i)=>setTimeout(()=>s.classList.add('lido'),200+i*800));
-if(!tocou){ultima=frase;await U.say(frase,{pitch:1.1,rate:.65});if(id!==vivo)return false}
+if(!tocou){ultima=frase;await U.say(frase,{rate:.65});if(id!==vivo)return false}
 if(!tocou){const m=$('.au-mic');m.classList.remove('espera');m.classList.add('pulsa');m.insertAdjacentHTML('beforeend','<b>👆</b>');$('.au-acao p').textContent='Tap and speak!';U.say('Tap the button and say it.')}
 await toque;if(id!==vivo)return false;
 window.Voz&&Voz.parar();try{speechSynthesis.cancel()}catch(e){}U.chime(true);await dorme(450);

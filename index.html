@@ -516,7 +516,7 @@ if(gravado){
 try{speechSynthesis.cancel()}catch(e){}
 setTalking(true);
 const limite=gravado.reduce((n,p)=>n+p[2]-p[1],0)*1500+2500;
-return Promise.race([Voz.tocar(gravado,Math.max(.75,Math.min(1.3,(o.pitch||1.35)/1.35))),new Promise(r=>setTimeout(r,limite))]).catch(()=>{}).then(()=>setTalking(false));
+return Promise.race([Voz.tocar(gravado,1),new Promise(r=>setTimeout(r,limite))]).catch(()=>{}).then(()=>setTalking(false));
 }
 return new Promise(res=>{
 const ms=Math.min(6000,1200+text.length*95);
