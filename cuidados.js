@@ -244,7 +244,7 @@ window.Care={teeth:()=>open(teeth),hands:()=>open(hands),bath:()=>open(bath),clo
 const want=document.createElement('button');want.id='want';want.hidden=true;$('#stage').appendChild(want);
 const FOODS=[['apple','🍎'],['banana','🍌'],['carrot','🥕'],['strawberry','🍓'],['milk','🥛'],['cake','🍰']];
 let need=null,asked=Date.now();
-const ocupado=()=>!!cur||!!document.querySelector('#aula.on,#danca.on,#jogo.on')||['learn','paint'].includes(U.tab());
+const ocupado=()=>!!cur||!!document.querySelector('#aula.on,#danca.on,#jogo.on,#limite.on')||['learn','paint'].includes(U.tab());
 window.Care.ocupado=ocupado;
 function pedido(k){
 if(k==='hunger'){const f=rnd(FOODS);return{k,food:f[0],ic:f[1],say:`I'm hungry! I want ${f[0]==='milk'||f[0]==='cake'?'some':f[0]==='apple'?'an':'a'} ${f[0]}, please!`,go:()=>{U.quero(f[0]);U.go('eat')}}}
