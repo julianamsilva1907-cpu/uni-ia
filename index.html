@@ -511,7 +511,7 @@ function setTalking(v){pet.classList.toggle('talk',v)}
 function speak(text,o={}){
 window.Voz&&Voz.parar();
 window.Voz&&window.UVol&&Voz.volume(UVol());
-const gravado=S.sound&&!o.kid&&window.Voz&&Voz.partes(text,S.kid);
+const gravado=S.sound&&!o.kid&&window.Voz&&Voz.partes(text,S.kid,o.lento);
 if(gravado){
 try{speechSynthesis.cancel()}catch(e){}
 setTalking(true);

@@ -151,8 +151,9 @@ const toque=new Promise(r=>$('.au-mic').onclick=()=>{tocou=true;r()});
 /* primeiro o convite e o modelo, devagar; depois o dedo aponta o botão */
 if(!await diz('Your turn! Repeat with me, please.',id))return false;
 spans.forEach(s=>s.classList.remove('lido'));
-spans.forEach((s,i)=>setTimeout(()=>s.classList.add('lido'),200+i*800));
-if(!tocou){ultima=frase;await U.say(frase,{rate:.65});if(id!==vivo)return false}
+spans.forEach((s,i)=>setTimeout(()=>s.classList.add('lido'),200+i*1100));
+const devagar=()=>U.say(frase,{rate:.65,lento:true});$('.au-ouvir').onclick=devagar;
+if(!tocou){ultima=frase;await devagar();if(id!==vivo)return false}
 if(!tocou){const m=$('.au-mic');m.classList.remove('espera');m.classList.add('pulsa');m.insertAdjacentHTML('beforeend','<b>👆</b>');$('.au-acao p').textContent='Tap and speak!';U.say('Tap the button and say it.')}
 await toque;if(id!==vivo)return false;
 window.Voz&&Voz.parar();try{speechSynthesis.cancel()}catch(e){}U.chime(true);await dorme(450);

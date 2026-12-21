@@ -8,11 +8,13 @@ const carregando=fetch('voz/manifesto.json').then(r=>r.json()).then(m=>{man=m}).
 const AC=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
 const abrir=nome=>buffers[nome]||(buffers[nome]=fetch(`voz/${nome}.mp3`).then(r=>r.arrayBuffer()).then(a=>AC().decodeAudioData(a)).catch(e=>{delete buffers[nome];throw e}));
 document.addEventListener('pointerdown',()=>{AC().resume();carregando.then(()=>man&&new Set(Object.values(man).map(v=>v[0])).forEach(n=>abrir(n).catch(()=>{})))},{once:true,capture:true});
-function partes(texto,kid){
+function partes(texto,kid,lento){
 if(!man)return null;
 if(kid)texto=texto.split(kid).join('friend');
 const fr=(texto.match(/[^.!?]+[.!?]*/g)||[]).map(chave).filter(f=>f&&f!=='zzz');
-return fr.length&&fr.every(f=>man[f])?fr.map(f=>man[f]):null;
+/* na hora de repetir usa a gravação devagar (chave com ~), se existir */
+const pre=lento&&fr.every(f=>man['~'+f])?'~':'';
+return fr.length&&fr.every(f=>man[pre+f])?fr.map(f=>man[pre+f]):null;
 }
 function parar(){vez++;fontes.forEach(f=>{try{f.stop()}catch(e){}});fontes=[]}
 async function tocar(lista,velocidade){
