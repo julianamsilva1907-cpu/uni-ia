@@ -1,0 +1,12 @@
+/* Modo leve: tablets simples travam com desfoque, filtro e luzes grandes em movimento. */
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.glass,.pill,.bars,.gear,.tag{background:rgba(92,74,200,.78)}
+#scene .aurora{filter:none;animation:none;background:radial-gradient(closest-side,rgba(190,120,255,.55),transparent)!important}
+.pill svg,.dc-uni,#jogo .j-peca,.coz .item .em,#dedo span{filter:none!important}
+#pet.dirty~#univ{filter:none}
+/* o desenho antigo fica invisível atrás da Uni animada: não precisa se mexer */
+#stage.vid #pet *,#stage.dressed #pet *{animation:none!important}
+.au-foto.viva,#stage.vid.night #univ,#stage.dressed #roupa{animation:none}
+#pet{touch-action:none;-webkit-user-select:none;user-select:none}
+.star{will-change:transform,opacity}
+.inst{display:block;width:100%;margin-top:10px;background:none;border:2px solid currentColor;border-radius:99px;padding:10px;font:700 17px/1.2 inherit;color:#5b3fd6;cursor:pointer}

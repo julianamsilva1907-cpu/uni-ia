@@ -298,15 +298,15 @@ document.addEventListener('pointerup',drop_);document.addEventListener('pointerc
 document.querySelector('#panel').style.setProperty('touch-action','pan-y');
 
 /* carinho: passar o dedo faz coracoes, tocar faz a Uni chegar perto */
-const pet=$('#pet');let pd=null,rub=0,lastLove=0;
+const pet=$('#pet');let pd=null,rub=0,lastLove=0,ultimo=0;
 pet.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY,Date.now()];rub=0});
 pet.addEventListener('pointermove',e=>{
 if(!pd)return;rub+=Math.hypot(e.movementX,e.movementY);
-if(rub>60){rub=0;heart(e.clientX,e.clientY);if(Date.now()-lastLove>4000){lastLove=Date.now();U.anim('wiggle',900);U.say(rnd(['Hee hee! That tickles!','I love your hugs!','That feels so nice!']));U.bump({love:20,fun:4})}}
+if(rub>60&&Date.now()-ultimo>220){rub=0;ultimo=Date.now();heart(e.clientX,e.clientY);if(Date.now()-lastLove>4000){lastLove=Date.now();U.anim('wiggle',900);U.say(rnd(['Hee hee! That tickles!','I love your hugs!','That feels so nice!']));U.bump({love:20,fun:4})}}
 });
 addEventListener('pointerup',e=>{
 if(!pd)return;const tap=Math.hypot(e.clientX-pd[0],e.clientY-pd[1])<12&&Date.now()-pd[2]<400;pd=null;
 if(tap&&!$('#stage').classList.contains('night')){const near=pet.classList.toggle('near');if(near){U.bump({love:8});U.say(rnd(['Here I am!','Hello, my friend!','Look at me!']));setTimeout(()=>pet.classList.remove('near'),4000)}}
 });
-function heart(x,y){const s=document.createElement('div');s.className='star';s.textContent='💖';s.style.left=x-16+'px';s.style.top=y-16+'px';document.body.appendChild(s);s.animate([{opacity:1},{transform:'translateY(-110px) scale(1.5)',opacity:0}],{duration:900}).onfinish=()=>s.remove()}
+function heart(x,y){if(document.querySelectorAll('.star').length>=6)return;const s=document.createElement('div');s.className='star';s.textContent='💖';s.style.left=x-16+'px';s.style.top=y-16+'px';document.body.appendChild(s);s.animate([{opacity:1},{transform:'translateY(-110px) scale(1.5)',opacity:0}],{duration:900});setTimeout(()=>s.remove(),950)}
 })();

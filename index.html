@@ -329,6 +329,7 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <link rel="stylesheet" href="guia.css">
 <link rel="stylesheet" href="cozinha.css">
 <link rel="stylesheet" href="celular.css">
+<link rel="stylesheet" href="leve.css">
 </head>
 <body>
 <div id="scene" aria-hidden="true">
@@ -555,12 +556,12 @@ o.connect(g);g.connect(ac.destination);o.start(T);o.stop(T+.3)});}catch(e){}
 }
 function burst(n=8){
 const r=pet.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height*.35;
-for(let i=0;i<n;i++){
+for(let i=0;i<Math.min(n,6);i++){
 const s=document.createElement('div');s.className='star';s.textContent=rnd(['⭐','✨','💖','🌈']);
 s.style.left=cx+'px';s.style.top=cy+'px';document.body.appendChild(s);
 const dx=(Math.random()-.5)*340, dy=-80-Math.random()*200;
 const a=s.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(1.3)`,opacity:0}],{duration:1100+Math.random()*500,easing:'ease-out'});
-a.onfinish=()=>s.remove();
+setTimeout(()=>s.remove(),1700);
 }
 }
 function addStar(n=1){S.stars+=n;save();$('#stars').textContent=S.stars;burst(8);chime(true)}
@@ -590,7 +591,7 @@ let tab='learn',flow=0;
 const R={},A={};
 function go(id){
 if(sleeping)wakeUp(true);
-flow++;tab=id;document.body.classList.remove('papelzao');
+flow++;tab=id;document.querySelectorAll('.star').forEach(s=>s.remove());document.body.classList.remove('papelzao');
 document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
 panel.scrollTop=0;panel.className='panel';document.body.classList.toggle('cozinha',id==='eat');$('#app').classList.toggle('painting',id==='paint');
 R[id]();
@@ -1443,6 +1444,7 @@ upgrade(document.body);
 window.U={quero:f=>{R.eat.quero=f},conta,words:()=>WORDS,save:()=>save(),say,bump,addStar,chime,anim,go,sleep,S:()=>S,tab:()=>tab};
 })();
 </script>
+<script src="instalar.js"></script>
 <script src="voz.js"></script>
 <script src="cuidados.js"></script>
 <script src="jogos.js"></script>
