@@ -22,7 +22,7 @@ quebra:{nome:'Puzzle',ic:'🧩',n:12,say:"Let's build the puzzle!"}
 };
 function tela(titulo,corpo,voltar,extra=''){
 el.classList.add('on');
-el.innerHTML=`<div class="j-top"><button class="j-back" aria-label="Back">←</button><b>${titulo}</b><span class="j-info">${extra}</span></div><div class="j-body">${corpo}</div>`;
+el.innerHTML=`<div class="j-top"><button class="j-back" aria-label="Back"><i>←</i><small>Back</small></button><b>${titulo}</b><span class="j-info">${extra}</span></div><div class="j-body">${corpo}</div>`;
 $('.j-back').onclick=voltar;
 }
 function mapa(g){
@@ -45,11 +45,12 @@ const id=vivo;const p=prog();p[g]=p[g]||{};const novo=!p[g][n];p[g][n]=Math.max(
 U.addStar(novo?stars:1);U.bump({fun:15});U.conta('jogo');
 const prox=n<JOGOS[g].n;
 const d=document.createElement('div');d.className='j-fim';
-d.innerHTML=`<div class="j-card"><img src="uni/feliz.webp" alt=""><div class="j-stars">${'⭐'.repeat(stars)}</div><h3>${stars===3?'Amazing!':'Great job!'}</h3>${prox?'<button class="btn" id="j-next">Next level ▶</button>':''}<button class="btn alt" id="j-map">Levels</button></div>`;
+d.innerHTML=`<div class="j-card"><img src="uni/feliz.webp" alt=""><div class="j-stars">${'⭐'.repeat(stars)}</div><h3>${stars===3?'Amazing!':'Great job!'}</h3>${prox?'<button class="btn" id="j-next">Next level ▶</button>':''}<button class="btn alt" id="j-map">Levels</button><button class="btn alt" id="j-sair">✕ Exit</button></div>`;
 el.appendChild(d);
 U.say((stars===3?'Three stars! Amazing!':stars===2?'Two stars! Great job!':'One star! You did it!'));
 if(prox)d.querySelector('#j-next').onclick=()=>fase(g,n+1);
 d.querySelector('#j-map').onclick=()=>mapa(g);
+d.querySelector('#j-sair').onclick=fechar;
 }
 const notaPorErros=e=>e<=1?3:e<=3?2:1;
 

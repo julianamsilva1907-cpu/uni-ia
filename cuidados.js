@@ -249,7 +249,7 @@ window.Care.ocupado=ocupado;
 function pedido(k){
 if(k==='hunger'){const f=rnd(FOODS);return{k,food:f[0],ic:f[1],say:`I'm hungry! I want ${f[0]==='milk'||f[0]==='cake'?'some':f[0]==='apple'?'an':'a'} ${f[0]}, please!`,go:()=>{U.quero(f[0]);U.go('eat')}}}
 if(k==='clean')return{k,ic:'🛁',say:"I'm dirty! Can you give me a bath?",go:()=>{U.go('daily');open(bath)}};
-if(k==='energy')return{k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep()};
+if(k==='energy'){const h=new Date().getHours();return h>=19||h<6?{k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep('night')}:{k,ic:'😌',say:"I'm tired. I want to rest a little.",go:()=>U.sleep('rest')}}
 if(k==='love')return{k,ic:'💖',say:"I need a hug! Touch me, please.",go:()=>{pet.classList.add('near');setTimeout(()=>pet.classList.remove('near'),6000)}};
 if(k==='study')return{k,ic:'📚',say:"Let's learn together!",go:()=>U.go('learn')};
 return{k,ic:'🎈',say:"I'm bored. Let's play!",go:()=>U.go('play')};

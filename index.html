@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b1b6e">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icone-uni-192.png">
+<link rel="icon" href="icone-uni-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#21184a;--soft:#6f668f;--line:#ece8fa;--violet:#7657ff;--orchid:#c455ea;--rose:#ff5fa2;--sun:#ffc54d;--mint:#1fc593;--grad:linear-gradient(135deg,#7657ff,#c455ea 60%,#ff6fae);--shadow:0 14px 34px -14px rgba(30,12,90,.45);--press:0 6px 16px -8px rgba(30,12,90,.4)}
@@ -326,6 +327,8 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <link rel="stylesheet" href="aprender.css">
 <link rel="stylesheet" href="danca.css">
 <link rel="stylesheet" href="guia.css">
+<link rel="stylesheet" href="cozinha.css">
+<link rel="stylesheet" href="celular.css">
 </head>
 <body>
 <div id="scene" aria-hidden="true">
@@ -563,7 +566,7 @@ a.onfinish=()=>s.remove();
 function addStar(n=1){S.stars+=n;save();$('#stars').textContent=S.stars;burst(8);chime(true)}
 let sleeping=false;
 function updBars(){
-const B=[['hunger','🍎','Food'],['clean','🛁','Bath'],['love','💖','Hugs'],['study','📚','Study'],['fun','🎈','Play'],['energy','🌙','Sleep']];
+const B=[['hunger','🍎','Food'],['clean','🛁','Bath'],['love','💖','Hugs'],['study','📚','Study'],['fun','🎈','Play'],['energy','🌙','Rest']];
 $('#bars').innerHTML=B.map(([k,e,n])=>{const v=Math.round(S[k]);return `<button class="bat ${v<25?'baixa':v<55?'meia':''}" data-bat="${k}" aria-label="${n} ${v}%"><i><u style="height:${Math.max(6,v)}%"></u><span>${e}</span></i><small>${n}</small></button>`}).join('');
 $('#stars').textContent=S.stars;
 if(!sleeping)pet.dataset.m=Math.min(S.hunger,S.fun,S.clean,S.energy)<25?'sad':'happy';
@@ -587,9 +590,9 @@ let tab='learn',flow=0;
 const R={},A={};
 function go(id){
 if(sleeping)wakeUp(true);
-flow++;tab=id;
+flow++;tab=id;document.body.classList.remove('papelzao');
 document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
-panel.scrollTop=0;panel.className='panel';$('#app').classList.toggle('painting',id==='paint');
+panel.scrollTop=0;panel.className='panel';document.body.classList.toggle('cozinha',id==='eat');$('#app').classList.toggle('painting',id==='paint');
 R[id]();
 }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('.nb');if(b)go(b.dataset.tab)});
@@ -648,22 +651,22 @@ panel.insertAdjacentHTML('beforeend',`<div style="text-align:center"><button cla
 A.more=()=>go('talk');
 const F=(e,n,c,v,o={})=>({e,n,c,v,...o});
 const MEALS={
-breakfast:['🥣','Breakfast',"Breakfast time! What do you want?",[F('🍞','bread','brown',18,{none:1}),F('🥚','egg','white',16),F('🧀','cheese','yellow',16,{none:1}),F('🥞','pancake','sweet',18),F('🥣','cereal','crunchy',18,{none:1}),F('🍌','banana','yellow',18),F('🍯','honey','sweet',8,{none:1})]],
-lunch:['🍽️','Lunch',"Lunch time! What do you want?",[F('🍚','rice','white',20,{none:1}),F('🍗','chicken','yummy',20,{none:1}),F('🍝','pasta','yummy',20,{none:1}),F('🍲','soup','hot',18,{none:1,adj:1}),F('🥕','carrot','orange',18),F('🥦','broccoli','green',20,{none:1}),F('🍅','tomato','red',14),F('🥗','salad','green',14,{none:1})]],
-snack:['🍎','Snack',"Snack time! What do you want?",[F('🍎','apple','red',16),F('🍓','strawberry','red',14),F('🍇','grapes','purple',14,{none:1}),F('🍉','watermelon','red',14,{none:1}),F('🥪','sandwich','yummy',18),F('🍪','cookie','sweet',10,{treat:1}),F('🍰','cake','sweet',10,{treat:1,none:1}),F('🍦','ice cream','cold',10,{treat:1,none:1,adj:1}),F('🍕','pizza','hot',16,{none:1,adj:1})]],
-drink:['🥤','Drinks',"I'm thirsty! What can I drink?",[F('💧','water','cold',10,{none:1,adj:1,bebe:1}),F('🥛','milk','white',12,{none:1,bebe:1}),F('🧃','juice','sweet',12,{none:1,bebe:1}),F('🍫','chocolate milk','sweet',12,{none:1,bebe:1,treat:1}),F('🍋','lemonade','cold',10,{none:1,adj:1,bebe:1}),F('🥥','coconut water','sweet',10,{none:1,bebe:1})]]
+breakfast:['🥣','Breakfast',"Breakfast time! What do you want?",[F('🍞','bread','brown',18,{none:1}),F('🥚','egg','white',16),F('🧀','cheese','yellow',16,{none:1}),F('🥞','pancake','sweet',18),F('🥣','cereal','crunchy',18,{none:1}),F('🍯','honey','sweet',8,{none:1}),F('🍪','cookie','sweet',10,{treat:1}),F('🍰','cake','sweet',10,{treat:1,none:1})]],
+lunch:['🍽️','Lunch',"Lunch time! What do you want?",[F('🍚','rice','white',20,{none:1}),F('🍗','chicken','yummy',20,{none:1}),F('🍝','pasta','yummy',20,{none:1}),F('🍲','soup','hot',18,{none:1,adj:1}),F('🍕','pizza','hot',16,{none:1,adj:1}),F('🥪','sandwich','yummy',18)]],
+fruit:['🍎','Fruits',"Snack time! What do you want?",[F('🍎','apple','red',16),F('🍌','banana','yellow',18),F('🍓','strawberry','red',14),F('🍇','grapes','purple',14,{none:1}),F('🍉','watermelon','red',14,{none:1}),F('🥕','carrot','orange',18),F('🥦','broccoli','green',20,{none:1}),F('🍅','tomato','red',14),F('🥗','salad','green',14,{none:1})]],
+drink:['🥤','Fridge',"I'm thirsty! What can I drink?",[F('💧','water','cold',10,{none:1,adj:1,bebe:1}),F('🥛','milk','white',12,{none:1,bebe:1}),F('🧃','juice','sweet',12,{none:1,bebe:1}),F('🍫','chocolate milk','sweet',12,{none:1,bebe:1,treat:1}),F('🍋','lemonade','cold',10,{none:1,adj:1,bebe:1}),F('🥥','coconut water','sweet',10,{none:1,bebe:1}),F('🍦','ice cream','cold',10,{treat:1,none:1,adj:1})]]
 };
 const FOODS=Object.values(MEALS).flatMap(m=>m[3]);
 let meal='';
 R.eat=()=>{
 const h=new Date().getHours(),quero=R.eat.quero;R.eat.quero='';
 if(quero)meal=Object.keys(MEALS).find(k=>MEALS[k][3].some(f=>f.n===quero));
-if(!meal)meal=h<11?'breakfast':h<15?'lunch':'snack';
+if(!meal)meal=h<11?'breakfast':h<15?'lunch':h<18?'fruit':'lunch';
 desenhaComida();say(quero?"I'm hungry! What do you want to give me?":MEALS[meal][2]);
 };
 function desenhaComida(){
-panel.innerHTML=`<div class="tabs meal-tabs">${Object.entries(MEALS).map(([k,m])=>`<button class="tab ${k===meal?'on':''}" data-a="meal" data-v="${k}">${m[0]} ${m[1]}</button>`).join('')}</div>
-<div class="card"><div class="grid">${MEALS[meal][3].map(f=>`<button class="item ${f.bebe?'bebida':''}" data-a="food" data-v="${FOODS.indexOf(f)}"><span class="em">${f.e}</span>${f.n}</button>`).join('')}</div></div>`;
+panel.innerHTML=`<div class="coz-abas">${Object.entries(MEALS).map(([k,m])=>`<button class="tab ${k===meal?'on':''}" data-a="meal" data-v="${k}"><span>${m[0]}</span>${m[1]}</button>`).join('')}</div>
+<div class="coz coz-${meal}"><div class="coz-itens">${MEALS[meal][3].map(f=>`<button class="item ${f.bebe?'bebida':''}" data-a="food" data-v="${FOODS.indexOf(f)}"><span class="em">${f.e}</span><span class="nome">${f.n}</span></button>`).join('')}</div></div>`;
 }
 A.meal=(b,k)=>{++flow;meal=k;desenhaComida();say(MEALS[k][2])};
 function fly(emoji,from,bebe){
@@ -786,6 +789,7 @@ const ACTS=[
 {id:'hands',e:'🧼',n:'Wash hands',target:'🖐️',cnt:4,verb:'Scrub!',start:"Wash your hands with soap!",done:"Clean hands! Good job!",st:{clean:20}},
 {id:'dress',e:'👚',n:'Get dressed'},
 {id:'breakfast',e:'🥣',n:'Eat'},
+{id:'rest',e:'😌',n:'Take a rest'},
 {id:'sleep',e:'🌙',n:'Go to sleep'}
 ];
 R.daily=()=>{
@@ -795,7 +799,8 @@ say("What do we do now?");
 A.act=(b,id)=>{
 const a=ACTS.find(x=>x.id===id);
 if(window.Care&&Care[id]){flow++;return Care[id]()}
-if(id==='sleep')return sleep();
+if(id==='sleep')return sleep('night');
+if(id==='rest')return sleep('rest');
 if(id==='dress')return go('wear');
 if(id==='breakfast')return go('eat');
 const fid=++flow;let n=0;
@@ -809,16 +814,21 @@ else{draw();panel.querySelector('.target').disabled=true;bump(a.st);await say(`$
 };
 };
 A.backd=()=>go('daily');
-async function sleep(){
+/* de dia ela só descansa; à noite ela dorme */
+const eNoite=()=>{const h=new Date().getHours();return h>=19||h<6};
+async function sleep(modo){
 const id=++flow;sleeping=true;
-$('#stage').classList.add('night');pet.dataset.m='sleep';$('#win').textContent='🌙';
-panel.innerHTML=`<div class="card center"><div class="big">🌙</div><p class="hint">Shhh... {pet} is sleeping.</p><button class="btn" data-a="wake">Wake up</button></div>`.replace('{pet}',S.pet);
-await say("Good night, {kid}! Sweet dreams. Zzz...");
+const noite=modo==='night'||(modo!=='rest'&&eNoite());
+document.body.classList.remove('cozinha','papelzao');$('#app').classList.remove('painting');panel.className='panel';
+$('#stage').classList.toggle('rest',!noite);$('#stage').classList.add('night');pet.dataset.m='sleep';$('#win').textContent=noite?'🌙':'☀️';
+panel.innerHTML=`<div class="card center"><div class="big">${noite?'🌙':'😌'}</div><p class="hint">Shhh... ${S.pet} is ${noite?'sleeping':'resting'}.</p><button class="btn" data-a="wake">${noite?'Wake up':'All rested'}</button></div>`;
+await say(noite?"Good night, {kid}! Sweet dreams. Zzz...":"I'm going to rest a little. See you later.");
 }
 function wakeUp(silent){
-sleeping=false;$('#stage').classList.remove('night');$('#win').textContent='☀️';
+const descanso=$('#stage').classList.contains('rest');
+sleeping=false;$('#stage').classList.remove('night','rest');$('#win').textContent='☀️';
 bump({energy:100});updBars();
-if(!silent){say("Good morning, {kid}! I feel great!");addStar(1);anim('jump',1800);}
+if(!silent){say(descanso?"I feel great! Thank you!":"Good morning, {kid}! I feel great!");addStar(1);anim('jump',1800);}
 }
 A.wake=async()=>{wakeUp();await wait(2500);go('daily')};
 R.play=()=>{
@@ -1226,7 +1236,7 @@ lx.putImageData(img,0,0);LD=d;buildLabels();
 function composite(w,h){
 const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(PC,0,0,w,h);x.drawImage(LC,0,0,w,h);return c;
 }
-function pos(e){const r=STACK.getBoundingClientRect();return[(e.clientX-r.left)*CW/r.width,(e.clientY-r.top)*CH/r.height]}
+function pos(e){const r=STACK.getBoundingClientRect();if(STACK.dataset.virado)return[(e.clientY-r.top)*CW/r.height,(r.right-e.clientX)*CH/r.width];return[(e.clientX-r.left)*CW/r.width,(e.clientY-r.top)*CH/r.height]}
 STACK.style.touchAction='none';
 const mkc=()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;return c};
 const BASEC=mkc(),SLC=mkc(),MLC=mkc(),RC=mkc();
@@ -1308,7 +1318,11 @@ if(P.strokes%5===0&&!P.goal){P.goal=rnd(PAL.filter(c=>c[1]!==P.color));say(`Can 
 }
 function fit(){
 const box=$('#cvbox');if(!box)return;
-const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+let w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+const virado=!!box.closest('.ps.grande')&&innerHeight>innerWidth;if(virado)[w,h]=[h,w];
+STACK.dataset.virado=virado?'1':'';
+Object.assign(STACK.style,virado?{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%) rotate(90deg)'}:{position:'',left:'',top:'',transform:''});
+box.style.position=virado?'relative':'';
 let cw=w,ch=w*CH/CW;if(ch>h){ch=h;cw=h*CW/CH}
 STACK.style.width=cw+'px';STACK.style.height=ch+'px';
 }
@@ -1323,11 +1337,12 @@ say("Let's learn first! Then we paint together!");return;
 panel.className='panel paint';
 panel.innerHTML=`<div class="ps">
 <div class="tl">${TOOLS.map(t=>`<button class="tb ${P.tool===t[0]?'on':''}" data-a="ptool" data-v="${t[0]}" aria-label="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('')}
+<button class="tb tb-big" data-a="pbig" aria-label="Big paper">🔍<small>Big</small></button>
 <button class="tb" data-a="pundo" aria-label="Undo">↩️<small>Undo</small></button>
 <button class="tb" data-a="ppages" aria-label="Pages">🖼️<small>Pages</small></button>
 <button class="tb" data-a="psave" aria-label="Save">💾<small>Save</small></button>
 <button class="tb" data-a="pgal" aria-label="My art">📁<small>My art</small></button></div>
-<div class="cvbox" id="cvbox"></div>
+<div class="cvbox" id="cvbox"></div><button class="ps-x" data-a="pbig" aria-label="Voltar">✕</button>
 <div class="sub" id="psub"></div>
 <div class="pal">${PAL.map((c,i)=>`<button class="sw-b" data-a="pcolor" data-v="${i}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('')}</div></div>`;
 $('#cvbox').append(STACK);fit();syncPalette();renderSub();
@@ -1347,6 +1362,7 @@ if(P.goal&&P.goal[1]===c[1]){P.goal=null;addStar(1);say(`Yes! ${cap(c[0])}! Grea
 syncPalette()};
 A.psize=(b,i)=>{P.si=+i;renderSub()};
 A.pshape=(b,v)=>{P.shape=v;renderSub();say(cap(v)+'!');touch(v)};
+A.pbig=()=>{const p=$('.ps');if(!p)return;const g=p.classList.toggle('grande');document.body.classList.toggle('papelzao',g);fit();say(g?'Big paper!':'Okay!')};
 A.pundo=()=>{const s=P.undo.pop();if(s){px.putImageData(s,0,0);say("Oops! Undo!")}};
 let pickTema='Uni';
 function renderPick(){
@@ -1434,5 +1450,6 @@ window.U={quero:f=>{R.eat.quero=f},conta,words:()=>WORDS,save:()=>save(),say,bum
 <script src="danca.js"></script>
 <script src="uni-video.js"></script>
 <script src="guia.js"></script>
+<script src="celular.js"></script>
 </body>
 </html>

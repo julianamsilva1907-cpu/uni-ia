@@ -34,7 +34,7 @@ U().save();tiraDedo();setTimeout(conferir,100);
 
 /* ---------- limite de tempo ---------- */
 const sono=document.createElement('div');sono.id='limite';
-sono.innerHTML=`<img src="uni/dormindo.webp" alt="Uni dormindo"><h2>Good night!</h2><p>See you tomorrow!</p>
+sono.innerHTML=`<img src="uni/dormindo.webp" alt="Uni dormindo"><h2></h2><p></p>
 <button class="lm-pais" type="button">Pais: segure 3 segundos</button>
 <div class="lm-op"><button type="button" data-l="mais">Mais 10 minutos</button><button type="button" data-l="livre">Liberar por hoje</button></div>`;
 document.body.appendChild(sono);
@@ -52,8 +52,10 @@ function dormir(){
 if(sono.classList.contains('on'))return;
 window.Aprender&&Aprender.fechar();window.Danca&&Danca.fechar();window.Care&&Care.close&&Care.close();
 q('#jogo')&&q('#jogo').classList.remove('on');q('#menu').classList.remove('open');tiraDedo();
+const h=new Date().getHours(),noite=h>=19||h<6;
+sono.querySelector('h2').textContent=noite?'Good night!':'Time to rest!';sono.querySelector('p').textContent=noite?'See you tomorrow!':'See you later!';
 sono.classList.remove('pais');sono.classList.add('on');
-U().say("I'm so sleepy. Good night! See you tomorrow!");
+U().say(noite?"I'm so sleepy. Good night! See you tomorrow!":"I'm tired. I need to rest. See you later!");
 }
 function conferir(){
 const u=uso();

@@ -1,0 +1,107 @@
+/* descanso de dia: sem escurecer o quarto */
+body:has(.stage.night.rest) #scene{filter:none}
+.stage.night.rest #win{background:radial-gradient(circle at 35% 35%,#fffbe8,#ffd166 70%);box-shadow:0 0 50px 16px rgba(255,205,110,.45)}
+
+/* jogos: o botão de voltar bem visível */
+#jogo .j-back{width:auto;height:56px;min-width:56px;padding:0 18px 0 14px;border-radius:99px;display:flex;align-items:center;gap:6px;border:4px solid #ffd159;flex:none}
+.j-back i{font-style:normal}.j-back small{font-size:18px}
+
+.ps-x{display:none}
+.tb-big{display:none}
+
+/* ===== celular em pé ===== */
+@media (max-width:620px) and (orientation:portrait){
+.main{grid-template-rows:minmax(0,.95fr) minmax(0,1.15fr);gap:6px}
+body.cozinha #scene::after,body.camarim #scene::after{bottom:auto;height:calc(var(--chao,50%) + 14px);background-position:center bottom}
+#app:has(.cam-tabs) .main,#app:has(.coz) .main{grid-template-rows:minmax(0,.85fr) minmax(0,1.25fr)}
+/* o balão fica em cima e a Uni embaixo dele, sem cobrir */
+.bubble{font-size:15px;line-height:1.2;padding:6px 6px 6px 12px;border-radius:18px;min-height:0;gap:8px;top:0}
+.bubble::after{display:none}
+.bubble button{width:38px;height:38px}
+.bubble button svg{width:20px;height:20px}
+.tag,#win{display:none}
+#pet{height:calc(96% - var(--bh,60px));bottom:2%}
+#univ{height:calc(104% - var(--bh,60px));bottom:-5%}
+#roupa{height:calc(98% - var(--bh,60px));bottom:2%}
+#pet.near{height:calc(112% - var(--bh,60px));bottom:-10%}
+#pet.near~#univ{height:calc(120% - var(--bh,60px));bottom:-14%}
+#stage.dressed #pet.near~#roupa{height:calc(108% - var(--bh,60px));bottom:-6%}
+body.espelho #stage.dressed #roupa{scale:1.5;transform-origin:50% 0}
+#stage.vid.night #univ{width:auto;height:calc(100% - var(--bh,60px));max-width:100%;bottom:0}
+#want{width:60px;height:60px;font-size:32px;right:3%;top:auto;bottom:6%}
+.floor{height:12%}
+/* cartões e botões menores */
+.card,.hero{padding:12px;border-radius:24px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.item{min-height:92px;font-size:14px;padding:8px 2px;border-radius:18px}
+.item .em{font-size:42px}
+.choice{min-height:56px;font-size:18px}
+.choice .em,.sw{width:42px;height:42px;font-size:26px}
+.hint{font-size:15px;margin-bottom:8px}
+/* camarim: categorias numa linha que desliza */
+.cam-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-bottom:6px;padding-bottom:2px}
+.cam-tabs .tab{flex:none;padding:6px 12px;min-height:44px;font-size:16px}
+.cam-acts{flex-wrap:nowrap;margin-bottom:6px;gap:6px}
+.cam-acts .tab{min-height:38px;padding:4px 10px;font-size:14px}
+.cam-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cam-grid .item{min-height:96px}
+.mini,.mini img{height:76px;max-height:76px}
+/* cozinha */
+.coz-abas{gap:4px;margin-bottom:6px}
+.coz-abas .tab{font-size:13px;padding:4px 2px;border-radius:14px}
+.coz-abas .tab span{font-size:24px}
+.coz-itens{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4px}
+.coz .item .em{font-size:48px}
+.coz .item .nome{font-size:12.5px;padding:1px 6px}
+.coz-lunch .item::before,.coz-breakfast .item::before{width:80px;height:34px;margin-top:-17px}
+.coz-fruit .item::before{width:74px;height:28px;margin-top:-13px}
+.coz-lunch,.coz-breakfast{padding:14px 4px 10px;border-width:7px 6px 12px}
+.coz-fruit{padding:36px 6px 10px}
+.coz-drink{padding:10px 18px 12px 6px;border-width:8px}
+/* pintura: o papel ocupa a largura toda */
+#app.painting .main{grid-template-rows:minmax(0,1fr)}
+#app.painting .stage{display:none}
+.tb-big{display:flex}
+.ps{gap:6px;padding:8px 6px;border-radius:22px;grid-template-rows:auto minmax(0,1fr) auto auto}
+.ps .tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46px;gap:4px}
+.ps .tl .tb{width:auto;height:auto;font-size:21px;border-radius:12px}
+.tb small{font-size:9px}
+.ps .sub{min-height:48px;padding:2px}
+.sz,.sh{min-width:44px;height:44px;border-radius:12px}
+.ps .pal .sw-b{width:38px;height:38px}
+/* papel grande: tela toda, desenho deitado */
+.ps.grande{position:fixed;inset:0;z-index:50;border-radius:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"cv cv" "pal x";background:#efeaff}
+.ps.grande .tl,.ps.grande .sub{display:none}
+.ps.grande .ps-x{display:block;grid-area:x;width:48px;height:48px;border-radius:50%;background:var(--violet);color:#fff;font-size:22px;font-weight:800;align-self:center}
+body.papelzao .top,body.papelzao .nav{visibility:hidden}
+body.papelzao .panel>*{animation:none}
+/* história, dança e banho */
+.au-escolha .au-op em{font-size:clamp(52px,9vh,80px)}
+#aula .au-escolha .au-op{min-width:0;flex:1}
+.au-escolha{gap:8px}
+#danca h2{font-size:22px;margin-top:64px}
+}
+
+/* ===== celular deitado ===== */
+@media (orientation:landscape) and (max-height:500px){
+.top{padding:4px 10px}.bar{width:32px;height:32px}.bat i{height:30px;width:28px}.bat small{display:none}.pill{font-size:18px}.pill svg{width:22px;height:22px}.gear{width:38px;height:38px}.gear small{display:none}
+.nav{margin:2px auto 4px;padding:2px 8px}.nb{min-height:40px;font-size:10px;gap:1px}.nb .ic{width:28px;height:28px;border-radius:10px}.nb .ic svg{width:19px;height:19px}
+.bubble{font-size:14px;padding:5px 5px 5px 10px;min-height:0}.bubble button{width:34px;height:34px}.bubble::after,.tag{display:none}
+#pet{height:calc(96% - var(--bh,50px))}#univ{height:calc(104% - var(--bh,50px));bottom:-5%}#roupa{height:calc(98% - var(--bh,50px))}
+#app.painting .top,#app.painting .stage{display:none}
+#app.painting{grid-template-rows:minmax(0,1fr) auto}
+#app.painting .main{grid-template-columns:minmax(0,1fr)}
+.ps{gap:6px;padding:6px}
+.ps .tl{grid-template-columns:repeat(3,44px);grid-auto-rows:40px;align-content:start}
+.ps .tl .tb{font-size:20px}.ps .tl .tb small{display:none}
+.ps .pal{grid-template-columns:repeat(2,34px);grid-auto-rows:34px;gap:5px}.ps .pal .sw-b{width:34px;height:34px}
+.ps .sub{min-height:42px}.sz,.sh{min-width:38px;height:38px}
+.item{min-height:76px;font-size:13px}.item .em{font-size:34px}
+}
+
+/* dança no celular: o nome da música aparece inteiro, sem o botão por cima */
+@media (max-width:620px){
+.dc-musica i{width:46px;height:46px;font-size:20px;box-shadow:0 0 0 5px #fff8;inset:8px 8px auto auto;margin:0}
+.dc-musica em{font-size:30px}
+.dc-musica b{font-size:18px}
+}
