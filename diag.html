@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste do tablet - Uni.Ia</title>
+<style>body{font:18px/1.45 sans-serif;margin:16px;color:#111;background:#fff}td{border-bottom:1px solid #ddd;padding:4px 10px 4px 0;vertical-align:top;word-break:break-word}a,button{display:inline-block;font:700 18px sans-serif;padding:12px 18px;margin:6px 8px 6px 0;border:2px solid #5b3fd6;border-radius:10px;color:#5b3fd6;background:#fff;text-decoration:none}img{height:220px;display:block}</style></head>
+<body>
+<h2>Teste do tablet</h2>
+<p>Espere aparecer "Teste concluído" e mande uma foto desta tela.</p>
+<table id="t"></table>
+<p id="fim"><b>Testando...</b></p>
+<a href="./?simples=1">Abrir a Uni no modo simples</a>
+<button id="limpar" type="button">Apagar arquivos guardados do app</button>
+<img id="uni" alt="">
+<script>
+var t=document.getElementById('t');
+function linha(a,b){var r=t.insertRow(-1);r.insertCell(0).textContent=a;var c=r.insertCell(1);c.textContent=b;return c}
+var ua=navigator.userAgent,c=/(?:Chrome|CriOS)\/(\d+)/.exec(ua),an=/Android ([\d.]+)/.exec(ua);
+linha('Navegador (Chrome)',c?c[1]:'outro');
+linha('Android informado',an?an[1]:'não informado');
+linha('Identificação',ua);
+linha('Tela',window.innerWidth+' x '+window.innerHeight+' (escala '+(window.devicePixelRatio||1)+')');
+linha('Memória (GB)',navigator.deviceMemory||'não informada');
+linha('Núcleos',navigator.hardwareConcurrency||'não informado');
+var g='sem aceleração gráfica';
+try{var gl=document.createElement('canvas').getContext('webgl');if(gl){var x=gl.getExtension('WEBGL_debug_renderer_info');g=gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER)}}catch(e){}
+linha('Parte gráfica',g);
+var s=false;try{s=CSS.supports('selector(:has(a))')}catch(e){}
+linha('Navegador atual o bastante',s?'sim':'não');
+var fps1=linha('Fluidez parado','medindo'),fps2=linha('Fluidez com a Uni animada','aguardando'),tempo=linha('Tempo para baixar a Uni','aguardando');
+function medir(cel,depois){var n=0,i=Date.now();(function f(){n++;if(Date.now()-i<3000)requestAnimationFrame(f);else{cel.textContent=Math.round(n/((Date.now()-i)/1000))+' quadros por segundo';depois()}})()}
+medir(fps1,function(){
+var im=document.getElementById('uni'),i=Date.now();
+im.onload=function(){tempo.textContent=((Date.now()-i)/1000).toFixed(1)+' s';fps2.textContent='medindo';medir(fps2,function(){document.getElementById('fim').innerHTML='<b>Teste concluído. Tire a foto.</b>'})};
+im.onerror=function(){tempo.textContent='não baixou';document.getElementById('fim').innerHTML='<b>Teste concluído. Tire a foto.</b>'};
+im.src='uni/parada-l.webp?t='+i;
+});
+document.getElementById('limpar').onclick=function(){
+var b=this,p=[];
+if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));
+if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
+Promise.all(p).then(function(){b.textContent='Pronto. As estrelas e o progresso continuam guardados.'});
+};
+</script>
+</body></html>

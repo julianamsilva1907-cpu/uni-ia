@@ -10,3 +10,7 @@
 #pet{touch-action:none;-webkit-user-select:none;user-select:none}
 .star{will-change:transform,opacity}
 .inst{display:block;width:100%;margin-top:10px;background:none;border:2px solid currentColor;border-radius:99px;padding:10px;font:700 17px/1.2 inherit;color:#5b3fd6;cursor:pointer}
+
+/* modo simples */
+html.simples *,html.simples *::before,html.simples *::after{animation:none!important;transition:none!important;filter:none!important;box-shadow:none!important;text-shadow:none!important}
+html.simples #scene .aurora,html.simples #scene .sky,html.simples #scene::after{display:none!important}

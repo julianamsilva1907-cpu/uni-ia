@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="simples.js"></script>
 <title>Uni.Ia – a unicórnio amiga para aprender inglês</title>
 <meta name="claude:search" content="A cute virtual pet unicorn that talks to a young child in simple spoken English. The child feeds her, dresses her up, does daily routines like brushing teeth and bedtime, plays colour, counting and animal games, and answers by tapping big buttons. Pastel cartoon look, similar to a Tamagotchi or talking-pet app, with no ads.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -1428,6 +1429,7 @@ im.onerror=()=>{if(long!==short&&!im.dataset.t){im.dataset.t=1;im.src=ECDN+long+
 im.src=ECDN+short+'.webp';return im;
 }
 function upgrade(root){
+if(window.SIMPLES)return;
 const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];
 let n=root.nodeType===3?root:w.nextNode();
 while(n){list.push(n);n=root.nodeType===3?null:w.nextNode()}
