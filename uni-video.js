@@ -5,7 +5,7 @@
 const pet=document.querySelector('#pet'),stage=document.querySelector('#stage');
 if(!pet||!stage)return;
 const ESTADOS=['parada','falando','feliz','comendo','mastigando','dormindo'];
-const src=n=>`uni/${n}-${window.SIMPLES?'s':'l'}.webp`;
+const src=n=>`uni/${n}-${window.PARADA?'s':'l'}.webp`;
 ESTADOS.forEach(n=>{const i=new Image();i.src=src(n)});
 const img=document.createElement('img');img.id='univ';img.alt='';img.draggable=false;pet.after(img);
 let atual='',segura=0,fim=0;

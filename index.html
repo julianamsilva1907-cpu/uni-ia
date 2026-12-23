@@ -1429,7 +1429,7 @@ im.onerror=()=>{if(long!==short&&!im.dataset.t){im.dataset.t=1;im.src=ECDN+long+
 im.src=ECDN+short+'.webp';return im;
 }
 function upgrade(root){
-if(window.SIMPLES)return;
+if(window.PARADA)return;
 const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];
 let n=root.nodeType===3?root:w.nextNode();
 while(n){list.push(n);n=root.nodeType===3?null:w.nextNode()}
