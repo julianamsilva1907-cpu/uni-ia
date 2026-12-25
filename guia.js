@@ -6,7 +6,7 @@ const limiteMin=()=>Math.max(5,Math.min(180,+S().limMin||30));
 const hoje=()=>new Date().toDateString();
 function uso(){const s=S();if(!s.uso||s.uso.d!==hoje())s.uso={d:hoje(),sec:0,extra:0,aviso:0,livre:0};return s.uso}
 const escondido=()=>getComputedStyle(q('#splash')).display!=='none'||!!q('.modal.open');
-const ocupado=()=>!!q('#aula.on,#danca.on,#jogo.on');
+const ocupado=()=>!!q('#aula.on,#danca.on,#jogo.on,#pc.on');
 
 /* ---------- campos na Área dos pais ---------- */
 const salvar=q('#s-save');
@@ -86,6 +86,7 @@ wear:['#panel .item',"Tap the clothes to dress me up!"],
 paint:['#panel .tb.on',"Choose a tool and paint!"],
 daily:['#panel .item',"Pick something to do together!"],
 play:['#panel .item',"Choose a game!"],
+write:['#panel .c-magica',"Press any key!"],
 barras:['#bars',"These show what I need. Tap one to help me!"],
 menu:['#nav .nb[data-tab="eat"]',"These buttons take you to new places!"]
 };

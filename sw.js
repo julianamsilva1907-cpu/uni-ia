@@ -1,5 +1,5 @@
-const C='uniia-v22';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','pintura.css','index.html','manifest.webmanifest','icone-uni-192.png','icone-uni-512.png','simples.js','instalar.js','leve.css','celular.css','cozinha.css','cuidados.css','jogos.css','aprender.css','danca.css','guia.css','voz.js','cuidados.js','jogos.js','historias.js','aprender.js','danca.js','desenhos.js','uni-video.js','guia.js','celular.js','voz/manifesto.json','uni/parada.png'])));self.skipWaiting()});
+const C='uniia-v23';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','pintura.css','index.html','manifest.webmanifest','icone-uni-192.png','icone-uni-512.png','simples.js','instalar.js','leve.css','celular.css','cozinha.css','cuidados.css','jogos.css','aprender.css','danca.css','guia.css','voz.js','cuidados.js','jogos.js','historias.js','aprender.js','danca.js','teclado.js','teclado.css','uni/estudo.jpg','voz/letras.mp3','desenhos.js','uni-video.js','guia.js','celular.js','voz/manifesto.json','uni/parada.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
 const u=new URL(e.request.url),midia=/\.(webp|png|jpg|mp3)$/.test(u.pathname)||u.hostname==='cdn.jsdelivr.net';

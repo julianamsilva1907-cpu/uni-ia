@@ -12,7 +12,7 @@ body:has(.stage.night.rest) #scene{filter:none}
 /* ===== celular em pé ===== */
 @media (max-width:620px) and (orientation:portrait){
 .main{grid-template-rows:minmax(0,.95fr) minmax(0,1.15fr);gap:6px}
-body.cozinha #scene::after,body.camarim #scene::after{bottom:auto;height:calc(var(--chao,50%) + 14px);background-position:center bottom}
+body.cozinha #scene::after,body.camarim #scene::after,body.estudo #scene::after{bottom:auto;height:calc(var(--chao,50%) + 14px);background-position:center bottom}
 #app:has(.cam-tabs) .main,#app:has(.coz) .main{grid-template-rows:minmax(0,.85fr) minmax(0,1.25fr)}
 /* o balão fica em cima e a Uni embaixo dele, sem cobrir */
 .bubble{font-size:15px;line-height:1.2;padding:6px 6px 6px 12px;border-radius:18px;min-height:0;gap:8px;top:0}

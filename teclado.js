@@ -1,0 +1,377 @@
+/* Write: o computador da Uni. Teclas mágicas, achar a letra, copiar palavras e a página livre.
+   Funciona com o teclado do tablet e também com o teclado desenhado na tela. */
+(()=>{
+const U=window.U;
+const LET={A:['🍎','Apple'],B:['⚽','Ball'],C:['🐱','Cat'],D:['🐶','Dog'],E:['🐘','Elephant'],F:['🐟','Fish'],G:['🍇','Grapes'],H:['💖','Heart'],I:['🍦','Ice cream'],J:['🧃','Juice'],K:['🪁','Kite'],L:['🦁','Lion'],M:['🐵','Monkey'],N:['👃','Nose'],O:['🍊','Orange'],P:['🍕','Pizza'],Q:['👸','Queen'],R:['🌈','Rainbow'],S:['⭐','Star'],T:['🐯','Tiger'],U:['🦄','Unicorn'],V:['🎻','Violin'],W:['🍉','Watermelon'],X:['🦊','Fox'],Y:['🪀','Yo-yo'],Z:['🦓','Zebra']};
+const AZ=Object.keys(LET),NUM=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
+const CORES=['#e5484d','#f97316','#e0a100','#2fa35a','#2b7de9','#7657ff','#e64fa0','#2b2150'];
+const FACEIS=[['🐱','CAT'],['🐶','DOG'],['🐷','PIG'],['🐮','COW'],['🎩','HAT'],['☀️','SUN'],['🛏️','BED'],['🚗','CAR']];
+const QUATRO=[['🐟','FISH'],['🦆','DUCK'],['🐸','FROG'],['⭐','STAR'],['🌙','MOON'],['🎂','CAKE'],['📖','BOOK'],['⚽','BALL']];
+const CINCO=[['🍎','APPLE'],['🐴','HORSE'],['🍕','PIZZA'],['💖','HEART'],['🐯','TIGER'],['🍞','BREAD'],['🏠','HOUSE'],['🐭','MOUSE']];
+/* níveis de achar a letra */
+const ACHA=[
+{e:'🍎',l:'ABCDEFG',m:'ver'},{e:'🦁',l:'HIJKLM',m:'ver'},{e:'🍊',l:'NOPQRST',m:'ver'},{e:'🦓',l:'UVWXYZ',m:'ver'},
+{e:'👂',l:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',m:'ouvir'},{e:'🖼️',l:'ABCDEFGHJKLMNOPQRSTUVWYZ',m:'inicial'},
+{e:'🔡',l:'ABDEFGHJLMNQRT',m:'minuscula'},{e:'❓',l:'DEFGHIJKLMNOPQRSTUVWXYZ',m:'seguinte'}];
+/* níveis de copiar */
+const COPIA=[
+{e:'🐱',p:FACEIS,abre:'Copy the word!'},
+{e:'💜',nome:1,abre:'Write your name!'},
+{e:'🐟',p:QUATRO,abre:'Copy the word!'},
+{e:'🐴',p:CINCO,abre:'Copy the word!'},
+{e:'🙈',p:[...FACEIS,...QUATRO],m:'memoria',abre:'Remember the word!'},
+{e:'👂',p:[...FACEIS,...QUATRO],m:'ditado',abre:'Listen and write!'},
+{e:'✌️',p:[['🔴🎩','RED HAT'],['🐕','BIG DOG'],['🔵🚗','BLUE CAR'],['🌸🐷','PINK PIG'],['🟢🐸','GREEN FROG'],['😢🐱','SAD CAT']],abre:'Now, two words!'},
+{e:'💌',p:[['💖','I LOVE YOU'],['👋🦄','HELLO UNI'],['👀🐱','I SEE A CAT'],['😋🍕','I LIKE PIZZA'],['🌙👩','GOOD NIGHT MOM'],['🐕','MY DOG IS BIG']],abre:'Now, a big sentence!'}];
+const FALA={'HELLO UNI':'Hello, Uni!','GOOD NIGHT MOM':'Good night, Mom!'};
+
+const st=()=>{const s=U.S();s.pc=s.pc||{let:{},ach:{},cop:{}};return s.pc};
+const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+const mistura=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const base=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const cap=s=>s[0].toUpperCase()+s.slice(1).toLowerCase();
+const UNI=n=>`uni/${n}-${window.PARADA?'s':'l'}.webp`;
+let el=null,vivo=0,ouve=null,fisico=false,aviso=0;
+const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)];
+
+function abre(cls){
+if(!el){el=document.createElement('div');el.id='pc';document.body.appendChild(el)}
+vivo++;ouve=null;clearTimeout(aviso);el.className='on '+cls+(fisico?' fisico':'');return vivo;
+}
+function fechar(){vivo++;ouve=null;clearTimeout(aviso);if(el){salvar();el.className='';el.innerHTML=''}window.Voz&&Voz.parar();try{speechSynthesis.cancel()}catch(e){}}
+function sair(){fechar();U.go('write')}
+const topo=(meio='')=>`<div class="pc-top"><button class="pc-b pc-volta" aria-label="Back">←</button><div class="pc-meio">${meio}</div><button class="pc-b pc-tec" aria-label="Keyboard">⌨️</button><button class="pc-b pc-ouvir" aria-label="Listen again">🔊</button></div>`;
+function ligaTopo(volta){
+$('.pc-volta').onclick=volta||sair;
+$('.pc-tec').onclick=()=>{fisico=!fisico;el.classList.toggle('fisico',fisico)};
+}
+function uni(n,ms){const u=$('.pc-uni');if(!u)return;u.src=UNI(n);clearTimeout(u._t);if(ms)u._t=setTimeout(()=>{if(u.isConnected)u.src=UNI('parada')},ms)}
+const pula=(e,k)=>e&&e.animate&&e.animate(k==='nao'?[{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(-5px)'},{transform:'none'}]:[{transform:'scale(.4)'},{transform:'scale(1.18)'},{transform:'none'}],{duration:k==='nao'?260:340});
+function festa(lista){
+for(let i=0;i<6;i++){const s=document.createElement('span');s.className='pc-voa';s.textContent=lista[i%lista.length];s.style.left=12+i*14+'%';el.appendChild(s);
+s.animate&&s.animate([{transform:'translateY(0) scale(.5)',opacity:1},{transform:`translateY(-${45+Math.random()*30}vh) rotate(${(Math.random()-.5)*70}deg) scale(1.2)`,opacity:0}],{duration:1100+Math.random()*500,easing:'ease-out',fill:'forwards'});
+setTimeout(()=>s.remove(),1700)}
+}
+
+/* ---------- teclas ---------- */
+/* o teclado na tela tem a mesma ordem do teclado de verdade: serve de mapa e de reserva */
+const FILAS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+let maiuscula=true;
+function teclas(livre){
+const t=c=>`<button data-k="${c}">${livre&&!maiuscula?c.toLowerCase():c}</button>`;
+return `<div class="pc-teclas ${livre?'livre':''}">${livre?`<div>${[...'1234567890'].map(t).join('')}</div>`:''}
+<div>${[...FILAS[0]].map(t).join('')}</div><div>${[...FILAS[1]].map(t).join('')}${livre?t('Ç'):''}</div>
+<div>${livre?`<button data-k="Shift" class="larga">⇧</button>`:''}${[...FILAS[2]].map(t).join('')}${livre?'<button data-k="´">´</button><button data-k="~">~</button><button data-k="Backspace" class="larga">⌫</button>':''}</div>
+<div>${livre?t(',')+t('.')+t('!')+t('?'):''}<button data-k=" " class="espaco" aria-label="Space"></button>${livre?'<button data-k="Enter" class="larga">⏎</button>':''}</div></div>`;
+}
+function ligaTeclas(){
+const q=$('.pc-teclas');if(!q)return;
+q.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();
+let k=b.dataset.k;if(k==='Shift'){maiuscula=!maiuscula;q.outerHTML=teclas(true);ligaTeclas();return}
+if(q.classList.contains('livre')&&!maiuscula&&k.length===1)k=k.toLowerCase();
+pula(b);if(k==='´'||k==='~'){acento=k==='~'?'\u0303':'\u0301';return}tecla(k)});
+}
+function mostra(k){
+const q=$('.pc-teclas');if(!q)return;q.querySelectorAll('.aqui').forEach(b=>b.classList.remove('aqui'));el.classList.remove('mapa');
+if(!k)return;const b=q.querySelector(`[data-k="${k}"]`);if(b){b.classList.add('aqui');el.classList.add('mapa')}
+}
+let acento='';
+function morto(e){
+const s=e.shiftKey;
+return {BracketLeft:s?'\u0300':'\u0301',Quote:s?'\u0302':'\u0303',Backquote:s?'\u0303':'\u0300',Digit6:s?'\u0302':'\u0308'}[e.code]||'\u0301';
+}
+function tecla(k,rep){
+if(acento&&k.length===1){if(k===' ')k={'\u0301':'´','\u0303':'~','\u0302':'^','\u0300':'`','\u0308':'¨'}[acento];else{const j=(k+acento).normalize('NFC');if(j.length===1)k=j}acento=''}
+if(ouve)ouve(k,rep);
+}
+document.addEventListener('keydown',e=>{
+if(!el||!el.classList.contains('on')||e.ctrlKey||e.altKey&&!e.getModifierState('AltGraph')||e.metaKey)return;
+if(document.querySelector('#limite.on,.modal.open'))return;
+let k=e.key;
+if(!k||k==='Unidentified'||k==='Process'){const m=/^Key([A-Z])$/.exec(e.code||''),n=/^(?:Digit|Numpad)(\d)$/.exec(e.code||'');k=m?(e.shiftKey||e.getModifierState('CapsLock')?m[1]:m[1].toLowerCase()):n?n[1]:e.code==='Space'?' ':e.code||''}
+if(k==='Dead'){e.preventDefault();acento=morto(e);return}
+const util=[...k].length===1||['Backspace','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Tab','Delete'].includes(k);
+if(!util)return;
+e.preventDefault();e.stopPropagation();
+if(!fisico){fisico=true;el.classList.add('fisico')}
+tecla(k,e.repeat);
+},true);
+
+/* ---------- entrada: as quatro atividades ---------- */
+function inicio(panel){
+const s=st(),nl=Object.keys(s.let).length,soma=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const T=[['magica','✨','Magic keys',`${nl}/26`],['acha','🔎','Find the letter',`${soma(s.ach)}/${ACHA.length*3} ⭐`],['copia','✍️','Copy the word',`${soma(s.cop)}/${COPIA.length*3} ⭐`],['pagina','📝','My page',`${paginas().length} 📄`]];
+panel.innerHTML=`<div class="pc-menu">${T.map(([k,e,n,x])=>`<button class="pc-card c-${k}" data-pc="${k}"><em>${e}</em><b>${n}</b><small>${x}</small></button>`).join('')}</div>`;
+panel.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>({magica,acha:()=>mapa('ach'),copia:()=>mapa('cop'),pagina})[b.dataset.pc]());
+U.say('This is my computer! What do you want to write?');
+}
+
+/* ---------- 1. teclas mágicas ---------- */
+function magica(){
+const id=abre('magica'),s=st();
+el.innerHTML=topo(`<span class="pc-conta">🔤 <b>${Object.keys(s.let).length}</b>/26</span>`)+
+`<div class="pc-palco"><img class="pc-uni" src="${UNI('parada')}" alt=""><div class="pc-show"><div class="pc-convite"><em>⌨️</em><em>👆</em></div></div></div>
+<div class="pc-abc">${AZ.map((c,i)=>`<button data-k="${c}" class="${s.let[c]?'ok':''}" style="--c:${CORES[i%7]}">${c}</button>`).join('')}</div>`;
+ligaTopo();$('.pc-tec').remove();$$('.pc-abc button').forEach(b=>b.onclick=()=>tecla(b.dataset.k));
+let ultima='Press any key!',trava=0;
+$('.pc-ouvir').onclick=()=>U.say(ultima);
+const show=(h,fala)=>{const q=$('.pc-show');q.innerHTML=h;pula(q.firstElementChild);ultima=fala;uni('falando',2200);return U.say(fala)};
+ouve=async(k,rep)=>{
+if(rep||id!==vivo)return;const c=base(k),i=AZ.indexOf(c);
+if(i>=0){
+const [e,p]=LET[c],nova=!s.let[c],pos=p.toUpperCase().indexOf(c);
+s.let[c]=(s.let[c]||0)+1;const b=$(`.pc-abc [data-k="${c}"]`);b.classList.add('ok');pula(b);
+$('.pc-conta b').textContent=Object.keys(s.let).length;U.save();
+const f=show(`<div class="pc-letra" style="--c:${CORES[i%7]}"><b>${c}</b><em>${e}</em><span>${[...p.toUpperCase()].map((x,j)=>j===pos?`<i>${x}</i>`:x).join('')}</span></div>`,`${c}! ${p}!`);
+if(nova){festa([e]);U.conta('escrita');
+if(Object.keys(s.let).length===26&&!s.abc){s.abc=1;U.save();await f;if(id!==vivo)return;U.addStar(5);uni('feliz',4000);festa(['🏆','⭐','💖']);U.say('You found all the letters! You are amazing!')}}
+return}
+if(/^\d$/.test(k)){const n=+k;show(`<div class="pc-letra" style="--c:${CORES[n%7]}"><b>${n}</b><span class="pc-qtd">${'<em>⭐</em>'.repeat(n)}</span></div>`,NUM[n]+'!');return}
+if(Date.now()<trava)return;trava=Date.now()+900;
+if(k===' '){uni('feliz',2200);const u=$('.pc-uni');u.animate&&u.animate([{transform:'none'},{transform:'translateY(-22%)'},{transform:'none'},{transform:'translateY(-14%)'},{transform:'none'}],{duration:900});U.say('Jump!');return}
+if(k==='Enter'){festa(['🎉','⭐','💖','🌈']);uni('feliz',2200);U.say('Hooray!');return}
+festa(['✨','🫧','🦋']);U.say('Wow!');
+};
+U.say('Magic keys! Press any key!');
+}
+
+/* ---------- mapa de níveis ---------- */
+function mapa(tipo){
+abre('niveis');const s=st()[tipo],N=tipo==='ach'?ACHA:COPIA,prox=N.findIndex((_,i)=>!s[i]);
+el.innerHTML=topo(`<b>${tipo==='ach'?'🔎 Find the letter':'✍️ Copy the word'}</b>`)+
+`<div class="pc-mapa">${N.map((n,i)=>{const ab=!i||s[i-1];return `<button class="${s[i]?'ok':''} ${i===prox?'vez':''}" data-n="${i}" ${ab?'':'disabled'} aria-label="Level ${i+1}"><em>${ab?n.e:'🔒'}</em><b>${i+1}</b><small>${'⭐'.repeat(s[i]||0)}</small></button>`}).join('')}</div>`;
+ligaTopo();$('.pc-tec').remove();$('.pc-ouvir').onclick=()=>U.say(tipo==='ach'?'Find the letter!':'Copy the word!');
+$$('[data-n]').forEach(b=>b.onclick=()=>(tipo==='ach'?acha:copia)(+b.dataset.n));
+U.say(tipo==='ach'?'Find the letter!':'Copy the word!');
+}
+function fim(tipo,i,erros){
+const s=st()[tipo],N=tipo==='ach'?ACHA:COPIA,e=erros<=1?3:erros<=5?2:1,antes=s[i]||0;
+s[i]=Math.max(antes,e);U.save();U.addStar(antes?1:3);U.bump({study:20,fun:8});U.conta('escrita');
+const id=abre('fim');
+el.innerHTML=topo()+`<div class="pc-fim"><img class="pc-uni" src="${UNI('feliz')}" alt=""><div><div class="pc-est">${'⭐'.repeat(e)}</div><div class="pc-bts"><button class="pc-g" data-f="m" aria-label="Levels">🗺️</button><button class="pc-g" data-f="r" aria-label="Again">🔁</button>${i+1<N.length?'<button class="pc-g vai" data-f="p" aria-label="Next">▶️</button>':''}</div></div></div>`;
+ligaTopo(()=>mapa(tipo));$('.pc-tec').remove();$('.pc-ouvir').remove();
+const joga=tipo==='ach'?acha:copia;
+$$('[data-f]').forEach(b=>b.onclick=()=>b.dataset.f==='m'?mapa(tipo):joga(b.dataset.f==='r'?i:i+1));
+festa(['⭐','🎉','💖']);U.say('You did it! You are amazing!');return id;
+}
+const bolinhas=(n,k)=>Array.from({length:n},(_,i)=>`<i class="${i<k?'ok':i===k?'on':''}"></i>`).join('');
+
+/* ---------- 2. achar a letra ---------- */
+async function acha(nv){
+const N=ACHA[nv],lista=mistura(N.l).slice(0,6),id=abre('acha');let erros=0;
+el.innerHTML=topo(`<div class="pc-bol"></div>`)+`<div class="pc-palco"><img class="pc-uni" src="${UNI('parada')}" alt=""><div class="pc-show"></div></div>${teclas()}`;
+ligaTopo(()=>mapa('ach'));ligaTeclas();
+for(let r=0;r<lista.length;r++){
+const c=lista[r],[e,p]=LET[c],cor=CORES[AZ.indexOf(c)%7],i=AZ.indexOf(c);
+$('.pc-bol').innerHTML=bolinhas(lista.length,r);mostra('');uni('falando',2600);
+const quadro={ver:`<b>${c}</b><em>${e}</em>`,ouvir:`<b class="q">?</b><em>👂</em>`,inicial:`<b class="q">?</b><em>${e}</em>`,minuscula:`<b>${c.toLowerCase()}</b><em>👉</em><b class="q">?</b>`,seguinte:`${[AZ[i-3],AZ[i-2],AZ[i-1]].map(x=>`<b class="peq">${x}</b>`).join('')}<b class="q peq">?</b>`}[N.m];
+$('.pc-show').innerHTML=`<div class="pc-alvo" style="--c:${cor}">${quadro}</div>`;pula($('.pc-alvo'));
+const q={ver:`Find this letter! ${c}!`,ouvir:`Listen! Find the letter! ${c}!`,inicial:`What is the first letter? ${p}!`,minuscula:`Find this letter! ${c}!`,seguinte:`What comes next? ${AZ[i-3]}! ${AZ[i-2]}! ${AZ[i-1]}!`}[N.m];
+$('.pc-ouvir').onclick=()=>U.say(q);
+let meus=0;
+const certa=new Promise(ok=>{
+ouve=(k,rep)=>{
+if(rep||id!==vivo)return;const t=base(k);if(t.length!==1||!/[A-Z0-9]/.test(t))return;
+if(t===c){ouve=null;clearTimeout(aviso);ok();return}
+erros++;meus++;U.chime(false);pula($('.pc-alvo'),'nao');
+/* errou: vê a letra; errou de novo: o teclado da tela acende o lugar da tecla */
+if(meus===1){const d=$('.pc-alvo .q');if(d&&N.m!=='seguinte'){d.textContent=c;d.classList.remove('q')}U.say('Good try! '+(N.m==='seguinte'?'What comes next?':c+'!'))}
+else{mostra(c);U.say(`Look at the keyboard! ${c}!`)}
+}});
+clearTimeout(aviso);aviso=setTimeout(()=>{if(id===vivo&&ouve){mostra(c);U.say(`Look at the keyboard! ${c}!`)}},20000);
+U.say(q);await certa;if(id!==vivo)return;
+mostra('');const d=$('.pc-alvo .q');if(d){d.textContent=c;d.classList.remove('q')}
+$('.pc-alvo').classList.add('certo');pula($('.pc-alvo'));U.chime(true);festa([e]);uni('feliz',2000);
+await U.say(`${c}! ${p}!`);if(id!==vivo)return;await dorme(350);if(id!==vivo)return;
+}
+fim('ach',nv,erros);
+}
+
+/* ---------- 3. copiar a palavra ---------- */
+function meuNome(){const n=(U.S().kid||'').trim().split(/\s+/)[0]||'';return n&&n!=='friend'&&/^[\p{L}]{2,14}$/u.test(n)?n.toUpperCase():''}
+async function copia(nv){
+const N=COPIA[nv],id=abre('copia');let erros=0;
+const nome=N.nome&&meuNome();
+const lista=N.nome?[...(nome?[['💜',nome,1]]:[]),['🦄','UNI'],['👩','MOM'],['👨','DAD']]:mistura(N.p).slice(0,nv>6?4:5);
+el.innerHTML=topo(`<div class="pc-bol"></div>`)+`<div class="pc-palco"><img class="pc-uni" src="${UNI('parada')}" alt=""><div class="pc-show"></div></div>${teclas()}`;
+ligaTopo(()=>mapa('cop'));ligaTeclas();
+const abertura=N.nome&&!nome?'Copy the word!':N.abre;
+for(let r=0;r<lista.length;r++){
+const [e,w,eNome]=lista[r],L=[...w];
+$('.pc-bol').innerHTML=bolinhas(lista.length,r);mostra('');
+const falada=eNome?'':FALA[w]||cap(w).replace(/\bi\b/g,'I')+'!';
+const grupos=w.split(' ');let n=0;
+const linha=(cls,vazia)=>`<div class="${cls}">${grupos.map((g,gi)=>`<span class="pc-g1">${[...g].map(c=>`<i data-p="${n++}">${vazia?'':c}</i>`).join('')}</span>${gi<grupos.length-1?`<i class="esp" data-p="${n++}"></i>`:''}`).join('')}</div>`;
+const modelo=linha('pc-modelo');n=0;
+$('.pc-show').innerHTML=`<div class="pc-copia ${w.length>9?'longa':''}"><div class="pc-fig">${[...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(e)].map(x=>`<em>${x.segment}</em>`).join('')}</div>${modelo}${linha('pc-caixas',true)}${N.m?'<button class="pc-olho" aria-label="Help">💡</button>':''}</div>`;
+const M=$$('.pc-modelo [data-p]'),K=$$('.pc-caixas [data-p]'),Q=$('.pc-copia');
+pula($('.pc-fig'));
+let p=0,meus=0;
+const marca=()=>{K.forEach((x,i)=>x.classList.toggle('vez',i===p));M.forEach((x,i)=>x.classList.toggle('vez',i===p))};marca();
+const pergunta=(r?'':abertura+' ')+(eNome?(r?'Write your name!':''):falada);
+$('.pc-ouvir').onclick=()=>U.say(eNome?'Write your name!':falada);
+const ajuda=()=>{K[p].textContent=L[p];K[p].classList.add('dica');mostra(L[p]);if(/[A-Z]/.test(L[p]))U.say(L[p]+'!')};
+const olho=$('.pc-olho');
+if(N.m==='ditado')Q.classList.add('oculta');
+if(olho)olho.onclick=()=>{if(p<L.length)ajuda()};
+uni('falando',2600);
+const completa=new Promise(ok=>{
+ouve=(k,rep)=>{
+if(rep||id!==vivo||p>=L.length||[...k].length!==1)return;
+const alvo=L[p];
+if(alvo===' '?k===' ':base(k)===base(alvo)){
+const x=K[p];x.textContent=alvo;x.classList.remove('dica');x.classList.add('ok');x.style.setProperty('--c',CORES[p%7]);pula(x);p++;meus=0;mostra('');marca();
+if(p===L.length){ouve=null;U.chime(true);ok()}
+else if(L[p]===' '&&nv===6&&r===0){mostra(' ');U.say('Press the long key!')}
+else if(/[A-Z]/.test(base(alvo)))U.say(base(alvo)+'!');
+return}
+if(k===' '&&alvo!==' ')return;
+erros++;meus++;U.chime(false);pula(K[p],'nao');
+if(meus>1){mostra(alvo===' '?' ':base(alvo));U.say(alvo===' '?'Press the long key!':`Look at the keyboard! ${base(alvo)}!`)}
+}});
+if(N.m==='memoria'){(async()=>{await U.say(pergunta);await dorme(900);if(id===vivo&&Q.isConnected&&p===0){Q.classList.add('oculta');U.say('Now you write it!')}else if(Q.isConnected)Q.classList.add('oculta')})()}
+else U.say(pergunta.trim());
+await completa;if(id!==vivo)return;
+Q.classList.remove('oculta');Q.classList.add('certo');await dorme(250);if(id!==vivo)return;
+pula($('.pc-fig'));festa([...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(e)].map(x=>x.segment));uni('feliz',2400);U.conta('escrita');
+await U.say(eNome?'You wrote your name!':`${falada} ${nv===7?'You wrote a sentence!':r%2?'Great job!':'You wrote it!'}`);if(id!==vivo)return;await dorme(400);if(id!==vivo)return;
+}
+fim('cop',nv,erros);
+}
+
+/* ---------- 4. minha página: escrever o que quiser ---------- */
+const CH='uniia-escritos',MAX=320,MAXP=12;
+const FONTES=["'Outfit',sans-serif","'Patrick Hand',cursive","'Baloo 2',sans-serif","'Pacifico',cursive"];
+const TAM=[24,34,46,62,84],MARCA=['','#ffe66d','#a8f0c0','#ffc2dd','#bfe0ff'];
+const PAPEL=['#ffffff','#fff6dc','#ffe9f3','#e6f3ff','#e9fbe9','#2b2150'];
+const FIG=['💖','⭐','🦄','🌈','🌸','🦋','🐱','🐶','🍓','🎂','🎈','😀','☀️','🌙','👑','🎁'];
+const NOVO=()=>({f:0,t:2,c:7,b:0,u:0,m:0});
+function paginas(){try{return JSON.parse(localStorage.getItem(CH))||[]}catch(e){return []}}
+let doc=null,sujo=0;
+function salvar(){
+if(!doc)return;clearTimeout(sujo);sujo=0;
+const l=paginas().filter(p=>p.id!==doc.id);if(doc.x.length)l.unshift({id:doc.id,papel:doc.papel,lida:doc.lida,x:doc.x});
+try{localStorage.setItem(CH,JSON.stringify(l.slice(0,MAXP)))}catch(e){}
+}
+const css=s=>`font-family:${FONTES[s.f]};font-size:${TAM[s.t]}px;color:${CORES[s.c]};${s.b?'font-weight:800;':''}${s.u?'text-decoration:underline;':''}${s.m?`background:${MARCA[s.m]};`:''}`;
+const esc=c=>({'<':'&lt;','&':'&amp;','>':'&gt;'})[c]||c;
+/* cada item é [letra, índice do estilo]; letras seguidas com o mesmo estilo viram um pedaço só */
+function desenha(d,cursor=-1,sel=null){
+let h='',i=0;const X=d.x,dentro=k=>sel&&k>=sel[0]&&k<sel[1];
+const cur='<span class="cur"></span>';
+while(i<X.length){
+if(i===cursor&&!sel)h+=cur;
+const [c,s]=X[i];
+if(c==='\n'){h+=`<br>`;i++;continue}
+let j=i,t='';const k0=JSON.stringify(s),sp=c===' ';
+while(j<X.length&&X[j][0]!=='\n'&&(X[j][0]===' ')===sp&&JSON.stringify(X[j][1])===k0&&dentro(j)===dentro(i)&&(j===i||j!==cursor||sel)){t+=esc(X[j][0]);j++}
+h+=`<span data-i="${i}" class="${dentro(i)?'sel':''}" style="${css(s)}">${t}</span>`;i=j;
+}
+if(cursor>=X.length&&!sel)h+=cur;
+return h;
+}
+function fontes(){if(document.getElementById('pc-fontes'))return;const l=document.createElement('link');l.id='pc-fontes';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Pacifico&family=Patrick+Hand&display=swap';document.head.appendChild(l)}
+function pagina(qual){
+fontes();doc=null;const id=abre('pagina');
+const velha=qual&&qual.id?paginas().find(p=>p.id===qual.id):qual==='nova'?null:paginas()[0];
+doc=velha?{...velha}:{id:Date.now(),papel:0,x:[]};
+let estilo=doc.x.length?{...NOVO(),...doc.x[doc.x.length-1][1]}:NOVO(),cur=doc.x.length,sel=null,hist=[],ideia=null,aberta='';
+const B=[['menos','<b style="font-size:17px">A</b>','Smaller'],['mais','<b style="font-size:32px">A</b>','Bigger'],['letra','<b class="aa">Aa</b>','Letters'],['cor','🎨','Color'],['marca','🖍️','Marker'],['b','<b style="font-weight:900;font-size:26px">B</b>','Bold'],['u','<u style="font-size:25px;font-weight:700">U</u>','Underline'],['fig','😀','Stickers'],['papel','📄','Paper'],['ideia','💡','Idea'],['desfaz','↩️','Undo'],['le','🔊','Read'],['pasta','📚','My pages'],['tec','⌨️','Keyboard']];
+el.innerHTML=`<div class="pc-ferr"><button class="pc-b pc-volta" aria-label="Back">←</button>${B.map(([k,h,n])=>`<button class="pc-f" data-f="${k}" aria-label="${n}">${h}</button>`).join('')}</div><div class="pc-tira"></div>
+<div class="pc-folha"><div class="pc-texto"></div><button class="pc-ideia" aria-label="Idea"></button></div>${teclas(true)}`;
+$('.pc-volta').onclick=()=>{salvar();doc=null;sair()};ligaTeclas();
+const folha=$('.pc-folha'),texto=$('.pc-texto');
+function pinta(){
+if(!doc)return;texto.innerHTML=desenha(doc,cur,sel);
+folha.style.background=PAPEL[doc.papel];folha.classList.toggle('noite',doc.papel===5);
+const vazio=!doc.x.length;texto.classList.toggle('vazio',vazio);
+const s=sel?doc.x[sel[0]][1]:estilo;
+$('[data-f=b]').classList.toggle('on',!!s.b);$('[data-f=u]').classList.toggle('on',!!s.u);$('[data-f=marca]').classList.toggle('on',!!s.m);
+$('[data-f=cor]').style.boxShadow=`inset 0 -7px 0 ${CORES[s.c]}`;$('.aa').style.fontFamily=FONTES[s.f];
+const c=texto.querySelector('.cur')||texto.querySelector('.sel');
+if(c){const a=c.offsetTop,b=a+c.offsetHeight;if(b>folha.scrollTop+folha.clientHeight-12)folha.scrollTop=b-folha.clientHeight+24;else if(a<folha.scrollTop)folha.scrollTop=Math.max(0,a-12)}
+if(!sujo)sujo=setTimeout(()=>{sujo=0;salvar()},900);
+}
+const guarda=()=>{hist.push([doc.x.map(a=>a),cur,doc.papel]);if(hist.length>60)hist.shift()};
+/* o estilo vale para a palavra tocada, ou para o que ela escrever a partir de agora */
+function muda(o){
+if(sel){guarda();for(let i=sel[0];i<sel[1];i++)doc.x[i]=[doc.x[i][0],{...doc.x[i][1],...o}]}
+estilo={...(sel?doc.x[sel[0]][1]:estilo),...o};pinta();
+}
+const agora=()=>sel?doc.x[sel[0]][1]:estilo;
+function poe(c){
+if(doc.x.length>=MAX){U.chime(false);return}
+guarda();sel=null;doc.x.splice(cur,0,[c,{...estilo}]);cur++;pinta();
+}
+ouve=(k,rep)=>{
+if(id!==vivo||!doc)return;tira('');
+if(k==='Backspace'||k==='Delete'){
+if(sel){guarda();doc.x.splice(sel[0],sel[1]-sel[0]);cur=sel[0];sel=null}
+else{const a=k==='Delete'?cur:cur-1;if(a<0||a>=doc.x.length)return;guarda();doc.x.splice(a,1);cur=a}
+pinta();return}
+if(k==='ArrowLeft'||k==='ArrowRight'){cur=Math.max(0,Math.min(doc.x.length,(sel?sel[k==='ArrowLeft'?0:1]:cur+(k==='ArrowLeft'?-1:1))));sel=null;pinta();return}
+if(k==='ArrowUp'){cur=0;sel=null;pinta();return}
+if(k==='ArrowDown'){cur=doc.x.length;sel=null;pinta();return}
+if(k==='Tab')return;
+if(rep)return;
+poe(k==='Enter'?'\n':k);
+if(ideia&&base(doc.x.slice(Math.max(0,cur-ideia[1].length),cur).map(a=>a[0]).join(''))===ideia[1]){const w=ideia;ideia=null;$('.pc-ideia').classList.remove('on');U.addStar(1);U.conta('escrita');festa([w[0]]);U.say(cap(w[1])+'! You wrote it!')}
+};
+texto.parentNode.addEventListener('click',e=>{
+if(e.target.closest('.pc-ideia'))return;tira('');
+const s=e.target.closest('[data-i]');
+if(!s||doc.x[+s.dataset.i][0]===' '){sel=null;cur=doc.x.length;pinta();return}
+let a=+s.dataset.i,b=a;const f=i=>doc.x[i]&&!/\s/.test(doc.x[i][0]);
+while(f(a-1))a--;while(f(b))b++;
+if(sel&&sel[0]===a&&sel[1]===b){sel=null}else sel=[a,b];cur=b;pinta();
+});
+function tira(k,h,fn){
+const t=$('.pc-tira');if(!k||aberta===k){aberta='';t.className='pc-tira';t.innerHTML='';return}
+aberta=k;t.className='pc-tira on';t.innerHTML=h;t.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>fn(b.dataset.v,b));
+}
+const F={
+menos(){muda({t:Math.max(0,agora().t-1)});U.say('Smaller!')},
+mais(){muda({t:Math.min(TAM.length-1,agora().t+1)});U.say('Bigger!')},
+b(){muda({b:agora().b?0:1});U.say('Bold!')},
+u(){muda({u:agora().u?0:1});U.say('Underline!')},
+letra(){tira('letra',FONTES.map((f,i)=>`<button data-v="${i}" class="${agora().f===i?'on':''}" style="font-family:${f}">Aa</button>`).join(''),v=>{muda({f:+v});tira('')});U.say('Choose the letters!')},
+cor(){tira('cor',CORES.map((c,i)=>`<button data-v="${i}" class="cor ${agora().c===i?'on':''}" style="background:${c}" aria-label="color"></button>`).join(''),v=>{muda({c:+v});tira('')});U.say('Choose a color!')},
+marca(){tira('marca',MARCA.map((c,i)=>`<button data-v="${i}" class="cor ${agora().m===i?'on':''}" style="background:${c||'#fff'}" aria-label="marker">${i?'':'🚫'}</button>`).join(''),v=>{muda({m:+v});tira('')});U.say('Marker!')},
+fig(){tira('fig',FIG.map((c,i)=>`<button data-v="${i}"><em>${c}</em></button>`).join(''),v=>{poe(FIG[+v]);U.chime(true)})},
+papel(){tira('papel',PAPEL.map((c,i)=>`<button data-v="${i}" class="cor ${doc.papel===i?'on':''}" style="background:${c}" aria-label="paper"></button>`).join(''),v=>{guarda();doc.papel=+v;if(+v===5&&estilo.c===7)estilo.c=2;pinta();tira('')})},
+ideia(){const L=[...FACEIS,...QUATRO,...CINCO];ideia=L[Math.floor(Math.random()*L.length)];const b=$('.pc-ideia');b.innerHTML=`<em>${ideia[0]}</em><b>${ideia[1]}</b>`;b.classList.add('on');b.onclick=()=>ideia&&U.say(cap(ideia[1])+'!');pula(b);U.say('Write this word! '+cap(ideia[1])+'!')},
+desfaz(){const h=hist.pop();if(!h){U.chime(false);return}[doc.x,cur,doc.papel]=h;sel=null;pinta()},
+le(){tira('le','<button data-v="en" class="fala">🇺🇸</button><button data-v="pt" class="fala">🇧🇷</button>',v=>{tira('');ler(v)})},
+pasta(){salvar();doc=null;pasta()},
+tec(){fisico=!fisico;el.classList.toggle('fisico',fisico);pinta()}
+};
+function ler(v){
+const parte=sel?doc.x.slice(...sel):doc.x;
+const t=parte.map(a=>a[0]).join('').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/\n/g,'. ').replace(/\s+/g,' ').trim();
+if(!/[\p{L}\d]/u.test(t)){U.say('Write what you want!');return}
+if(!sel&&!doc.lida&&t.length>=3){doc.lida=1;U.addStar(2);U.bump({study:15,fun:8});U.conta('escrita')}
+/* com o nome dela no texto, lê com a voz do aparelho: a voz gravada trocaria o nome por "friend" */
+if(v==='en'){const n=meuNome();U.say(t.toLowerCase().replace(/\bi\b/g,'I'),{kid:!!n&&t.toUpperCase().includes(n)});return}
+window.Voz&&Voz.parar();if(!('speechSynthesis' in window)||!U.S().sound)return;
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang='pt-BR';const vz=speechSynthesis.getVoices().find(x=>/^pt[-_]BR/i.test(x.lang));if(vz)u.voice=vz;u.rate=.85;u.pitch=1.3;u.volume=Math.min(1,window.UVol?UVol():1);speechSynthesis.speak(u);
+}
+$$('[data-f]').forEach(b=>b.onclick=()=>{const k=b.dataset.f;if(aberta&&aberta!==k)tira('');F[k]()});
+pinta();
+U.say(doc.x.length?'My page!':'This is your page! Write what you want!');
+}
+function pasta(){
+const id=abre('pasta'),l=paginas();
+el.innerHTML=topo('<b>📚 My pages</b>')+`<div class="pc-estante">${l.length<MAXP?'<button class="pc-pag nova" data-p="nova" aria-label="New page"><b>+</b></button>':''}${l.map(p=>`<div class="pc-pag" style="background:${PAPEL[p.papel]}"><button data-p="${p.id}" aria-label="Open page"><div>${desenha(p)}</div></button><button class="pc-lixo" data-x="${p.id}" aria-label="Delete">🗑️</button></div>`).join('')}</div>`;
+ligaTopo();$('.pc-tec').remove();$('.pc-ouvir').remove();
+$$('[data-p]').forEach(b=>b.onclick=()=>pagina(b.dataset.p==='nova'?'nova':{id:+b.dataset.p}));
+/* apagar pede dois toques: o primeiro só pergunta */
+$$('[data-x]').forEach(b=>b.onclick=()=>{
+if(!b.classList.contains('certeza')){b.classList.add('certeza');b.textContent='🗑️❓';setTimeout(()=>{if(b.isConnected){b.classList.remove('certeza');b.textContent='🗑️'}},3000);return}
+localStorage.setItem(CH,JSON.stringify(paginas().filter(p=>p.id!==+b.dataset.x)));pasta()});
+}
+addEventListener('pagehide',salvar);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)salvar()});
+
+window.Teclado={inicio,fechar,resumo(){const s=st();return{letras:Object.keys(s.let).length,ach:Object.keys(s.ach).length,cop:Object.keys(s.cop).length,nAch:ACHA.length,nCop:COPIA.length,pag:paginas().length}},
+frases:()=>[...AZ.map(c=>`${c}! ${LET[c][1]}!`),...NUM.map(n=>n+'!'),...COPIA.flatMap(n=>[n.abre,...(n.p||[]).map(x=>FALA[x[1]]||cap(x[1]).replace(/\bi\b/g,'I')+'!')])]};
+})();

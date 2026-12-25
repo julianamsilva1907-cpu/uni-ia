@@ -196,7 +196,7 @@ body:has(.stage.night) #scene{filter:brightness(.45) saturate(.85)}
 .ch{display:inline-block;transition:transform .2s;margin:0 8px}.ch.hi{transform:scale(1.5)}
 
 /* menu inferior */
-.nav{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px auto 12px;padding:8px 10px;width:min(100% - 24px,900px);background:rgba(255,255,255,.96);border-radius:34px;box-shadow:0 18px 40px -14px rgba(20,6,70,.65)}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px auto 12px;padding:8px 10px;width:min(100% - 24px,900px);background:rgba(255,255,255,.96);border-radius:34px;box-shadow:0 18px 40px -14px rgba(20,6,70,.65)}
 .nb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:clamp(12px,1.6vw,15px);font-weight:600;color:var(--soft);min-height:70px;justify-content:center;white-space:nowrap}
 .nb .ic{width:46px;height:46px;border-radius:17px;display:grid;place-items:center;background:var(--tint);color:var(--c);transition:transform .2s,background .2s}
 .nb .ic svg{width:27px;height:27px}
@@ -331,6 +331,7 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <link rel="stylesheet" href="cozinha.css">
 <link rel="stylesheet" href="celular.css">
 <link rel="stylesheet" href="pintura.css">
+<link rel="stylesheet" href="teclado.css">
 <link rel="stylesheet" href="leve.css">
 </head>
 <body>
@@ -581,6 +582,7 @@ const svgI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const NAV=[
 ['learn','Learn','#7657ff','<path d="M12 6.5C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/>'],
 ['paint','Paint','#ff5fa2','<path d="M12 3a9 9 0 100 18c1.500 0 2-1 1.500-2.200-.6-1.600.4-2.800 2-2.800H18a3 3 0 003-3c0-5.500-4-10-9-10z"/><circle cx="7.500" cy="11" r="1"/><circle cx="11" cy="7.500" r="1"/><circle cx="15.500" cy="8.500" r="1"/>'],
+['write','Write','#3f7bf5','<rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M6 13h.01M18 13h.01M8.5 15.500h7"/>'],
 ['talk','Talk','#1fb6d9','<path d="M21 11.500a8 8 0 01-11.500 7.200L4 20l1.300-4.500A8 8 0 1121 11.500z"/><path d="M9 11.500h.01M13 11.500h.01M17 11.500h.01"/>'],
 ['eat','Eat','#ff8a3d','<path d="M12 8c-1.500-1.500-6.500-2-7.500 2.500S6 21 9 20.500c1.500-.3 1.500-1 3-1s1.500.7 3 1c3 .5 5.500-5.500 4.500-10S13.500 6.500 12 8zM12 8c0-2.500 1-4 3-5"/>'],
 ['wear','Dress up','#c455ea','<path d="M8.500 3L3 6.500 5 11l2-1v10h10V10l2 1 2-4.500L15.500 3c-.5 1.500-2 2.500-3.500 2.500S9 4.500 8.500 3z"/>'],
@@ -595,7 +597,7 @@ function go(id){
 if(sleeping)wakeUp(true);
 flow++;if(id==='paint'&&tab!=='paint')P.veio=tab;tab=id;document.querySelectorAll('.star').forEach(s=>s.remove());document.body.classList.remove('papelzao');
 document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
-panel.scrollTop=0;panel.className='panel';document.body.classList.toggle('cozinha',id==='eat');$('#app').classList.toggle('painting',id==='paint');
+panel.scrollTop=0;panel.className='panel';document.body.classList.toggle('cozinha',id==='eat');document.body.classList.toggle('estudo',id==='write');$('#app').classList.toggle('painting',id==='paint');
 R[id]();
 }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('.nb');if(b)go(b.dataset.tab)});
@@ -837,6 +839,7 @@ ${window.Jogos?Object.entries(Jogos.lista).map(([k,v])=>card(k,v)).join(''):''}
 say("Let's play! Which game do you want?");
 };
 A.jg=(b,k)=>{++flow;Jogos.abrir(k)};
+R.write=()=>{Teclado.inicio(panel)};
 A.dance=()=>{++flow;Danca.abrir()};
 const ANIMALS=[['cat','🐱'],['dog','🐶'],['cow','🐮'],['pig','🐷'],['duck','🦆'],['lion','🦁'],['frog','🐸'],['fish','🐟'],['horse','🐴'],['monkey','🐵'],['rabbit','🐰'],['elephant','🐘']];
 const THINGS=[['apple','apples','🍎'],['star','stars','⭐'],['duck','ducks','🦆'],['ball','balls','⚽'],['flower','flowers','🌸'],['fish','fish','🐟']];
@@ -1114,6 +1117,7 @@ ${window.Aprender&&proxima?`<p>Nível <b>${proxima.n} de ${Aprender.niveis.lengt
 ${feitas.map(c=>`<div class="urow"><span style="flex:1">${c.cheia}</span><span>${au[c.id]}x ${quando((S.auD||{})[c.id])}</span></div>`).join('')}
 <p class="small">“x” é quantas vezes ela fez a história. As falas são gravadas e elogiadas; o app não corrige pronúncia.</p></div>
 <div class="box"><h3>🧩 Jogos</h3>${jogos.map(j=>`<div class="urow"><span style="width:150px">${j.e} ${j.n}</span><div class="tr"><i style="width:${pct(j.t,j.m)}%"></i></div><span>nível ${j.t}/${j.m}</span></div>`).join('')}</div>
+${window.Teclado?(r=>`<div class="box"><h3>⌨️ Write: letras e escrita</h3><div class="urow"><span style="flex:1">Letras que já descobriu</span><b>${r.letras}/26</b></div><div class="urow"><span style="flex:1">Níveis de achar a letra</span><b>${r.ach}/${r.nAch}</b></div><div class="urow"><span style="flex:1">Níveis de copiar palavras</span><b>${r.cop}/${r.nCop}</b></div><div class="urow"><span style="flex:1">Páginas escritas por ela</span><b>${r.pag}</b></div></div>`)(Teclado.resumo()):''}
 <div class="box"><h3>Minutos por dia (últimos 14)</h3>
 <div class="dbars" style="margin-bottom:26px">${days.map(d=>`<div class="${d.sec>=goal*60?'met':''}" style="height:${Math.max(2,Math.min(100,d.sec/(goal*60)*100))}%" title="${dkey(d.n)}: ${Math.floor(d.sec/60)} min"><span>${'DSTQQSS'[new Date(d.n*864e5).getUTCDay()]}</span></div>`).join('')}</div>
 <p class="small">Verde = meta de ${goal} min atingida.</p></div>
@@ -1457,6 +1461,7 @@ window.U={quero:f=>{R.eat.quero=f},conta,words:()=>WORDS,save:()=>save(),say,bum
 <script src="historias.js"></script>
 <script src="aprender.js"></script>
 <script src="danca.js"></script>
+<script src="teclado.js"></script>
 <script src="uni-video.js"></script>
 <script src="guia.js"></script>
 <script src="celular.js"></script>

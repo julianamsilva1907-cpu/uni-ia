@@ -9,7 +9,7 @@ if(window.ResizeObserver){const ro=new ResizeObserver(medir);ro.observe(bolha);r
 medir();
 window.addEventListener('resize',()=>{if(!q('.ps'))document.body.classList.remove('papelzao')});
 
-const TELAS=[['#jogo.on','.j-back'],['#aula.on','.au-volta'],['#danca.on','.dc-volta'],['#care.open','#care-x']];
+const TELAS=[['#jogo.on','.j-back'],['#aula.on','.au-volta'],['#danca.on','.dc-volta'],['#pc.on','.pc-volta'],['#care.open','#care-x']];
 const aberta=()=>TELAS.find(t=>q(t[0]))||(q('.ps.grande')?['.ps.grande','.ps-x']:null)||(q('.modal.open')?['.modal.open','#m-close,#gal-close,#pick-close,#d-close']:null);
 let guardado=false;
 const guardar=()=>{if(!guardado&&aberta()){history.pushState({uni:1},'');guardado=true}};
