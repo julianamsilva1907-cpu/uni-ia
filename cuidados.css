@@ -87,7 +87,7 @@ body.camarim .floor,body.camarim .rug,body.camarim #win{display:none}
 .cam-grid .pv{width:64px;height:64px;display:block;margin:auto}
 /* maquiagem: rosto de perto, como no espelho */
 #roupa{transition:scale .4s,clip-path .4s}
-body.espelho #stage.dressed #roupa{scale:1.6;transform-origin:50% 8%;clip-path:inset(0 0 45% 0 round 0 0 40px 40px)}
+body.espelho #stage.dressed #roupa{scale:1.6;transform-origin:50% 8%;clip-path:inset(-30% 0 45% 0 round 0 0 40px 40px)}
 
 /* prateleira do banho e das mãos */
 .care-disc{fill:#fff;opacity:.75;stroke:#c9bdf2;stroke-width:6}
@@ -97,3 +97,15 @@ body.espelho #stage.dressed #roupa{scale:1.6;transform-origin:50% 8%;clip-path:i
 .care-slot.fora .care-ico{opacity:.12}
 #care .care-steps span{width:38px;height:38px;font-size:22px}
 @media (orientation:portrait){#care .care-steps{gap:2px;padding:4px 6px}#care .care-steps span{width:30px;height:30px;font-size:17px}}
+
+.rostinho{width:88px;height:88px;object-fit:cover;border-radius:50%;display:block;margin:auto;border:4px solid #fff;box-shadow:0 4px 10px #0002}
+.cam-grid .presa .mini{opacity:.4}
+.cam-grid .cad{position:absolute;right:6px;bottom:4px;background:#2b2150;color:#fff;border-radius:99px;padding:2px 9px;font-size:14px}
+.mk-l{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.mk-l>i{font-style:normal;font-size:34px;flex:none}
+.mk-l .cam-grid{flex:1}
+/* camarim: botões compactos em tela deitada, sobra espaço para as roupas */
+@media (orientation:landscape) and (max-height:620px){
+.cam-tabs{gap:6px;margin-bottom:6px}
+.cam-tabs .tab{padding:5px 10px;min-height:44px;font-size:14px;border-radius:16px}
+}
