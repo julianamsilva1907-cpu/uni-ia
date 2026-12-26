@@ -187,7 +187,7 @@ const MAPAS=[
 function comilao(n,id){
 const m=MAPAS[(n-1)%3],H=m.length,W=m[0].length;
 let uni,vidas=3,fim=false;const comida=new Map(),nuvens=[];
-m.forEach((l,y)=>[...l].forEach((c,x)=>{if(c==='P')uni={x,y,dx:0,dy:0,nx:0,ny:0}}));
+m.forEach((l,y)=>[...l].forEach((c,x)=>{if(c==='P')uni={x,y}}));
 const ini={x:uni.x,y:uni.y};
 const tipos=shuffle(FRUTAS.slice(0,5)).slice(0,2+Math.min(2,Math.floor(n/3)));
 m.forEach((l,y)=>[...l].forEach((c,x)=>{if(c==='.'&&(x+y*2)%(n<3?3:2)===0)comida.set(x+','+y,rnd(tipos))}));
@@ -202,31 +202,55 @@ const fe=new Map();comida.forEach((f,k)=>{const [x,y]=k.split(',').map(Number);f
 const eu=novo('j-uni','',uni);
 nuvens.forEach(c=>c.e=novo('j-nuvem','🌧️',c));
 const pode=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&m[y][x]!=='#';
-const vira=(dx,dy)=>{uni.nx=dx;uni.ny=dy};
-el.querySelectorAll('.j-setas button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();vira(...b.dataset.d.split(',').map(Number))});
-let p0=null;
-lab.onpointerdown=e=>{p0=[e.clientX,e.clientY];lab.setPointerCapture(e.pointerId)};
-lab.onpointermove=e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;Math.abs(dx)>Math.abs(dy)?vira(Math.sign(dx),0):vira(0,Math.sign(dy));p0=[e.clientX,e.clientY]};
-lab.onpointerup=()=>p0=null;
-const tecla=e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();vira(...k)}};
-addEventListener('keydown',tecla);limpar.push(()=>removeEventListener('keydown',tecla));
+/* A Uni vai até onde o dedo está. Dedo parado ou toque: ela segue até lá. Risco rápido: vai naquela direção até a parede */
+const PASSO=200,mira=novo('j-mira','',uni);mira.hidden=true;
+let alvo=null,seta=null,uma=null,andou=0,relogio;
+const agora=()=>performance.now();
+const aponta=o=>{alvo=o;mira.hidden=!o;if(o)pos(mira,o);acorda()};
+const acorda=()=>{clearTimeout(relogio);relogio=setTimeout(anda,Math.max(0,andou+PASSO-agora()))};
+/* caminho mais curto; desvia da nuvem quando existe outro jeito */
+const caminho=(o,desvia)=>{const de=new Map([[uni.x+','+uni.y,null]]),fila=[[uni.x,uni.y]];
+for(const[x,y]of fila){if(x===o.x&&y===o.y){let k=x+','+y,p=k;while(de.get(k)){p=k;k=de.get(k)}return p.split(',').map(Number)}
+for(const[a,c]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=x+a,v=y+c,k=u+','+v;if(!pode(u,v)||de.has(k)||(desvia&&nuvens.some(q=>q.x===u&&q.y===v)))continue;de.set(k,x+','+y);fila.push([u,v])}}
+return null};
+const casa=e=>{const r=lab.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*W-.5,fy=(e.clientY-r.top)/r.height*H-.5;let m0=null,d0=1e9;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(pode(x,y)){const d=Math.hypot(x-fx,y-fy);if(d<d0){d0=d;m0={x,y}}}return m0};
+const reto=(dx,dy)=>{let x=uni.x,y=uni.y;while(pode(x+dx,y+dy)){x+=dx;y+=dy}if(x!==uni.x||y!==uni.y)aponta({x,y})};
+el.querySelectorAll('.j-setas button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}seta=uma=b.dataset.d.split(',').map(Number);aponta(null)};
+b.onpointerup=b.onpointercancel=()=>{seta=null}});
+let dedo=null;
+const area=lab.parentElement;area.style.touchAction='none';
+area.onpointerdown=e=>{if(e.target.closest('button')||dedo)return;const o=casa(e);dedo={id:e.pointerId,x:e.clientX,y:e.clientY,t:agora(),segue:Math.hypot(o.x-uni.x,o.y-uni.y)<1.6,e};
+try{area.setPointerCapture(e.pointerId)}catch(_){}
+if(dedo.segue)aponta(o);else{const d=dedo;setTimeout(()=>{if(dedo===d){d.segue=true;aponta(casa(d.e))}},140)}};
+area.onpointermove=e=>{if(!dedo||e.pointerId!==dedo.id)return;dedo.e=e;if(dedo.segue){const o=casa(e);if(!alvo||o.x!==alvo.x||o.y!==alvo.y)aponta(o)}};
+area.onpointerup=e=>{if(!dedo||e.pointerId!==dedo.id)return;const dx=e.clientX-dedo.x,dy=e.clientY-dedo.y,risco=agora()-dedo.t<260&&Math.hypot(dx,dy)>24;dedo=null;
+if(risco)Math.abs(dx)>Math.abs(dy)?reto(Math.sign(dx),0):reto(0,Math.sign(dy));else aponta(casa(e))};
+area.onpointercancel=()=>dedo=null;
+const DIR={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+const tecla=e=>{const k=DIR[e.key];if(!k)return;e.preventDefault();if(e.type==='keydown'){if(!e.repeat){seta=uma=k;aponta(null)}}else if(seta===k)seta=null};
+addEventListener('keydown',tecla);addEventListener('keyup',tecla);limpar.push(()=>{removeEventListener('keydown',tecla);removeEventListener('keyup',tecla)});
 let comidas=0,pausa=0;
-const bateu=()=>{if(fim||pausa>0)return;if(!nuvens.some(c=>c.x===uni.x&&c.y===uni.y))return;
+const bateu=()=>{if(fim||agora()<pausa)return;if(!nuvens.some(c=>c.x===uni.x&&c.y===uni.y))return;
 vidas--;U.chime(false);$('.j-info').textContent='❤️'.repeat(vidas);
 if(vidas<=0){fim=true;U.say("So close! Let's try again!").then(()=>{if(id===vivo)fase('comilao',n)});return}
-U.say("Oops!");Object.assign(uni,ini,{dx:0,dy:0,nx:0,ny:0});nuvens.forEach(c=>{c.x=c.ix;c.y=c.iy;pos(c.e,c)});pos(eu,uni);pausa=4};
-const t1=setInterval(()=>{if(fim)return;if(pausa>0)pausa--;
-if(pode(uni.x+uni.nx,uni.y+uni.ny)){uni.dx=uni.nx;uni.dy=uni.ny}
-if((uni.dx||uni.dy)&&pode(uni.x+uni.dx,uni.y+uni.dy)){uni.x+=uni.dx;uni.y+=uni.dy;pos(eu,uni);if(uni.dx)eu.classList.toggle('esq',uni.dx<0)}
+U.say("Oops!");Object.assign(uni,ini);dedo=seta=uma=null;aponta(null);nuvens.forEach(c=>{c.x=c.ix;c.y=c.iy;pos(c.e,c)});pos(eu,uni);pausa=agora()+1000};
+function anda(){
+if(fim)return;let p=null;const s=seta||uma;uma=null;
+if(s)p=pode(uni.x+s[0],uni.y+s[1])?[uni.x+s[0],uni.y+s[1]]:null;
+else if(alvo&&(alvo.x!==uni.x||alvo.y!==uni.y))p=caminho(alvo,true)||caminho(alvo,false);
+if(!p){if(!dedo)mira.hidden=true;return}
+if(p[0]!==uni.x)eu.classList.toggle('esq',p[0]<uni.x);
+[uni.x,uni.y]=p;pos(eu,uni);andou=agora();
 const k=uni.x+','+uni.y;
 if(comida.has(k)){const f=comida.get(k);comida.delete(k);fe.get(k).remove();U.chime(true);if(comidas++%3===0)U.say(cap(f[0])+'!');
 if(!comida.size){fim=true;venceu('comilao',n,vidas);return}}
-bateu()},250);
-const t2=setInterval(()=>{if(fim||pausa>0)return;nuvens.forEach(c=>{
+bateu();if(!fim)acorda()}
+const t2=setInterval(()=>{if(fim||agora()<pausa)return;nuvens.forEach(c=>{
 let op=[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>pode(c.x+a,c.y+b));
 const sem=op.filter(([a,b])=>!(a===-c.dx&&b===-c.dy));if(sem.length)op=sem;
 [c.dx,c.dy]=rnd(op);c.x+=c.dx;c.y+=c.dy;pos(c.e,c)});bateu()},Math.max(360,720-n*35));
-limpar.push(()=>{clearInterval(t1);clearInterval(t2)});
+limpar.push(()=>{fim=true;area.onpointerdown=area.onpointermove=area.onpointerup=area.onpointercancel=null;area.style.touchAction='';clearTimeout(relogio);clearInterval(t2)});
 U.say(n>1?"Watch out for the cloud!":"Eat all the fruit!");
 }
 
