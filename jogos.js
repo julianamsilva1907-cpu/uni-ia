@@ -17,8 +17,8 @@ const JOGOS={
 aventura:{nome:'Adventure',ic:'🗺️',n:24,say:"Let's go on an adventure!"},
 doces:{nome:'Fruit Match',ic:'🍓',n:15,say:"Match three!"},
 comilao:{nome:'Hungry Uni',ic:'🍒',n:10,say:"Eat all the fruit!"},
-logica:{nome:'Unicorn Logic',ic:'🧠',n:12,say:"One unicorn in each color!"},
-quebra:{nome:'Puzzle',ic:'🧩',n:12,say:"Let's build the puzzle!"}
+logica:{nome:'Unicorn Logic',ic:'🧠',n:28,say:"One unicorn in each color!"},
+quebra:{nome:'Puzzle',ic:'🧩',n:24,say:"Let's build the puzzle!"}
 };
 function tela(titulo,corpo,voltar,extra=''){
 el.classList.add('on');
@@ -231,28 +231,20 @@ U.say(n>1?"Watch out for the cloud!":"Eat all the fruit!");
 }
 
 /* ---------- lógica: um unicórnio por linha, coluna e cor, sem se encostar ---------- */
-const TINTAS=['#ff6fae','#3d8bff','#ffd21f','#22b868','#9b5cf6','#ff8a2a'];
-function solucoes(reg,N_,max=2){let q=0;const col=[],usa=new Set(),cor=new Set();
-(function vai(y){if(q>=max)return;if(y===N_){q++;return}
-for(let x=0;x<N_;x++){if(usa.has(x)||cor.has(reg[y][x])||(y&&Math.abs(col[y-1]-x)<2))continue;
-col[y]=x;usa.add(x);cor.add(reg[y][x]);vai(y+1);usa.delete(x);cor.delete(reg[y][x])}})(0);return q}
-function gerar(N_){
-for(let t=0;t<4000;t++){
-const sol=shuffle([...Array(N_).keys()]);if(sol.some((x,i)=>i&&Math.abs(x-sol[i-1])<2))continue;
-const reg=Array.from({length:N_},()=>Array(N_).fill(-1));sol.forEach((x,y)=>reg[y][x]=y);
-let falta=N_*N_-N_;
-while(falta){const borda=[];
-for(let y=0;y<N_;y++)for(let x=0;x<N_;x++)if(reg[y][x]<0)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const r=reg[y+b]?.[x+a];if(r>=0)borda.push([x,y,r])});
-const [x,y,r]=rnd(borda);reg[y][x]=r;falta--}
-if(solucoes(reg,N_)===1)return reg;
-}
-return null;
+const TINTAS=['#ff6fae','#3d8bff','#ffd21f','#22b868','#9b5cf6','#ff8a2a','#5fe0e6','#b07a4f'];
+/* tabuleiros prontos, todos com uma única solução. Cada partida gira, espelha e troca as cores */
+const BANCO={4:'0000110211221322 0011201122332233 1002102233323332 2000211121112133 2001200122112233 2001201121112131 2011200122212333 2011211123312333',5:'0000000111223112231122214 0000010000332243332434444 0000011000112201422344222 0000102331223312223142231 0000122211242212422324443 0000200112333123332233342 1000011000422004222344333 1100011000112331223314433 1100011300113221333344333 1144011422314223444234442 1220012230222334443344433 2011122411224134443344444 2111021133223334433344333 2221022110222334423344433',6:'000000100000100002333322333344553334 000022010022312222333422353442355444 000222011222032222033222335444335554 022222002221302244333334335344555554 100000111000222000442230442233444455 110002111002111222351222355422555522 111022111022122222444553445555445555 111204131244133244333244335444355444 112330122333222333443333444455555555 211130222133222333222333444333455553 221110221113221113224333224353555553 222000222011223333233333433535445555 222100222103222233242333444433544433 312220312222312222334255444555445555',7:'0000022100022210002223332222334442234444554444655 0011122111112211312223331422334142253444225544662 0221111222233122243332244355224533562455556666555 0222211222221122233112222344223333422255546655555 1002222102222213222225352422555544455555545555556 1100022110022241222224133222463222246222256662222 1100044150224455002445533344555634455566645555664 1111100111111022311002233344223344455334665444446 1111100511222051222225322222522222456622246666224 1112024132222413222241332244153324455622445666244 1122003112222344253334555333444555346445534666555 3300000332112032222203355222335642255566665566666 3330011333111123331113333144333333435333443533666 5221110552211152221115542331554431155566665556666',8:'0011222203112222334422223444422233444445634445556666655577766655 1110000031000000330022003333320053334222533332225773762655777666 1111002431110224311302443333444433344444357777443577776737777777 1111111012113333222223332233335642223556472555564725556677755566 1111122011111222411132224333322644333226333556663335576635557766 1113333011233335222333354444335544443355466443554466333544467733 1133300011133000211333502433355524633355666373356666775566777755 2201111122011111224411112224333322244433224444536444445566444775 2220211144222311442233114442355544455566447555564477666647776666 2221000022111000223350402233554423355444666555446665444476655554 2222001322222013222233332222353324555533644555536666657366666777 3111122031111222331512225355544455555544557556645775664477755664 3300011133221111333222143335521433352244335555463355554673555446 3310000031100022333300023355554433555444535555445555564655755666'};
+function tabuleiro(T,n){
+const l=BANCO[T].split(' ');let r=l[(n+Math.floor(Math.random()*l.length))%l.length].match(new RegExp(`.{${T}}`,'g')).map(x=>[...x].map(Number));
+if(Math.random()<.5)r=r.map(x=>x.reverse());
+for(let k=Math.floor(Math.random()*4);k--;)r=r[0].map((_,x)=>r.map(l=>l[x]).reverse());
+const c=shuffle([...Array(T).keys()]);return r.map(x=>x.map(v=>c[v]));
 }
 function logica(n,id){
-const T=n<=3?4:n<=7?5:6;
-const reg=gerar(T)||gerar(4);const L=reg.length;
+const T=n<=3?4:n<=8?5:n<=14?6:n<=20?7:8,reg=tabuleiro(T,n),L=T;
 const v=Array.from({length:L},()=>Array(L).fill(0));let toques=0,fim=false;
-tela(`Level ${n}`,`<p class="j-dica">🦄 in every color, row and column. No touching!</p><div class="j-grade" style="--w:${L};--h:${L}"></div>`,()=>mapa('logica'));
+tela(`Level ${n}`,`<div class="j-grade" style="--w:${L};--h:${L}"></div><div class="j-ajuda"><button class="j-limpa" aria-label="Clear"><em>🧹</em><b>Clear</b></button><p class="j-dica">🦄 in every color, row and column. No touching!</p></div>`,()=>mapa('logica'));
+$('.j-limpa').onclick=()=>{if(fim||!v.flat().some(Boolean))return;v.forEach(l=>l.fill(0));toques=0;pinta();U.say("Let's start again!")};
 const gr=$('.j-grade');
 const cel=[];
 for(let y=0;y<L;y++)for(let x=0;x<L;x++){const b=document.createElement('button');b.style.background=TINTAS[reg[y][x]];gr.appendChild(b);cel.push({b,x,y});
@@ -263,14 +255,15 @@ const ruim=new Set();
 u.forEach(a=>u.forEach(b=>{if(a!==b&&(a.x===b.x||a.y===b.y||reg[a.y][a.x]===reg[b.y][b.x]||(Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2))){ruim.add(a);ruim.add(b)}}));
 cel.forEach(c=>{const s=v[c.y][c.x];c.b.innerHTML=s===2?'🦄':s===1?'<i>✕</i>':'';c.b.classList.toggle('ruim',ruim.has(c))});
 if(ruim.size){U.chime(false);U.say("Unicorns don't like to touch.")}
-else if(u.length===L){fim=true;venceu('logica',n,toques<=L*3?3:toques<=L*5?2:1)}
+else if(u.length===L){fim=true;venceu('logica',n,toques<=L*L*1.3?3:toques<=L*L*2?2:1)}
 else if(u.length)U.chime(true);
 }
 U.say("One unicorn in each color!");
 }
 
 /* ---------- quebra-cabeça ---------- */
-const QUADROS=['jg/q0.jpg','jg/q1.jpg','jg/q2.jpg','jg/q3.jpg','jg/q4.jpg','jg/q5.jpg'];
+const QUADROS=Array.from({length:12},(_,i)=>`jg/q${i}.jpg`);
+const CORTES=[[2,3],[3,3],[3,3],[3,4],[3,4],[4,4],[4,4],[4,5],[4,5],[4,6],[4,6],[4,6],[5,6],[5,6],[5,6],[5,7],[5,7],[5,7],[6,7],[6,7],[6,7],[6,8],[6,8],[6,8]];
 /* contorno de uma peça de encaixe: e = [cima, direita, baixo, esquerda], 1 sai, -1 entra, 0 reto */
 function contorno(c,x,y,w,h,e){
 const s=Math.min(w,h),P=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],Nn=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -284,7 +277,8 @@ c.bezierCurveTo(...pt(.57,-.02),...pt(.8,0),...pt(1,0));}
 c.closePath();
 }
 async function quebra(n,id){
-const src=QUADROS[(n-1)%6],[L,C]=[[2,3],[3,3],[3,3],[3,4],[3,4],[4,4],[4,4],[4,5],[4,5],[4,6],[4,6],[4,6]][Math.min(n,12)-1];
+/* 1 a 12: mais peças a cada fase. 13 a 24: figuras novas, de 30 a 48 peças; do 19 em diante o quadro vem sem o desenho dos encaixes */
+const src=QUADROS[n<=6?n-1:n<=12?n-7:n<=18?n-7:n-13],[L,C]=CORTES[n-1];
 tela(`Level ${n}`,`<div class="j-quebra"><div class="j-lado"><img class="j-modelo" src="${src}" alt=""><div class="j-quadro"></div></div><div class="j-pecas"></div></div>`,()=>mapa('quebra'));
 const img=new Image();img.src=src;try{await img.decode()}catch(e){}if(id!==vivo)return;
 const corpo=$('.j-body'),BW=corpo.clientWidth-28,BH=corpo.clientHeight-20,deitado=BW>BH;
@@ -294,7 +288,7 @@ const w=bw/C,h=bh/L,m=Math.ceil(Math.min(w,h)*.24),pw=w+2*m,ph=h+2*m,dpr=window.
 const q=$('.j-quadro'),pc=$('.j-pecas');
 $('.j-modelo').style.height=mh+'px';q.style.width=bw+'px';q.style.height=bh+'px';
 const tw=deitado?BW-bw-24:BW,th=deitado?BH:BH-mh-bh-30,N_=L*C;
-let s=0,cols=1;for(let k=1;k<=N_;k++){const t=Math.min((tw-6*k)/k/pw,(th-6*Math.ceil(N_/k))/Math.ceil(N_/k)/ph,1);if(t>s){s=t;cols=k}}
+const V_=Math.min(N_,16);let s=0,cols=1;for(let k=1;k<=V_;k++){const t=Math.min((tw-6*k)/k/pw,(th-6*Math.ceil(V_/k))/Math.ceil(V_/k)/ph,1);if(t>s){s=t;cols=k}}
 pc.style.width=cols*(pw*s+6)+'px';
 const tela_=(cw,ch)=>{const cv=document.createElement('canvas');cv.width=cw*dpr;cv.height=ch*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);return [cv,c]};
 const sinal=()=>Math.random()<.5?1:-1;
@@ -302,22 +296,23 @@ const hor=Array.from({length:L+1},(_,y)=>Array.from({length:C},()=>y&&y<L?sinal(
 const ver=Array.from({length:L},()=>Array.from({length:C+1},(_,x)=>x&&x<C?sinal():0));
 const bordas=(x,y)=>[-hor[y][x],ver[y][x+1],hor[y+1][x],-ver[y][x]];
 const [guia,gc]=tela_(bw,bh);guia.className='j-guia';gc.strokeStyle='#ffffff55';gc.lineWidth=2;
-for(let y=0;y<L;y++)for(let x=0;x<C;x++){gc.beginPath();contorno(gc,x*w,y*h,w,h,bordas(x,y));gc.stroke()}
+for(let y=0;y<L;y++)for(let x=0;x<C;x++){gc.beginPath();contorno(gc,x*w,y*h,w,h,bordas(x,y));if(n<19)gc.stroke()}
 q.appendChild(guia);
+const fila=[];
 let postas=0;
-shuffle([...Array(N_).keys()]).forEach(i=>{const x=i%C,y=Math.floor(i/C),e=bordas(x,y);
+shuffle([...Array(N_).keys()]).forEach((i,ordem)=>{const x=i%C,y=Math.floor(i/C),e=bordas(x,y);
 const [p,c]=tela_(pw,ph);p.className='j-peca';
 c.beginPath();contorno(c,m,m,w,h,e);c.save();c.clip();c.drawImage(img,m-x*w,m-y*h,bw,bh);c.restore();
 c.lineWidth=2.5;c.strokeStyle='#fff';c.stroke();
-const casa=document.createElement('div');casa.className='j-casa';casa.style.cssText=`width:${pw*s}px;height:${ph*s}px`;pc.appendChild(casa);
+let casa;if(ordem<V_){casa=document.createElement('div');casa.className='j-casa';casa.style.cssText=`width:${pw*s}px;height:${ph*s}px`;pc.appendChild(casa)}
 const naBandeja=()=>{p.style.cssText=`width:${pw*s}px;height:${ph*s}px`;casa.appendChild(p)};
-naBandeja();
+if(casa)naBandeja();else fila.push(c=>{casa=c;naBandeja()});
 let pega=null;
 const mover=ev=>{if(!pega||ev.pointerId!==pega)return;p.style.left=ev.clientX-pw/2+'px';p.style.top=ev.clientY-ph/2+'px'};
 const soltar=ev=>{if(!pega||ev.pointerId!==pega)return;pega=null;
 const r=q.getBoundingClientRect(),dx=ev.clientX-(r.left+x*w+w/2),dy=ev.clientY-(r.top+y*h+h/2);
 if(ev.type!=='pointerup'||Math.hypot(dx,dy)>Math.min(w,h)*.5){U.chime(false);naBandeja();return}
-p.style.cssText=`position:absolute;left:${x*w-m}px;top:${y*h-m}px;width:${pw}px;height:${ph}px`;p.classList.add('ok');q.appendChild(p);postas++;U.chime(true);
+p.style.cssText=`position:absolute;left:${x*w-m}px;top:${y*h-m}px;width:${pw}px;height:${ph}px`;p.classList.add('ok');q.appendChild(p);postas++;U.chime(true);const prox=fila.shift();prox&&prox(casa);
 if(postas===N_){q.classList.add('pronto');const t=img.cloneNode();t.className='j-inteira';q.appendChild(t);setTimeout(()=>{if(id===vivo)venceu('quebra',n,3)},1400)}
 else if(postas%3===1)U.say("It fits!")};
 p.onpointerdown=ev=>{if(pega||p.classList.contains('ok'))return;ev.preventDefault();pega=ev.pointerId;

@@ -75,7 +75,7 @@
 }
 /* lógica */
 .j-dica{margin:0;font-size:20px;text-align:center}
-.j-grade{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:6px;width:min(100%,100cqh - 60px,600px);container-type:inline-size;background:#fff;padding:8px;border-radius:24px}
+.j-grade{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:6px;width:min(100%,100cqh - 130px,640px);container-type:inline-size;background:#fff;padding:8px;border-radius:24px}
 #jogo .j-grade button{aspect-ratio:1;border-radius:14px;font-size:calc(55cqw / var(--w));display:grid;place-items:center;padding:0;min-width:0;line-height:1}
 .j-grade i{font-style:normal;color:#000a;font-size:.6em}
 #jogo .j-grade button.ruim{outline:6px solid #3b0010;outline-offset:-6px;animation:shake .4s}
@@ -91,3 +91,10 @@
 #jogo .j-peca{display:block;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 5px #0008)}
 #jogo .j-peca.ok{filter:none;cursor:default}
 @media (orientation:landscape){.j-quebra{flex-direction:row;gap:24px}}
+
+.j-ajuda{display:flex;align-items:center;gap:18px}
+#jogo .j-limpa{display:flex;align-items:center;gap:8px;background:#fff;color:#2d2463;border-radius:26px;padding:8px 20px;font-size:20px;box-shadow:0 5px 0 #0004}
+.j-limpa em{font-style:normal;font-size:38px;line-height:1}
+@media (orientation:landscape){.j-body:has(.j-grade){flex-direction:row;gap:30px}
+.j-body .j-grade{width:min(100cqh - 8px,60cqw)}
+.j-ajuda{flex-direction:column;width:190px}#jogo .j-limpa{flex-direction:column;padding:12px 26px}.j-limpa em{font-size:52px}}

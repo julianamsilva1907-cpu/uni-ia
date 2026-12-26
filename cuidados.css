@@ -111,3 +111,10 @@ body.espelho #stage.dressed #roupa{scale:1.6;transform-origin:50% 8%;clip-path:i
 .cam-tabs{gap:6px;margin-bottom:6px}
 .cam-tabs .tab{padding:5px 10px;min-height:44px;font-size:14px;border-radius:16px}
 }
+
+.cam-grid .comb{position:absolute;left:6px;top:4px;font-size:22px;line-height:1}
+.cam-menu{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+.cam-menu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:3px 0;border:0;border-radius:16px;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0002}
+.cam-menu em{font-style:normal;font-size:26px;line-height:1.1}.cam-menu small{font-size:11.5px}
+.cam-menu button.on{background:var(--grad);color:#fff}
+.cam-menu button.ac{background:#ffe7a8}.cam-menu button:disabled{opacity:.45}

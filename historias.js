@@ -1,6 +1,6 @@
 /* Learn, níveis 5 a 10. Cada nível tem 3 histórias e muda o que ela aprende e o jeito de falar.
    Passos: toque (pontos que brilham), acha (tocar na imagem), conta (contar tocando), opcoes (escolher a resposta certa),
-   fala (repetir com a Uni), responde (ela responde sozinha), escolhe (ela decide e pede), manda (a Uni obedece),
+   fala (repetir com a Uni), responde (ela responde sozinha), escolhe (ela decide e pede),
    livre (resposta aberta), cena (troca a imagem), ordem (o que vem primeiro), diz (a Uni conta).
    Posições em % da imagem. Partes da frase: "emoji palavra|emoji palavra". */
 (()=>{
@@ -26,19 +26,16 @@ const H=[
 ['toque',[[27,45],"It's a bear.",'🐻','bear'],[[70,68],"It's a car.",'🚙','car']],
 ['opcoes','What color is the car?',CORES,1,"It's blue!"],
 ['responde','What color is the car?',"It's blue!",'🚙 car|🔵 blue'],
-['fala','The bear has a blue car.','🐻 bear|🔵 blue|🚙 car'],
-['manda','Uni, jump!','🦄 Uni|🦘 jump','feliz','I love to jump!']]},
+['fala','The bear has a blue car.','🐻 bear|🔵 blue|🚙 car']]},
 {id:'balloon',n:5,eq:'🐘',curta:'The balloon is green.',cheia:'The elephant has a green balloon.',p:[
 ['toque',[[33,52],"It's an elephant.",'🐘','elephant'],[[75,21],"It's a balloon.",'<svg width="1em" height="1em" viewBox="0 0 40 40"><path d="M20 27q-3 6 1 12" stroke="#7a6a9a" stroke-width="2" fill="none"/><path d="M17 29l3-4 3 4z" fill="#219150"/><ellipse cx="20" cy="14" rx="11.5" ry="13.5" fill="#2fbf5b"/><ellipse cx="15.5" cy="9" rx="3" ry="4.5" fill="#fff" opacity=".55"/></svg>','balloon']],
 ['responde','What color is the balloon?',"It's green!",'<svg width="1em" height="1em" viewBox="0 0 40 40"><path d="M20 27q-3 6 1 12" stroke="#7a6a9a" stroke-width="2" fill="none"/><path d="M17 29l3-4 3 4z" fill="#219150"/><ellipse cx="20" cy="14" rx="11.5" ry="13.5" fill="#2fbf5b"/><ellipse cx="15.5" cy="9" rx="3" ry="4.5" fill="#fff" opacity=".55"/></svg> balloon|🟢 green'],
-['fala','The elephant has a green balloon.','🐘 elephant|🟢 green|<svg width="1em" height="1em" viewBox="0 0 40 40"><path d="M20 27q-3 6 1 12" stroke="#7a6a9a" stroke-width="2" fill="none"/><path d="M17 29l3-4 3 4z" fill="#219150"/><ellipse cx="20" cy="14" rx="11.5" ry="13.5" fill="#2fbf5b"/><ellipse cx="15.5" cy="9" rx="3" ry="4.5" fill="#fff" opacity=".55"/></svg> balloon'],
-['livre','What is your favorite color?','I love that color!','💖 color']]},
+['fala','The elephant has a green balloon.','🐘 elephant|🟢 green|<svg width="1em" height="1em" viewBox="0 0 40 40"><path d="M20 27q-3 6 1 12" stroke="#7a6a9a" stroke-width="2" fill="none"/><path d="M17 29l3-4 3 4z" fill="#219150"/><ellipse cx="20" cy="14" rx="11.5" ry="13.5" fill="#2fbf5b"/><ellipse cx="15.5" cy="9" rx="3" ry="4.5" fill="#fff" opacity=".55"/></svg> balloon']]},
 /* 6. números */
 {id:'birds2',n:6,eq:'🐤',curta:'Two birds are singing.',cheia:'Two birds are singing.',p:[
 ['conta',[[28,50],[69,48]],'🐤','Two birds!'],
 ['responde','How many birds?','Two birds!','2️⃣ two|🐤 birds'],
-['fala','Two birds are singing.','2️⃣ two|🐤 birds|🎶 singing'],
-['manda','Uni, dance!','🦄 Uni|💃 dance','feliz','I love to dance!']]},
+['fala','Two birds are singing.','2️⃣ two|🐤 birds|🎶 singing']]},
 {id:'ducks3',n:6,eq:'🦆',curta:'Three ducks are swimming.',cheia:'Three ducks are swimming.',p:[
 ['conta',[[20,60],[48,60],[76,59]],'🦆','Three ducks!'],
 ['opcoes','How many ducks?',[['2️⃣','two'],['3️⃣','three'],['4️⃣','four']],1,'Three ducks!'],
@@ -48,8 +45,7 @@ const H=[
 ['conta',[[17,51],[39,48],[62,51],[83,51]],'🐰','Four rabbits!'],
 ['responde','How many rabbits?','Four rabbits!','4️⃣ four|🐰 rabbits'],
 ['responde','What are the rabbits doing?','They are jumping!','🐰 rabbits|🦘 jumping'],
-['fala','Four rabbits are jumping.','4️⃣ four|🐰 rabbits|🦘 jumping'],
-['livre','How old are you?','Wow! You are so big!','🎂 years old']]},
+['fala','Four rabbits are jumping.','4️⃣ four|🐰 rabbits|🦘 jumping']]},
 /* 7. lugares */
 {id:'catbox',n:7,eq:'🐱',curta:'The cat is in the box.',cheia:'The cat is in the box.',p:[
 ['toque',[[55,31],"It's a cat.",'🐱','cat'],[[50,72],"It's a box.",'📦','box']],
@@ -64,9 +60,7 @@ const H=[
 {id:'monkeytable',n:7,eq:'🐵',curta:'The monkey is on the table.',cheia:'The monkey is on the table.',p:[
 ['opcoes','Where is the monkey?',ONDE,1,'On the table!'],
 ['responde','Where is the monkey?','On the table!',[['🐵','monkey'],[ON,'on the table']]],
-['fala','The monkey is on the table.',[['🐵','monkey'],[ON,'on the table']]],
-['livre','Where do you sleep?','Me too! I sleep in my bed!','🛏️ sleep'],
-['manda','Good night, Uni!','🌙 good night|🦄 Uni','dormindo','Good night!']]},
+['fala','The monkey is on the table.',[['🐵','monkey'],[ON,'on the table']]]]},
 /* 8. sentimentos */
 {id:'bearsad',n:8,eq:'🐻',curta:'The bear is sad.',cheia:'The bear is sad. He wants a hug.',p:[
 ['diz','Look at the bear!','🐻 bear'],
@@ -80,13 +74,11 @@ const H=[
 ['opcoes','How does the rabbit feel?',SENTE,1,'She is hungry.'],
 ['responde','How does the rabbit feel?','She is hungry!','🐰 she|😋 hungry'],
 ['acha','What does the rabbit want?',[81,60],'❓'],
-['fala','She wants a carrot.','🐰 she|🥕 a carrot'],
-['manda','Uni, eat!','🦄 Uni|🍎 eat','comendo','Yummy! Thank you!']]},
+['fala','She wants a carrot.','🐰 she|🥕 a carrot']]},
 {id:'cattired',n:8,eq:'🐱',curta:'The cat is tired.',cheia:'The cat is tired. She wants to sleep.',p:[
 ['responde','How does the cat feel?','She is tired!','🐱 she|😴 tired'],
 ['fala','She wants to sleep.','🐱 she|🛏️ to sleep'],
-['responde','What does the cat want?','She wants to sleep!','🐱 she|🛏️ to sleep'],
-['livre','And you? How do you feel today?','Thank you for telling me! I love talking with you!','💖 I am']]},
+['responde','What does the cat want?','She wants to sleep!','🐱 she|🛏️ to sleep']]},
 /* 9. conversa */
 {id:'picnic',n:9,eq:'🐵',curta:'A picnic with the monkey',cheia:'I want an apple, please.',p:[
 ['diz',"Let's have a picnic with the monkey!",'🐵 monkey|🧺 picnic'],
@@ -101,9 +93,7 @@ const H=[
 {id:'toys',n:9,eq:'🐰',curta:'Playing with the rabbit',cheia:"Let's play with the ball!",p:[
 ['diz','The rabbit wants to play with you!','🐰 rabbit|🤸 play'],
 ['responde','Do you want to play?',"Yes! Let's play!",'👍 yes|🤸 play'],
-['escolhe','What do you want to play with?',[['⚽','The ball?',"Let's play with the ball!",'🤸 play|⚽ the ball'],['🚗','The car?',"Let's play with the car!",'🤸 play|🚗 the car'],['🧸','The teddy bear?',"Let's play with the teddy bear!",'🤸 play|🧸 the teddy bear']],'Great idea!'],
-['livre','What do you like to do?','Wow! I like that too!','💖 I like'],
-['manda','Uni, play with me!','🦄 Uni|🤸 play','feliz','Yay! I love to play with you!']]},
+['escolhe','What do you want to play with?',[['⚽','The ball?',"Let's play with the ball!",'🤸 play|⚽ the ball'],['🚗','The car?',"Let's play with the car!",'🤸 play|🚗 the car'],['🧸','The teddy bear?',"Let's play with the teddy bear!",'🤸 play|🧸 the teddy bear']],'Great idea!']]},
 /* 10. histórias grandes: duas cenas, e no fim ela conta sozinha */
 {id:'dogdirty',n:10,eq:'🐶',curta:'The dirty dog',cheia:'The dog is dirty. He takes a bath.',p:[
 ['diz','First, the dog is dirty.','1️⃣ first|🐶 dog|🟤 dirty'],
@@ -126,7 +116,14 @@ const H=[
 ['cena','flower'],['fala','Then, it grows into a flower!','2️⃣ then|🌸 a flower'],
 ['livre','Now you are the storyteller! Tell me a story!','What a beautiful story! You are amazing!','📖 my story']]}
 ];
-window.HISTORIAS={NIVEIS,H};
+/* perguntas soltas: só aparecem na lição surpresa, de vez em quando */
+const SOLTAS=[
+['balloon','What is your favorite color?','I love that color!','💖 color'],
+['bearhappy','How do you feel today?','Thank you for telling me! I love talking with you!','💖 I am'],
+['toys','What do you like to do?','Wow! I like that too!','💖 I like'],
+['rabbits4','How old are you?','Wow! You are so big!','🎂 years old'],
+['catbox','Where do you sleep?','Me too! I sleep in my bed!','🛏️ sleep']];
+window.HISTORIAS={NIVEIS,H,SOLTAS};
 /* roupas e acessórios que cada nível concluído libera no Dress up */
 window.PREMIOS={1:['v6','h6'],2:['t5','h7'],3:['j4','z1'],4:['q6','h8'],5:['v7','g6'],6:['v8','h9'],7:['v9','h10'],8:['v10','h11'],9:['v11','h12'],10:['v12','h13']};
 })();

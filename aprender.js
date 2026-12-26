@@ -37,6 +37,7 @@ const cartao=([c,i])=>{const ab=i<=n;return `<button class="au-card ${i===n?'vez
 panel.innerHTML=`<div class="au-prog"><b>${NIVEIS[atual-1].e} Level ${atual}</b><div class="tres">${doNivel(atual).map(([c])=>`<i class="${f[c.id]?'ok':''}"></i>`).join('')}</div><span>🏆 ${NIVEIS.filter((_,k)=>prontas(k+1)===3).length}/${NIVEIS.length}</span></div><div class="au-hero" data-au="${C.indexOf(prox)}"><img src="${prox.img}" alt=""><span class="au-play">▶</span><b>${n?'A new story!':'Tap a story to start!'}</b></div>
 ${ordem.map(k=>{const N=NIVEIS[k-1],ok=prontas(k)===3,tr=k>atual;return `<div class="card au-nivel ${ok?'ok':''} ${tr?'tr':''} ${k===atual?'ja':''}"><div class="sec"><h3><u>${tr?'🔒':N.e}</u> ${k}. ${N.n}</h3><span class="au-premio ${ok?'ok':''}">${premio(k).map(i=>window.Camarim?Camarim.mini(i):'').join('')}${ok?'🏆':'🎁'}</span></div><div class="au-fila">${doNivel(k).map(cartao).join('')}</div></div>`}).join('')}`;
 const pr=fechado();if(pr)panel.insertAdjacentHTML('afterbegin','<button class="au-presente" aria-label="Open your present"><em>🎁</em><b>You got a present!</b><em>👆</em></button>');
+if(!pr&&temMistura()){panel.querySelector('.au-hero').insertAdjacentHTML('afterend','<button class="au-presente au-mix" aria-label="Surprise"><em>🎲</em><b>Surprise!</b><em>❓</em></button>');panel.querySelector('.au-mix').onclick=mistura}
 panel.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>abrir(+b.dataset.au));
 if(pr)panel.querySelector('.au-presente').onclick=()=>presente(pr);
 }
@@ -63,7 +64,7 @@ function fechar(){vivo++;if(parada){parada();parada=null}window.Voz&&Voz.parar()
 function sair(){fechar();U.go('learn')}
 
 const UNI=n=>`uni/${n}-${window.PARADA?'s':'l'}.webp`;
-const ICO={toque:'👆',acha:'👆',conta:'🔢',opcoes:'🤔',fala:'🎤',responde:'💬',escolhe:'👉',manda:'🪄',livre:'💖',ordem:'🔀',diz:'👂'};
+const ICO={toque:'👆',acha:'👆',conta:'🔢',opcoes:'🤔',fala:'🎤',responde:'💬',escolhe:'👉',livre:'💖',ordem:'🔀',diz:'👂'};
 function palco(c,icones=['👀','👆','🎤','🎬']){
 cena=c.img;
 el.innerHTML=`<div class="au-top"><button class="au-volta" aria-label="Back">←</button><div class="au-passos">${icones.map(e=>`<i>${e}</i>`).join('')}</div><button class="au-ouvir" aria-label="Listen again">🔊</button></div>
@@ -256,12 +257,6 @@ responde:([,q,f,partes],id)=>falar(f,partes,id,{q}),
 async escolhe([,q,ops,resp],id){
 const i=await escolher(ops,-1,q,id,false);if(i<0)return false;const [,,f,partes]=ops[i];
 if(!await falar(f,partes,id))return false;filme.length&&(filme[filme.length-1].q=q);return diz(resp,id)},
-async manda([,f,partes,gesto,resp],id){
-if(!await diz('Tell me what to do!',id))return false;const n=filme.length;
-if(!await falar(f,partes,id))return false;filme.length=n;
-const u=document.createElement('img');u.className='au-magia';u.src=UNI(gesto);u.alt='';$('.au-pontos').innerHTML='';$('.au-pontos').appendChild(u);U.chime(true);
-u.animate&&u.animate([{transform:'translateY(30%) scale(.5)'},{transform:'none'}],{duration:350,easing:'ease-out'});
-await dorme(700);if(!await diz(resp,id))return false;await dorme(2200);if(id!==vivo)return false;$('.au-pontos').innerHTML='';return true},
 async livre([,q,resp,partes],id){return await falar(q,partes,id,{q,livre:true})&&diz(resp,id)},
 async cena([,nome],id){trocar(nome);U.chime(true);await dorme(700);return id===vivo},
 async ordem([,q,nomes],id){return await escolher(nomes.map(n=>[`aula/${n}.jpg`,'']),0,q,id)>=0&&diz('Great job!',id)},
@@ -298,9 +293,25 @@ await dorme(500);if(id!==vivo)return false;
 return true;
 }
 
-async function revisar(v,id){
-palco(v,['💭']);passo(0);
-if(!await diz('Do you remember?',id))return false;
+/* lição surpresa: de vez em quando, um cartão à parte com 3 perguntas de histórias já feitas e 1 pergunta solta. Nunca entra no meio de uma história. */
+const nFeitas=()=>C.filter(c=>feitas()[c.id]).length;
+const temMistura=()=>nFeitas()>=6&&nFeitas()-(U.S().mixEm||0)>=5;
+async function mistura(){
+const id=++vivo,S=U.S();montar();filme=[];
+const v=C.filter(c=>feitas()[c.id]).sort(()=>Math.random()-.5).slice(0,3),k=S.mixN||0,solta=HISTORIAS.SOLTAS[k%HISTORIAS.SOLTAS.length];
+for(let i=0;i<v.length;i++){if(!await revisar(v[i],id,i,!i))return;filme=[];await dorme(350);if(id!==vivo)return}
+palco({img:`aula/${solta[0]}.jpg`},['💭','💭','💭','💖']);passo(3);
+if(!await PASSOS.livre(['livre',...solta.slice(1)],id))return;
+S.mixEm=nFeitas();S.mixN=k+1;U.conta('story');U.bump({study:35,fun:8});U.save();U.addStar(3);
+el.classList.add('fim');$('.au-frase').innerHTML='';
+$('.au-acao').innerHTML='<div class="au-estrelas">⭐⭐⭐</div><button class="au-op mapa" aria-label="Stories"><em>🗺️</em></button>';$('.mapa').onclick=sair;
+diz('You did it! You are amazing!',id);
+}
+function montar(){if(!el){el=document.createElement('div');el.id='aula';document.body.appendChild(el)}el.className='on';document.body.classList.add('au-on');vozes={}}
+
+async function revisar(v,id,vezN=0,abre=true){
+palco(v,['💭','💭','💭','💖']);passo(vezN);
+if(abre&&!await diz('Do you remember?',id))return false;
 if(!v.p){const q=`Where is the ${v.obj}?`;legenda([['💭',q]]);$('.au-frase span').classList.add('lido');const espera=tocarEm(v.po,q,id);
 if(!await diz(q,id))return false;await espera;return id===vivo&&diz(v.cheia,id)}
 const cand=[];let im=v.id;v.p.forEach(p=>{if(p[0]==='cena')im=p[1];if(['opcoes','acha','responde'].includes(p[0]))cand.push([im,p])});
@@ -310,19 +321,12 @@ return PASSOS[p[0]](p,id);
 
 async function abrir(i){
 const c=C[i],id=++vivo,vez=feitas()[c.id]||0,n=proxima();
-if(!el){el=document.createElement('div');el.id='aula';document.body.appendChild(el)}
-el.className='on';document.body.classList.add('au-on');vozes={};
+montar();
 filme=[];const novoNivel=!vez&&c.n>4&&!C.some(x=>x.n===c.n&&feitas()[x.id]);
 if(novoNivel){
 const N=NIVEIS[c.n-1];palco(c,[N.e]);passo(0);$('.au-pontos').innerHTML=`<div class="au-chega"><em>${N.e}</em><b>Level ${c.n}</b><span>${N.n}</span></div>`;U.chime(true);
 if(!await diz('A new level! '+FALA_NIVEL[c.n],id))return;await dorme(500);if(id!==vivo)return;
-}else{
-/* revisão: uma pergunta sobre uma história que ela já fez */
-const antigas=C.filter(x=>x!==c&&feitas()[x.id]);
-if(antigas.length&&!vez){
-const perto=antigas.slice(-6),v=perto[Math.floor(Math.random()*perto.length)];
-if(!await revisar(v,id))return;filme=[];await dorme(400);if(!await diz('A new story!',id))return;
-}}
+}
 if(c.p){if(!await roteiro(c,vez,id))return}
 else{
 palco(c);
@@ -346,5 +350,5 @@ if(subiu&&await diz('Level up! You finished the level!',id)){await dorme(300);if
 diz(subiu?'Level up! You finished the level! You are amazing!':'You did it! You are amazing!',id);
 }
 document.addEventListener('click',e=>{if(e.target.closest('.nb')&&el&&el.classList.contains('on'))fechar()},true);
-window.Aprender={inicio,fechar,cenas:C,niveis:NIVEIS,nivelFeito};
+window.Aprender={inicio,fechar,mistura,cenas:C,niveis:NIVEIS,nivelFeito};
 })();

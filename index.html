@@ -570,7 +570,7 @@ setTimeout(()=>s.remove(),1700);
 function addStar(n=1){S.stars+=n;save();$('#stars').textContent=S.stars;burst(8);chime(true)}
 let sleeping=false;
 function updBars(){
-const B=[['hunger','🍎','Food'],['clean','🛁','Bath'],['love','💖','Hugs'],['study','📚','Study'],['fun','🎈','Play'],['energy','🌙','Rest']];
+const B=[['hunger','🍎','Food'],['clean','🧼','Clean'],['love','💖','Hugs'],['study','📚','Study'],['fun','🎈','Play'],['energy','🌙','Rest']];
 $('#bars').innerHTML=B.map(([k,e,n])=>{const v=Math.round(S[k]);return `<button class="bat ${v<25?'baixa':v<55?'meia':''}" data-bat="${k}" aria-label="${n} ${v}%"><i><u style="height:${Math.max(6,v)}%"></u><span>${e}</span></i><small>${n}</small></button>`}).join('');
 $('#stars').textContent=S.stars;
 if(!sleeping)pet.dataset.m=Math.min(S.hunger,S.fun,S.clean,S.energy)<25?'sad':'happy';
@@ -707,7 +707,7 @@ touch(f.n);const k='eat-'+f.n; if(!S.seen[k]){S.seen[k]=1;addStar(1)}
 panel.querySelectorAll('button').forEach(x=>x.disabled=false);
 };
 /* ===== camarim ===== */
-const POS={"v0":[[49,219,341,418]],"v1":[[78,218,293,419]],"v2":[[49,217,341,418]],"v3":[[49,217,341,420]],"v4":[[51,218,337,419]],"v5":[[48,220,336,417]],"h0":[[0,-60,431,352]],"h1":[[0,-60,431,352]],"h2":[[0,-60,431,352]],"h3":[[0,-60,431,352]],"h4":[[0,-60,431,352]],"h5":[[0,-60,431,352]],"g0":[[116,145,207,95]],"g1":[[112,138,206,97]],"g2":[[64,73,255,167]],"g3":[[109,73,237,250]],"g4":[[134,152,176,73]],"g5":[[118,141,202,103]],"a0":[[8,156,420,368]],"a1":[[8,156,420,367]],"a2":[[176,284,86,82]],"a3":[[176,284,86,95]],"a4":[[321,275,62,163]],"a5":[[51,386,82,93]],"s0":[[96,486,222,152]],"s1":[[94,486,224,155]],"s2":[[89,486,229,152]],"s3":[[93,486,225,153]],"s4":[[96,486,222,153]],"s5":[[92,486,226,155]],"t0":[[22,297,344,165]],"t1":[[76,294,288,151]],"t2":[[102,291,228,151]],"t3":[[82,261,274,167]],"t4":[[97,296,240,137]],"q0":[[94,368,242,175]],"q1":[[48,376,334,205]],"q2":[[104,376,210,238]],"q3":[[113,378,190,212]],"q4":[[115,379,193,168]],"q5":[[111,384,199,156]],"j0":[[75,295,285,320]],"j1":[[72,289,288,348]],"j2":[[99,306,228,249]],"j3":[[105,292,210,314]],"z0":[[132,141,184,97]],"v6":[[60,274,306,295]],"t5":[[33,236,379,299]],"j4":[[81,295,277,317]],"q6":[[85,366,250,234]],"v7":[[41,293,331,227]],"v8":[[73,298,281,301]],"v9":[[73,274,293,274]],"v10":[[68,296,332,289]],"v11":[[46,292,327,299]],"v12":[[43,281,351,304]],"h6":[[0,-60,431,352]],"h7":[[0,-60,431,352]],"z1":[[92,134,229,104]],"h8":[[0,-60,431,352]],"g6":[[128,153,189,82]],"h9":[[0,-60,431,352]],"h10":[[0,-60,431,352]],"h11":[[0,-60,431,352]],"h12":[[0,-60,431,352]],"h13":[[0,-60,431,352]],"e1":[[130,131,184,94]],"l1":[[183,225,81,37]],"b1":[[123,206,202,43]],"e2":[[130,131,184,94]],"l2":[[186,225,78,37]],"b2":[[123,206,202,43]],"e3":[[130,131,184,94]],"l3":[[189,225,75,37]],"b3":[[123,206,202,43]],"e4":[[130,131,184,94]],"l4":[[184,225,76,37]],"e5":[[130,131,184,94]],"l5":[[185,224,80,38]],"e6":[[130,131,184,94]],"l6":[[185,225,78,37]],"k1":[[133,200,183,42]],"k2":[[127,199,182,58]],"k3":[[130,199,187,60]],"k4":[[126,199,189,59]],"k5":[[125,199,202,60]]};
+const POS={"v0":[[49,219,341,418]],"v1":[[78,218,293,419]],"v2":[[49,217,341,418]],"v3":[[49,217,341,420]],"v4":[[51,218,337,419]],"v5":[[48,220,336,417]],"h0":[[0,-60,431,352]],"h1":[[0,-60,431,352]],"h2":[[0,-60,431,352]],"h3":[[0,-60,431,352]],"h4":[[0,-60,431,352]],"h5":[[0,-60,431,352]],"g0":[[116,145,207,95]],"g1":[[112,138,206,97]],"g2":[[64,73,255,167]],"g3":[[109,73,237,250]],"g4":[[134,152,176,73]],"g5":[[118,141,202,103]],"a0":[[8,156,420,368]],"a1":[[8,156,420,367]],"a2":[[176,284,86,82]],"a3":[[176,284,86,95]],"a4":[[321,275,62,163]],"a5":[[51,386,82,93]],"s0":[[96,486,222,152]],"s1":[[94,486,224,155]],"s2":[[89,486,229,152]],"s3":[[93,486,225,153]],"s4":[[96,486,222,153]],"s5":[[92,486,226,155]],"t0":[[22,297,344,165]],"t1":[[76,294,288,151]],"t2":[[102,291,228,151]],"t3":[[82,261,274,167]],"t4":[[97,296,240,137]],"q0":[[94,368,242,175]],"q1":[[48,376,334,205]],"q2":[[104,376,210,238]],"q3":[[113,378,190,212]],"q4":[[115,379,193,168]],"q5":[[111,384,199,156]],"j0":[[75,295,285,320]],"j1":[[72,289,288,348]],"j2":[[99,306,228,249]],"j3":[[105,292,210,314]],"z0":[[132,141,184,97]],"v6":[[60,274,306,295]],"t5":[[33,236,379,299]],"j4":[[81,295,277,317]],"q6":[[85,366,250,234]],"v7":[[41,293,331,227]],"v8":[[73,298,281,301]],"v9":[[73,274,293,274]],"v10":[[68,296,332,289]],"v11":[[46,292,327,299]],"v12":[[43,281,351,304]],"h6":[[0,-60,431,352]],"h7":[[0,-60,431,352]],"z1":[[92,134,229,104]],"h8":[[0,-60,431,352]],"g6":[[128,153,189,82]],"h9":[[0,-60,431,352]],"h10":[[0,-60,431,352]],"h11":[[0,-60,431,352]],"h12":[[0,-60,431,352]],"h13":[[0,-60,431,352]],"e1":[[130,131,184,94]],"l1":[[183,225,81,37]],"b1":[[123,206,202,43]],"e2":[[130,131,184,94]],"l2":[[186,225,78,37]],"b2":[[123,206,202,43]],"e3":[[130,131,184,94]],"l3":[[189,225,75,37]],"b3":[[123,206,202,43]],"e4":[[130,131,184,94]],"l4":[[184,225,76,37]],"e5":[[130,131,184,94]],"l5":[[185,224,80,38]],"e6":[[130,131,184,94]],"l6":[[185,225,78,37]],"k1":[[133,200,183,42]],"k2":[[127,199,182,58]],"k3":[[130,199,187,60]],"k4":[[126,199,189,59]],"k5":[[125,199,202,60]],"c2":[[169,299,98,58]],"c1":[[162,293,114,46]],"c0":[[165,295,107,70]],"p2":[[300,337,55,74]],"p1":[[304,342,54,67]],"p0":[[293,339,64,71]],"w2":[[47,343,91,142]],"w1":[[29,391,94,112]],"w0":[[43,352,100,176]],"s7":[[94,486,224,153]],"s6":[[98,486,220,152]],"s8":[[97,486,221,152]],"c3":[[165,296,107,70]],"c4":[[167,295,103,71]],"p3":[[307,343,53,68]],"c5":[[169,296,99,70]],"p4":[[303,341,55,68]],"p5":[[299,338,55,68]],"w3":[[46,346,92,158]],"w4":[[36,344,97,152]],"w5":[[36,341,108,167]],"s9":[[99,486,219,151]],"s11":[[94,486,224,152]],"s10":[[97,486,221,152]],"h14":[[0,-60,431,352]],"h15":[[0,-60,431,352]],"h16":[[0,-60,431,352]],"h17":[[0,-60,431,352]],"h18":[[0,-60,431,352]],"h19":[[0,-60,431,352]]};
 const ids=(p,n)=>Array.from({length:n},(_,i)=>p+i);
 const NOME={v0:'A pink princess dress',v1:'A yellow flower dress',v2:'A blue snow dress',v3:'A rainbow dress',v4:'A starry night dress',v5:'A red polka dot dress',
 h0:'A golden crown',h1:'A pink tiara',h2:'Flowers in my hair',h3:'A big pink bow',h4:'A party hat',h5:'A sun hat',
@@ -720,14 +720,20 @@ j0:'Cloud pajamas',j1:'Moon pajamas',j2:'A lilac nightgown',j3:'Denim overalls',
 v6:'A strawberry dress',v7:'A butterfly dress',v8:'A golden star dress',v9:'A yellow raincoat',v10:'A heart dress',v11:'A candy dress',v12:'A royal gown',
 t5:'A rainbow T-shirt',j4:'Rainbow pajamas',q6:'A mermaid skirt',z1:'A star sleep mask',g6:'Cool sunglasses',
 h6:'A pink cap',h7:'Bunny ears',h8:'Cat ears',h9:'A star crown',h10:'An explorer hat',h11:'A big red bow',h12:'A chef hat',h13:'A diamond crown',
+h14:'A strawberry headband',c0:'A strawberry necklace',p0:'A red bracelet',w0:'A strawberry bag',s6:'Strawberry shoes',h15:'A rainbow headband',c1:'A rainbow necklace',p1:'A rainbow bracelet',w1:'A rainbow bag',s7:'Rainbow sneakers',h16:'A butterfly headband',c2:'A butterfly necklace',p2:'A purple bracelet',w2:'A butterfly bag',s8:'Butterfly shoes',h17:'A sunflower headband',c3:'A sunflower necklace',p3:'An orange bracelet',w3:'A sunflower bag',s9:'Sunflower shoes',h18:'A snowflake crown',c4:'A snowflake necklace',p4:'A blue bracelet',w4:'A snowflake bag',s10:'Blue snow boots',h19:'A golden star headband',c5:'A golden star necklace',p5:'A golden bracelet',w5:'A golden star bag',s11:'Golden sneakers',
 b1:'Pink blush',b2:'Peach blush',b3:'Rose blush',e1:'Rose eye shadow',e2:'Golden eye shadow',e3:'Purple eye shadow',e4:'Brown eye shadow',e5:'Blue eye shadow',e6:'Rainbow eye shadow',
 l1:'Rose lipstick',l2:'Coral lipstick',l3:'Berry lipstick',l4:'Red lipstick',l5:'Candy pink lipstick',l6:'Sparkly lipstick',k1:'A star sticker',k2:'A heart sticker',k3:'Sparkles',k4:'A butterfly on my face',k5:'Flowers on my face'};
 /* prêmios do Learn: cada nível concluído libera peças novas */
 const nivelDe=id=>+(Object.keys(window.PREMIOS||{}).find(n=>PREMIOS[n].includes(id))||0);
 const livre=id=>!nivelDe(id)||!window.Aprender||Aprender.nivelFeito(nivelDe(id));
-const CAT={vest:['👗','Dresses',ids('v',13)],top:['👚','Tops',ids('t',6)],baixo:['👖','Bottoms',[...ids('q',7),'j3']],pj:['🌙','Pajamas',[...ids('j',3),'j4','z0','z1']],cab:['👑','Head',ids('h',14)],ocu:['🕶️','Glasses',['g0','g1','g2','g3','g5','g6']],sap:['👠','Shoes',ids('s',6)],
-ace:['✨','Magic',ids('a',6)],mk:['💄','Makeup',['l1','l2','l3','l4','l5','l6','e1','e2','e3','e4','e5','e6','b1','b2','b3','k1','k2','k3','k4','k5']]};
-const slot=id=>({v:'vest',j:'vest',t:'top',q:'baixo',z:'ocu',h:'cab',g:'ocu',s:'sap',b:'blush',e:'sombra',l:'batom',k:'adesivo'})[id[0]]||['asa','asa','colar','colar','mao','bolsa'][+id[1]];
+const CAT={vest:['👗','Dresses',ids('v',13)],top:['👚','Tops',ids('t',6)],baixo:['👖','Bottoms',[...ids('q',7),'j3']],pj:['🌙','Pajamas',[...ids('j',3),'j4','z0','z1']],cab:['👑','Head',ids('h',20)],ocu:['🕶️','Glasses',['g0','g1','g2','g3','g5','g6']],sap:['👠','Shoes',ids('s',12)],
+joia:['📿','Jewelry',[...ids('c',6),'a2','a3',...ids('p',6)]],bol:['👜','Bags',[...ids('w',6),'a5']],
+ace:['✨','Magic',['a0','a1','a4']],mk:['💄','Makeup',['l1','l2','l3','l4','l5','l6','e1','e2','e3','e4','e5','e6','b1','b2','b3','k1','k2','k3','k4','k5']]};
+/* peças que combinam entre si: com uma roupa vestida, as que combinam ganham o brilho ✨ */
+const TEMA=['v6 v5 v10 h11 s3 a5 h14 c0 p0 w0 s6','v3 v11 t5 j4 q3 h15 c1 p1 w1 s7','v7 a1 t1 q5 s1 k4 h16 c2 p2 w2 s8','v1 v9 t3 h5 s5 h17 c3 p3 w3 s9','v2 v4 j1 q0 h13 a2 h18 c4 p4 w4 s10','v8 v12 h0 h9 a3 s4 g1 h19 c5 p5 w5 s11'].map(x=>x.split(' '));
+const daRoupa=()=>['vest','top','baixo'].map(k=>S.w[k]).filter(Boolean);
+const combina=id=>!'vtjq'.includes(id[0])&&TEMA.some(t=>t.includes(id)&&daRoupa().some(r=>t.includes(r)));
+const slot=id=>({v:'vest',j:'vest',t:'top',q:'baixo',z:'ocu',h:'cab',g:'ocu',s:'sap',b:'blush',e:'sombra',l:'batom',k:'adesivo',c:'colar',p:'pulso',w:'bolsa'})[id[0]]||['asa','asa','colar','colar','mao','bolsa'][+id[1]];
 const pc=(v,t)=>(v/t*100).toFixed(2)+'%';
 /* com sapato, o vestido entra sem as perninhas desenhadas nele, senão elas cobrem o sapato */
 const SEMPE=['v0','v1','v2','v3','v4','v5','j1'];
@@ -741,23 +747,22 @@ function drawOutfit(){
 const w=S.w,p=k=>w[k]?pecas(w[k]):'';
 roupa.innerHTML=p('asa')+`<img class="base${w.cab?' semcab':''}" alt="" src="uni/roupa/${w.sap?'base_s':'base'}.webp">`+p('cab')+
 ['blush','sombra','batom','adesivo'].map(p).join('')+
-p('sap')+p('baixo')+p('top')+p('vest')+p('colar')+p('bolsa')+p('mao')+p('ocu');
+p('sap')+p('baixo')+p('top')+p('vest')+p('colar')+p('pulso')+p('bolsa')+p('mao')+p('ocu');
 }
 let wearCat='vest',antes=[];
 const guarda=()=>{antes.push(JSON.stringify(S.w));if(antes.length>40)antes.shift()};
 function miniatura(id){
 if('elbk'.includes(id[0]))return `<img class="rostinho" alt="" src="uni/roupa/${id}m.webp">`;
-if('vtjqhzgs'.includes(id[0]))return `<span class="mini"><img alt="" src="uni/roupa/${id}m.webp"></span>`;
+if('vtjqhzgscpw'.includes(id[0]))return `<span class="mini"><img alt="" src="uni/roupa/${id}m.webp"></span>`;
 return `<span class="mini">${POS[id].map((_,i)=>`<img alt="" src="uni/roupa/${id}${POS[id].length>1?'ed'[i]:''}.webp">`).join('')}</span>`;
 }
 /* ganhas primeiro, depois as de sempre, por fim as que faltam ganhar */
 const vezDe=id=>!nivelDe(id)?1:livre(id)?0:2;
 const MKG=[['💋','l'],['👁️','e'],['🌸','b'],['🦋','k']];
-const botaoRoupa=id=>{const ab=livre(id);return `<button class="item ${S.w[slot(id)]===id?'on':''} ${ab?'':'presa'}" data-a="wear" data-v="${id}" aria-label="${NOME[id]}">${miniatura(id)}${ab?'':`<b class="cad">🔒 ${nivelDe(id)}</b>`}</button>`};
+const botaoRoupa=id=>{const ab=livre(id);return `<button class="item ${S.w[slot(id)]===id?'on':''} ${ab?'':'presa'}" data-a="wear" data-v="${id}" aria-label="${NOME[id]}">${miniatura(id)}${ab?'':`<b class="cad">🔒 ${nivelDe(id)}</b>`}${ab&&combina(id)?'<b class="comb">✨</b>':''}</button>`};
 R.wear=()=>{
 const vazio=!Object.values(S.w).some(Boolean);
-panel.innerHTML=`<div class="tabs cam-tabs">${Object.keys(CAT).map(c=>`<button class="tab ${c===wearCat?'on':''}" data-a="cat" data-v="${c}">${CAT[c][0]} ${CAT[c][1]}</button>`).join('')}</div>
-<div class="cam-acts"><button class="tab" data-a="desfazer" ${antes.length?'':'disabled'}>↩️ Undo</button><button class="tab" data-a="tirar" ${vazio?'disabled':''}>🧺 Take all off</button><button class="tab" data-a="surprise">🎲 Surprise</button></div>
+panel.innerHTML=`<div class="cam-menu">${Object.keys(CAT).map(c=>`<button class="${c===wearCat?'on':''}" data-a="cat" data-v="${c}"><em>${CAT[c][0]}</em><small>${CAT[c][1]}</small></button>`).join('')}<button class="ac" data-a="desfazer" ${antes.length?'':'disabled'}><em>↩️</em><small>Undo</small></button><button class="ac" data-a="tirar" ${vazio?'disabled':''}><em>🧺</em><small>Take off</small></button><button class="ac" data-a="surprise"><em>🎲</em><small>Surprise</small></button></div>
 <div class="card">${wearCat==='mk'?MKG.map(([e,l])=>`<div class="mk-l"><i>${e}</i><div class="grid cam-grid">${CAT.mk[2].filter(i=>i[0]===l).map(botaoRoupa).join('')}</div></div>`).join(''):`<div class="grid cam-grid">${[...CAT[wearCat][2]].sort((a,b)=>vezDe(a)-vezDe(b)).map(botaoRoupa).join('')}</div>`}</div>`;
 if(R.wear.quiet)R.wear.quiet=0;else say("Welcome to my dressing room! What do you want to wear?");
 };
@@ -772,15 +777,19 @@ S.w[k]=id;
 if(k==='vest'){delete S.w.top;delete S.w.baixo}else if(k==='top'||k==='baixo')delete S.w.vest;
 mudou();anim('wiggle',800);chime&&chime();
 const key='wear-'+id;if(!S.seen[key]){S.seen[key]=1;addStar(1)}
-bump({fun:4});say(NOME[id]+'! '+rnd(['So pretty!','I love it!','Look at me!','Beautiful!']));
+bump({fun:4});const t=TEMA.find(t=>t.includes(id));
+if(t&&daRoupa().some(r=>t.includes(r))&&Object.values(S.w).filter(x=>t.includes(x)).length===3){addStar(1);say(NOME[id]+'! Everything matches! So pretty!');return}
+say(NOME[id]+'! '+rnd(['So pretty!','I love it!','Look at me!','Beautiful!']));
 };
 window.Camarim={nome:id=>NOME[id],mini:miniatura,vestir(l){guarda();l.forEach(id=>{const k=slot(id);S.w[k]=id;if(k==='vest'){delete S.w.top;delete S.w.baixo}else if(k==='top'||k==='baixo')delete S.w.vest});save();drawOutfit()}};
 A.desfazer=()=>{if(!antes.length)return;S.w=JSON.parse(antes.pop());mudou();say("Okay, let's go back!")};
 A.tirar=()=>{guarda();S.w={};mudou();say("All clean and simple!")};
 A.surprise=()=>{
 guarda();const um=c=>rnd(CAT[c][2].filter(livre));S.w={};
-[...(Math.random()<.5?[um('vest')]:[um('top'),um('baixo')]),um('cab'),um('sap'),um('ace'),rnd(['b1','b2','b3']),rnd(ids('l',7).slice(1))].forEach(id=>S.w[slot(id)]=id);
+[...(Math.random()<.5?[um('vest')]:[um('top'),um('baixo')]),um('cab'),um('sap'),um('ace'),um('joia'),um('bol'),rnd(['b1','b2','b3']),rnd(ids('l',7).slice(1))].forEach(id=>S.w[slot(id)]=id);
 if(Math.random()<.4)S.w.ocu=um('ocu');
+if(Math.random()<.5){const t=rnd(TEMA.filter(t=>t.some(i=>'vtj'.includes(i[0])&&livre(i)))).filter(livre),r=rnd(t.filter(i=>'vtj'.includes(i[0])));delete S.w.vest;delete S.w.ocu;if(r[0]!=='t'){delete S.w.top;delete S.w.baixo}else S.w.baixo=S.w.baixo||um('baixo');
+[r,...['h','c','p','w','s'].map(l=>t.filter(i=>i[0]===l).pop())].forEach(i=>i&&(S.w[slot(i)]=i))}
 mudou();anim('jump',1800);say("Wow! So fancy! I love my new look!");
 };
 const ACTS=[
@@ -1422,7 +1431,8 @@ go('learn');
 };
 setInterval(()=>{
 if(sleeping){bump({energy:6});return}
-bump({hunger:-1.5,fun:-1.2,clean:-0.8,energy:-0.8,love:-1,study:-0.8});
+/* cada bateria cheia dura de 25 a 45 minutos de uso */
+bump({hunger:-.6,fun:-.5,clean:-.5,energy:-.35,love:-.45,study:-.35});
 },15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&hasTTS)speechSynthesis.cancel()});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}

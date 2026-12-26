@@ -61,7 +61,7 @@ svg.innerHTML=DEFS+TILES();
 const c=cur={dead:false,i:0,targets:[],tool:null,down:false,last:null,dist:0,talk:0,touch:Date.now(),steps:null};
 c.scene=el('g',{},svg);c.fx=el('g',{},svg);c.items=el('g',{},svg);c.top=el('g',{},svg);
 c.foam=el('g',{'pointer-events':'none'},svg);c.shelf=el('g',{},svg);c.slots={};c.toolG=el('g',{'pointer-events':'none'},svg);c.hand=el('g',{'pointer-events':'none',class:'care-hand'},svg);
-c.steps=game(c);
+c.nome=game.name;c.steps=game(c);
 c.idle=setInterval(()=>{if(cur!==c||Date.now()-c.touch<6000)return;c.touch=Date.now();if(!c.busy)tell(line)},1000);
 step(c);
 }
@@ -153,6 +153,7 @@ setInterval(()=>{const c=cur;if(!c||!c.down||c.busy)return;const s=c.steps[c.i];
 async function finish(c,msg,stats){
 if(c.dead)return;c.busy=true;setTool(c,null);dots(c);$('#care-bar').style.width='100%';U.conta('care');
 for(let i=0;i<14;i++)setTimeout(()=>{if(!c.dead)sparkle(c,150+Math.random()*700,150+Math.random()*450)},i*110);
+if(stats.clean){const S=U.S();if(ORDEM[vezLimpa()]===c.nome)S.cl=vezLimpa()+1;stats={...stats,clean:100}}
 U.bump(stats);U.addStar(2);
 await tell(msg);
 setTimeout(()=>{if(cur===c)close()},1800);
@@ -246,9 +247,15 @@ const FOODS=[['apple','🍎'],['banana','🍌'],['carrot','🥕'],['strawberry',
 let need=null,asked=Date.now();
 const ocupado=()=>!!cur||!!document.querySelector('#aula.on,#danca.on,#jogo.on,#pc.on,#limite.on')||['learn','paint'].includes(U.tab());
 window.Care.ocupado=ocupado;
+/* a limpeza se reveza: o banho é só um a cada cinco pedidos */
+const ORDEM=['hands','teeth','hands','teeth','bath'],vezLimpa=()=>(U.S().cl||0)%5;
+const HIGIENE={hands:{ic:'🧼',say:'My hands are dirty! Can you wash them, please?',go:()=>{U.go('daily');open(hands)}},
+teeth:{ic:'🪥',say:'My teeth are dirty! Can you brush them, please?',go:()=>{U.go('daily');open(teeth)}},
+bath:{ic:'🛁',say:"I'm dirty! Can you give me a bath?",go:()=>{U.go('daily');open(bath)}}};
+let sossego=0;   /* depois de atendida, ela fica um tempo sem pedir nada */
 function pedido(k){
 if(k==='hunger'){const f=rnd(FOODS);return{k,food:f[0],ic:f[1],say:`I'm hungry! I want ${f[0]==='milk'||f[0]==='cake'?'some':f[0]==='apple'?'an':'a'} ${f[0]}, please!`,go:()=>{U.quero(f[0]);U.go('eat')}}}
-if(k==='clean')return{k,ic:'🛁',say:"I'm dirty! Can you give me a bath?",go:()=>{U.go('daily');open(bath)}};
+if(k==='clean')return{k,...HIGIENE[ORDEM[vezLimpa()]]};
 if(k==='energy'){const h=new Date().getHours();return h>=19||h<6?{k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep('night')}:{k,ic:'😌',say:"I'm tired. I want to rest a little.",go:()=>U.sleep('rest')}}
 if(k==='love')return{k,ic:'💖',say:"I need a hug! Touch me, please.",go:()=>{pet.classList.add('near');setTimeout(()=>pet.classList.remove('near'),6000)}};
 if(k==='study')return{k,ic:'📚',say:"Let's learn together!",go:()=>U.go('learn')};
@@ -259,17 +266,18 @@ function check(){
 const S=U.S(),night=$('#stage').classList.contains('night');
 const list=['hunger','clean','energy','fun','love','study'].map(k=>[k,S[k]]).filter(x=>x[1]<40).sort((a,b)=>a[1]-b[1]);
 const k=night||!list.length?null:list[0][0];
-$('#pet').classList.toggle('dirty',S.clean<60);
-if(!k||ocupado()){if(!k)need=null;want.hidden=true;return}
+$('#pet').classList.toggle('dirty',S.clean<45&&ORDEM[vezLimpa()]==='bath');
+if(need&&S[need.k]>=40){need=null;sossego=Date.now()+240000}
+if(!k||ocupado()||!need&&Date.now()<sossego){if(!k)need=null;want.hidden=true;return}
 if(!need||need.k!==k){need=pedido(k);want.innerHTML=`<span>${need.ic}</span>`}
 want.hidden=false;
-if(Date.now()-asked>90000&&$('#splash').style.display==='none'&&!$('#micarea')){asked=Date.now();U.say(need.say)}
+if(Date.now()-asked>180000&&$('#splash').style.display==='none'&&!$('#micarea')){asked=Date.now();U.say(need.say)}
 }
 want.onclick=async()=>{if(!need)return;const n=need;await U.say(n.say);n.go()};
 setInterval(check,3000);
 
 window.Care.fed=food=>{
-if(need&&need.k==='hunger'&&need.food===food){U.addStar(2);U.bump({fun:10});need=null;want.hidden=true;return "Thank you! That's exactly what I wanted!"}
+if(need&&need.k==='hunger'&&need.food===food){U.addStar(2);U.bump({fun:10});need=null;sossego=Date.now()+240000;want.hidden=true;return "Thank you! That's exactly what I wanted!"}
 return '';
 };
 
