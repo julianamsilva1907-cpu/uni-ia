@@ -16,3 +16,6 @@ html.simples *,html.simples *::before,html.simples *::after{animation:none!impor
 html.simples #scene .aurora,html.simples #scene .sky{display:none!important}
 html.parada #scene::after{display:none!important}
 html.parada *,html.parada *::before,html.parada *::after{box-shadow:none!important}
+/* no modo leve, a Uni e a nuvem continuam deslizando no labirinto: sem isso elas pulam de casa em casa */
+html.simples .j-lab .j-uni{transition:left .2s linear,top .2s linear!important}
+html.simples .j-lab .j-nuvem{transition:left var(--nv,.45s) linear,top var(--nv,.45s) linear!important}

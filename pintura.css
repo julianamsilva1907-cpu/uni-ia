@@ -19,6 +19,14 @@
 #app .ps .pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:5px;padding:4px;overflow:visible;flex:none}
 #app .ps .pal .sw-b{width:100%;height:auto;aspect-ratio:1/.9;border-radius:40%;border:3px solid #fff}
 #app .ps .pal .sw-b.on{border-color:#2b2150;transform:scale(1.1)}
+#app .ps .pal .sw-b{box-shadow:0 1px 4px #2b215033}
+#app .ps .pal .sw-b.on{box-shadow:0 0 0 3px #fff,0 2px 8px #2b215066}
+#app .ps .pal .sw-b.goal{box-shadow:0 0 0 5px var(--sun)}
+#app .ps .pal .sw-b.neo{box-shadow:0 0 12px 3px var(--n)}
+#app .ps .pal.esp{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px}
+#app .ps .fams{order:-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:none}
+#app .ps .fams button{height:46px;border-radius:14px;background:#fff;font-size:23px;padding:0;border:3px solid transparent}
+#app .ps .fams button.on{border-color:var(--violet);background:#ded5ff}
 #app .ps .sub{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:2px;min-height:0;overflow:visible;flex:none}
 #app .ps .sub .sz,#app .ps .sub .sh{min-width:0;width:auto;height:46px;background:#fff}
 #app .ps .sub .sz.on,#app .ps .sub .sh.on{outline:3px solid var(--violet)}
@@ -29,9 +37,11 @@
 #app .ps .ac .tb{min-width:0;min-height:48px}
 #app .ps .ac .tb small{display:none}
 #app .ps .tl{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:58px}
-#app .ps .side{overflow:visible}
-#app .ps .pal{grid-template-columns:repeat(12,minmax(0,1fr))}
-#app .ps .sub{order:0;display:flex;overflow-x:auto}
+#app .ps .side{overflow:visible;display:grid;grid-template-columns:232px minmax(0,1fr);gap:6px 12px;align-items:center}
+#app .ps .fams{grid-area:1/1}
+#app .ps .pal{grid-area:2/1/3/3;min-height:176px;align-content:center;grid-template-columns:repeat(12,minmax(0,1fr))}
+#app .ps .pal.esp{grid-template-columns:repeat(8,minmax(0,1fr))}
+#app .ps .sub{grid-area:1/2;display:flex;overflow-x:auto}
 #app .ps .sub .sz,#app .ps .sub .sh{flex:none;width:48px}
 #app .ps .tb-big{display:flex}
 #app .ps.grande{position:fixed;inset:0;z-index:50;border-radius:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"cv cv" "side x"}
