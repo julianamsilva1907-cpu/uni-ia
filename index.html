@@ -196,7 +196,7 @@ body:has(.stage.night) #scene{filter:brightness(.45) saturate(.85)}
 .ch{display:inline-block;transition:transform .2s;margin:0 8px}.ch.hi{transform:scale(1.5)}
 
 /* menu inferior */
-.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px auto 12px;padding:8px 10px;width:min(100% - 24px,900px);background:rgba(255,255,255,.96);border-radius:34px;box-shadow:0 18px 40px -14px rgba(20,6,70,.65)}
+.nav{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:8px auto 12px;padding:8px 10px;width:min(100% - 24px,900px);background:rgba(255,255,255,.96);border-radius:34px;box-shadow:0 18px 40px -14px rgba(20,6,70,.65)}
 .nb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:clamp(12px,1.6vw,15px);font-weight:600;color:var(--soft);min-height:70px;justify-content:center;white-space:nowrap}
 .nb .ic{width:46px;height:46px;border-radius:17px;display:grid;place-items:center;background:var(--tint);color:var(--c);transition:transform .2s,background .2s}
 .nb .ic svg{width:27px;height:27px}
@@ -326,7 +326,7 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <script src="desenhos.js"></script>
 <link rel="stylesheet" href="jogos.css">
 <link rel="stylesheet" href="aprender.css">
-<link rel="stylesheet" href="danca.css">
+<link rel="stylesheet" href="danca.css"><link rel="stylesheet" href="mover.css">
 <link rel="stylesheet" href="guia.css">
 <link rel="stylesheet" href="cozinha.css">
 <link rel="stylesheet" href="celular.css">
@@ -587,6 +587,7 @@ const NAV=[
 ['eat','Eat','#ff8a3d','<path d="M12 8c-1.500-1.500-6.500-2-7.500 2.500S6 21 9 20.500c1.500-.3 1.500-1 3-1s1.500.7 3 1c3 .5 5.500-5.500 4.500-10S13.500 6.500 12 8zM12 8c0-2.500 1-4 3-5"/>'],
 ['wear','Dress up','#c455ea','<path d="M8.500 3L3 6.500 5 11l2-1v10h10V10l2 1 2-4.500L15.500 3c-.5 1.500-2 2.500-3.500 2.500S9 4.500 8.500 3z"/>'],
 ['daily','Daily','#1fc593','<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>'],
+['move','Move','#ef5350','<circle cx="13" cy="4.500" r="2"/><path d="M5 9.500l4.500-2 4 2.500 3.500-1M10.500 8.500L9 14l4 2.500V21M9 14l-1.500 3.500L4 18.500M13.500 10l3 3 3-.5"/>'],
 ['play','Play','#f0a800','<path d="M7 7h10a5 5 0 015 5v1c0 5-3.500 6-5.500 3l-.8-1H8.300l-.8 1C5.500 19 2 18 2 13v-1a5 5 0 015-5zM7 10v4M5 12h4M16 11h.01M18 13h.01"/>']];
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('[data-bat]');if(!b||!window.Care)return;const k=b.dataset.bat;if(sleeping&&k==='energy')return;Care.cuidar(k)});
 $('#nav').innerHTML=NAV.map(([id,l,c,p])=>`<button class="nb" data-tab="${id}" style="--c:${c};--tint:${c}1c"><span class="ic">${svgI(p)}</span>${l}</button>`).join('');
@@ -840,6 +841,7 @@ bump({energy:100});updBars();
 if(!silent){say(descanso?"I feel great! Thank you!":"Good morning, {kid}! I feel great!");addStar(1);anim('jump',1800);}
 }
 A.wake=async()=>{wakeUp();await wait(2500);go('daily')};
+R.move=()=>{++flow;panel.innerHTML='';Mover.abrir()};
 R.play=()=>{
 const card=(k,v)=>{const s=window.Jogos?Jogos.total(k):0;return `<button class="item" data-a="jg" data-v="${k}"><span class="em">${v.ic}</span>${v.nome}<small style="opacity:.55">${s}/${v.n} ⭐</small></button>`};
 panel.innerHTML=`<div class="card"><p class="hint">Let's play! 🎉</p><div class="grid">
@@ -1134,6 +1136,7 @@ ${window.Teclado?(r=>`<div class="box"><h3>⌨️ Write: letras e escrita</h3><d
 <div class="urow"><span style="flex:1">📚 Histórias feitas</span><b>${soma('story')}</b></div>
 <div class="urow"><span style="flex:1">🧩 Níveis vencidos nos jogos</span><b>${soma('jogo')}</b></div>
 <div class="urow"><span style="flex:1">💃 Músicas dançadas</span><b>${soma('danca')}</b></div>
+<div class="urow"><span style="flex:1">🤸 Exercícios feitos (yoga, respiração e corrida)</span><b>${soma('mover')}</b></div>
 <div class="urow"><span style="flex:1">🍎 Comidas e bebidas dadas</span><b>${soma('comida')}</b></div>
 <div class="urow"><span style="flex:1">🛁 Banho, mãos e dentes</span><b>${soma('care')}</b></div></div>
 <div class="box"><h3>💃 Músicas</h3>${musicas.map((m,i)=>`<div class="urow"><span style="flex:1">${m.n}</span><span>${(S.danced||{})[i]||0}x</span></div>`).join('')}</div>
@@ -1470,7 +1473,7 @@ window.U={quero:f=>{R.eat.quero=f},conta,words:()=>WORDS,save:()=>save(),say,bum
 <script src="jogos.js"></script>
 <script src="historias.js"></script>
 <script src="aprender.js"></script>
-<script src="danca.js"></script>
+<script src="danca.js"></script><script src="mover.js"></script>
 <script src="teclado.js"></script>
 <script src="uni-video.js"></script>
 <script src="guia.js"></script>

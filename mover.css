@@ -1,0 +1,70 @@
+#mover{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:linear-gradient(#5b46c9,#2a1f6b);color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#mover.on{display:flex}
+#mover button{font-family:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.mv-volta{position:absolute;left:14px;top:12px;z-index:9;width:60px;height:60px;border-radius:50%;background:#fff;color:#4a35a8;font-size:30px;font-weight:800;box-shadow:0 5px 0 #0004}
+.mv-tit{text-align:center;font-size:30px;font-weight:800;margin:20px 80px 12px}
+.mv-cartas{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:4px 22px 24px}
+#mover .mv-carta{position:relative;border-radius:30px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 8px 0 #0004;color:#fff;border:5px solid #fff;padding:0;min-height:0}
+.mv-carta b{position:absolute;left:0;right:0;bottom:0;padding:34px 8px 12px;font-size:25px;background:linear-gradient(transparent,#1d1247dd)}
+.mv-carta em{font-style:normal;margin-right:6px}
+.mv-carta i{position:absolute;right:10px;top:10px;font-style:normal;background:#fff;color:#4a35a8;border-radius:99px;padding:3px 12px;font-size:18px;font-weight:800}
+/* yoga */
+.mv-yoga{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:24px;padding:14px 20px 14px 88px}
+.mv-foto{height:100%;aspect-ratio:4/3;max-width:64%;border-radius:30px;overflow:hidden;border:6px solid #fff;background:#cfc4ff}
+.mv-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.mv-lado{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.mv-nome{font-size:27px;font-weight:800;line-height:1.15}
+.mv-ar{position:relative;width:170px;height:170px;display:grid;place-items:center;border-radius:50%;border:4px dashed #ffffff66;flex:none}
+.mv-ar u{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9be8ff 45%,#7a7bff);transform:scale(.45)}
+.mv-ar b{position:relative;font-size:60px}
+.mv-diz{font-size:24px;font-weight:700;min-height:32px}
+.mv-pontos{display:flex;gap:8px}.mv-pontos i{width:16px;height:16px;border-radius:50%;background:#ffffff44}.mv-pontos i.ok{background:#ffd84d}.mv-pontos i.agora{background:#fff}
+#mover .mv-prox{background:#ffffff2e;color:#fff;border-radius:99px;font-size:20px;font-weight:700;padding:10px 22px}
+.mv-noite{position:absolute;inset:0;background:#120a3a center/cover}
+.mv-noite::after{content:"";position:absolute;inset:0;background:#150b4566}
+.mv-vaga{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff6a8;box-shadow:0 0 14px 5px #ffe97a99}
+.mv-noite .mv-diz{position:absolute;left:0;right:0;bottom:26px;z-index:2;font-size:28px}
+.mv-tempo{position:absolute;left:20%;right:20%;bottom:16px;height:6px;border-radius:9px;background:#ffffff33;z-index:2}.mv-tempo i{display:block;height:100%;width:0;border-radius:9px;background:#ffe58a}
+/* respiração */
+.mv-ceu{flex:1;position:relative;min-height:0;background:linear-gradient(#7cc8ff,#d9c8ff 70%,#ffd9ec);color:#3a2a86;overflow:hidden}
+.mv-ceu .mv-diz{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:32px;font-weight:800}
+.mv-ceu .mv-pontos{position:absolute;left:0;right:0;bottom:18px;justify-content:center}.mv-ceu .mv-pontos i{background:#fff9;width:22px;height:22px}.mv-ceu .mv-pontos i.ok{background:#ff5fa2}
+.mv-uni{position:absolute;right:3%;bottom:8%;height:52%;pointer-events:none}
+.mv-balao{position:absolute;left:50%;top:50%;width:min(56vh,60vw);height:min(66vh,70vw);margin:calc(min(66vh,70vw)/-2) 0 0 calc(min(56vh,60vw)/-2);transform:scale(.4);transform-origin:50% 100%}
+.mv-balao u{position:absolute;inset:0 0 8% 0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 26%,#fff 0 5%,#ff9ccb 22%,#ff4f97 60%,#d92c78)}
+.mv-balao::after{content:"";position:absolute;left:50%;bottom:4%;margin-left:-14px;border:14px solid transparent;border-bottom:22px solid #d92c78;border-top:0}
+.mv-mao{position:absolute;left:50%;top:56%;font-size:80px;pointer-events:none;z-index:3}
+.mv-flor{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(40vh,40vw);line-height:1;background:none;padding:0}
+.mv-astro{position:absolute;left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px;font-size:96px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#fff9,#fff0 70%);pointer-events:none}
+.mv-ceu.noite{background:linear-gradient(#1b1257,#5a3ba8 80%,#a868c8);color:#fff}
+.mv-barra{position:absolute;left:22%;right:22%;bottom:22px;height:18px;border-radius:12px;background:#ffffff33;overflow:hidden}.mv-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd84d,#ff8fc7)}
+/* corrida */
+.mv-esc{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:0 20px 18px}
+.mv-modo{display:flex;gap:14px}
+#mover .mv-modo button{background:#ffffff26;color:#fff;border-radius:24px;font-size:21px;font-weight:800;padding:10px 24px;display:flex;align-items:center;gap:10px;border:4px solid transparent}
+#mover .mv-modo button.on{background:#fff;color:#4a35a8;border-color:#ffd84d}.mv-modo em{font-style:normal;font-size:38px}
+.mv-mundos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;flex:1;min-height:0}
+.mv-mundo{border-radius:28px;border:5px solid #fff;background:center/cover;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:10px;min-height:120px}
+#mover .mv-mundo button{flex:1;max-width:92px;border-radius:20px;background:#fff;color:#4a35a8;font-size:38px;line-height:1.1;padding:8px 0;box-shadow:0 5px 0 #0004}
+.mv-mundo small{display:block;font-size:12px;height:16px;letter-spacing:-1px}
+.mv-pista{position:absolute;inset:0;background:#8fc34a}
+.mv-fundo{position:absolute;left:0;right:0;top:0;height:46%;background:center bottom/cover}
+.mv-pista canvas{position:absolute;inset:0;width:100%;height:100%}
+.mv-ordem{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fff;color:#3a2a86;border-radius:32px;padding:6px 30px 6px 16px;font-size:42px;font-weight:800;box-shadow:0 7px 0 #0003;white-space:nowrap}
+.mv-ordem svg{width:82px;height:82px}.mv-ordem.certo{background:#c9ffd9}.mv-ordem[hidden]{display:none}
+.mv-pts{position:absolute;right:14px;top:14px;background:#fff;color:#4a35a8;border-radius:99px;padding:6px 18px;font-size:24px;font-weight:800}
+.mv-trilha{position:absolute;left:14px;right:14px;bottom:8px;height:10px;border-radius:9px;background:#ffffff55}.mv-trilha i{display:block;height:100%;width:0;border-radius:9px;background:#ff5fa2}
+.mv-gelo{position:absolute;inset:0;background:#7fd3ff55;box-shadow:inset 0 0 90px 30px #e8f9ff;pointer-events:none}.mv-gelo[hidden]{display:none}
+.mv-conta{position:absolute;inset:0;display:grid;place-items:center;font-size:190px;font-weight:800;text-shadow:0 8px 0 #0005;pointer-events:none}
+/* fim */
+.mv-fim{position:absolute;inset:0;z-index:12;display:grid;place-items:center;background:#1a1150b0}
+.mv-fim div{background:#fff;color:#3a2a86;border-radius:36px;padding:18px 34px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mv-fim img.u{height:min(34vh,220px)}.mv-fim b{font-size:40px;line-height:1.1}.mv-fim h3{margin:0;font-size:28px}
+.mv-fim p{display:flex;gap:14px;margin:6px 0 0}
+#mover .mv-fim button{width:92px;height:76px;border-radius:24px;font-size:38px;background:#ece6ff;color:#4a35a8}#mover .mv-fim button.g{background:var(--grad,#7657ff);color:#fff}
+@media (orientation:portrait){
+.mv-cartas{grid-template-columns:1fr}.mv-tit{margin-top:24px}
+.mv-yoga{flex-direction:column;padding:84px 16px 16px}.mv-foto{height:auto;width:100%;max-width:100%}.mv-lado{flex:1}
+.mv-mundos{grid-template-columns:1fr}.mv-modo{flex-wrap:wrap;justify-content:center}
+.mv-ordem{top:84px;font-size:36px}}
+@media (max-width:480px),(max-height:400px){.mv-ordem{font-size:26px;padding:4px 20px 4px 10px}.mv-ordem svg{width:52px;height:52px}.mv-tit{font-size:22px;margin:16px 74px 8px}.mv-ar{width:110px;height:110px}.mv-ar b{font-size:40px}.mv-nome{font-size:20px}.mv-diz{font-size:19px}#mover .mv-modo button{font-size:16px;padding:6px 14px}.mv-modo em{font-size:26px}#mover .mv-mundo button{font-size:28px}}
