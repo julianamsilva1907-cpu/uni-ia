@@ -726,7 +726,9 @@ b1:'Pink blush',b2:'Peach blush',b3:'Rose blush',e1:'Rose eye shadow',e2:'Golden
 l1:'Rose lipstick',l2:'Coral lipstick',l3:'Berry lipstick',l4:'Red lipstick',l5:'Candy pink lipstick',l6:'Sparkly lipstick',k1:'A star sticker',k2:'A heart sticker',k3:'Sparkles',k4:'A butterfly on my face',k5:'Flowers on my face'};
 /* prêmios do Learn: cada nível concluído libera peças novas */
 const nivelDe=id=>+(Object.keys(window.PREMIOS||{}).find(n=>PREMIOS[n].includes(id))||0);
-const livre=id=>!nivelDe(id)||!window.Aprender||Aprender.nivelFeito(nivelDe(id));
+/* prêmios do Write: os acessórios dos presentes abrem com as fases do computador da Uni */
+const doWrite=id=>!!window.Teclado&&!Teclado.liberada(id);
+const livre=id=>!doWrite(id)&&(!nivelDe(id)||!window.Aprender||Aprender.nivelFeito(nivelDe(id)));
 const CAT={vest:['👗','Dresses',ids('v',13)],top:['👚','Tops',ids('t',6)],baixo:['👖','Bottoms',[...ids('q',7),'j3']],pj:['🌙','Pajamas',[...ids('j',3),'j4','z0','z1']],cab:['👑','Head',ids('h',20)],ocu:['🕶️','Glasses',['g0','g1','g2','g3','g5','g6']],sap:['👠','Shoes',ids('s',12)],
 joia:['📿','Jewelry',[...ids('c',6),'a2','a3',...ids('p',6)]],bol:['👜','Bags',[...ids('w',6),'a5']],
 ace:['✨','Magic',['a0','a1','a4']],mk:['💄','Makeup',['l1','l2','l3','l4','l5','l6','e1','e2','e3','e4','e5','e6','b1','b2','b3','k1','k2','k3','k4','k5']]};
@@ -758,9 +760,9 @@ if('vtjqhzgscpw'.includes(id[0]))return `<span class="mini"><img alt="" src="uni
 return `<span class="mini">${POS[id].map((_,i)=>`<img alt="" src="uni/roupa/${id}${POS[id].length>1?'ed'[i]:''}.webp">`).join('')}</span>`;
 }
 /* ganhas primeiro, depois as de sempre, por fim as que faltam ganhar */
-const vezDe=id=>!nivelDe(id)?1:livre(id)?0:2;
+const vezDe=id=>!livre(id)?2:nivelDe(id)?0:1;
 const MKG=[['💋','l'],['👁️','e'],['🌸','b'],['🦋','k']];
-const botaoRoupa=id=>{const ab=livre(id);return `<button class="item ${S.w[slot(id)]===id?'on':''} ${ab?'':'presa'}" data-a="wear" data-v="${id}" aria-label="${NOME[id]}">${miniatura(id)}${ab?'':`<b class="cad">🔒 ${nivelDe(id)}</b>`}${ab&&combina(id)?'<b class="comb">✨</b>':''}</button>`};
+const botaoRoupa=id=>{const ab=livre(id);return `<button class="item ${S.w[slot(id)]===id?'on':''} ${ab?'':'presa'}" data-a="wear" data-v="${id}" aria-label="${NOME[id]}">${miniatura(id)}${ab?'':`<b class="cad">🔒 ${doWrite(id)?'⌨️':nivelDe(id)}</b>`}${ab&&combina(id)?'<b class="comb">✨</b>':''}</button>`};
 R.wear=()=>{
 const vazio=!Object.values(S.w).some(Boolean);
 panel.innerHTML=`<div class="cam-menu">${Object.keys(CAT).map(c=>`<button class="${c===wearCat?'on':''}" data-a="cat" data-v="${c}"><em>${CAT[c][0]}</em><small>${CAT[c][1]}</small></button>`).join('')}<button class="ac" data-a="desfazer" ${antes.length?'':'disabled'}><em>↩️</em><small>Undo</small></button><button class="ac" data-a="tirar" ${vazio?'disabled':''}><em>🧺</em><small>Take off</small></button><button class="ac" data-a="surprise"><em>🎲</em><small>Surprise</small></button></div>
@@ -771,8 +773,9 @@ R.wearRefresh=()=>{const sy=panel.scrollTop;R.wear.quiet=1;R.wear();panel.scroll
 const mudou=()=>{save();drawOutfit();R.wearRefresh()};
 A.cat=(b,c)=>{wearCat=c;flow++;R.wearRefresh()};
 A.wear=(b,id)=>{
-if(!livre(id)){chime(false);say('Learn more to open it!');return}
-const k=slot(id);guarda();
+const k=slot(id);
+if(!livre(id)&&S.w[k]!==id){chime(false);say(doWrite(id)?'Write more to open it!':'Learn more to open it!');return}
+guarda();
 if(S.w[k]===id){delete S.w[k];mudou();say("Bye-bye!");return}
 S.w[k]=id;
 if(k==='vest'){delete S.w.top;delete S.w.baixo}else if(k==='top'||k==='baixo')delete S.w.vest;

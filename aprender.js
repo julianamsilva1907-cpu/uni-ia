@@ -45,20 +45,21 @@ if(pr)panel.querySelector('.au-presente').onclick=()=>presente(pr);
 const nivelFeito=k=>{const l=C.filter(c=>c.n===k);return l.length>0&&l.every(c=>feitas()[c.id])};
 const premio=k=>PREMIOS[k]||[];
 const fechado=()=>NIVEIS.findIndex((_,i)=>nivelFeito(i+1)&&!(U.S().pres||{})[i+1])+1;
-/* presente do nível: ela toca para abrir e ganha as roupas */
-async function presente(k){
+/* caixa de presente: ela toca para abrir, vê as peças e pode vestir na hora. Usada pelo Learn e pelo Write. */
+async function caixa(P,abriu,{saiu,vestir}={}){
 const id=++vivo;let d=document.getElementById('presente');if(!d){d=document.createElement('div');d.id='presente';document.body.appendChild(d)}
 d.innerHTML=`<button class="pr-x" aria-label="Close">✕</button><button class="pr-caixa pulsa" aria-label="Open"><em>🎁</em></button>`;d.className='on';
-const sai=()=>{if(id===vivo)vivo++;window.Voz&&Voz.parar();d.className=''};d.querySelector('.pr-x').onclick=()=>{sai();sair()};
+const sai=()=>{if(id===vivo)vivo++;window.Voz&&Voz.parar();d.className=''};d.querySelector('.pr-x').onclick=()=>{sai();saiu&&saiu()};
 const abre=new Promise(r=>d.querySelector('.pr-caixa').onclick=r);U.say('You got a present! Tap to open it!');await abre;if(id!==vivo)return;
-(U.S().pres=U.S().pres||{})[k]=1;U.save();U.addStar(3);
-const P=premio(k);d.insertAdjacentHTML('beforeend',`<div class="pr-itens">${P.map(i=>`<div>${Camarim.mini(i)}</div>`).join('')}</div>`);d.querySelector('.pr-caixa').remove();
+abriu();
+d.insertAdjacentHTML('beforeend',`<div class="pr-itens">${P.map(i=>`<div>${Camarim.mini(i)}</div>`).join('')}</div>`);d.querySelector('.pr-caixa').remove();
 const it=[...d.querySelectorAll('.pr-itens>div')];
-for(let i=0;i<P.length;i++){it[i].classList.add('on');it[i].animate&&it[i].animate([{transform:'scale(.2)'},{transform:'scale(1.1)'},{transform:'none'}],{duration:500});await U.say(Camarim.nome(P[i])+'!');if(id!==vivo)return;await dorme(300)}
+for(let i=0;i<P.length;i++){it[i].classList.add('on');it[i].animate&&it[i].animate([{transform:'scale(.2)'},{transform:'scale(1.1)'},{transform:'none'}],{duration:500});await U.say(Camarim.nome(P[i])+'!');if(id!==vivo)return;await dorme(300);if(id!==vivo)return}
 d.insertAdjacentHTML('beforeend','<button class="pr-vestir pulsa" aria-label="Wear it"><em>👗</em><b>👆</b></button>');
-d.querySelector('.pr-vestir').onclick=()=>{sai();fechar();Camarim.vestir(P);U.go('wear')};
+d.querySelector('.pr-vestir').onclick=()=>{sai();vestir&&vestir();Camarim.vestir(P);U.go('wear')};
 U.say('Do you want to wear it?');
 }
+const presente=k=>caixa(premio(k),()=>{(U.S().pres=U.S().pres||{})[k]=1;U.save();U.addStar(3)},{saiu:sair,vestir:fechar});
 
 function fechar(){vivo++;if(parada){parada();parada=null}window.Voz&&Voz.parar();try{speechSynthesis.cancel()}catch(e){}el&&el.classList.remove('on');document.body.classList.remove('au-on');}
 function sair(){fechar();U.go('learn')}
@@ -350,5 +351,5 @@ if(subiu&&await diz('Level up! You finished the level!',id)){await dorme(300);if
 diz(subiu?'Level up! You finished the level! You are amazing!':'You did it! You are amazing!',id);
 }
 document.addEventListener('click',e=>{if(e.target.closest('.nb')&&el&&el.classList.contains('on'))fechar()},true);
-window.Aprender={inicio,fechar,mistura,cenas:C,niveis:NIVEIS,nivelFeito};
+window.Aprender={caixa,inicio,fechar,mistura,cenas:C,niveis:NIVEIS,nivelFeito};
 })();

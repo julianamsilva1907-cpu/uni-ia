@@ -13,7 +13,13 @@ const CINCO=[['🍎','APPLE'],['🐴','HORSE'],['🍕','PIZZA'],['💖','HEART']
 const ACHA=[
 {e:'🍎',l:'ABCDEFG',m:'ver'},{e:'🦁',l:'HIJKLM',m:'ver'},{e:'🍊',l:'NOPQRST',m:'ver'},{e:'🦓',l:'UVWXYZ',m:'ver'},
 {e:'👂',l:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',m:'ouvir'},{e:'🖼️',l:'ABCDEFGHJKLMNOPQRSTUVWYZ',m:'inicial'},
-{e:'🔡',l:'ABDEFGHJLMNQRT',m:'minuscula'},{e:'❓',l:'DEFGHIJKLMNOPQRSTUVWXYZ',m:'seguinte'}];
+{e:'🔡',l:'ABDEFGHJLMNQRT',m:'minuscula'},{e:'❓',l:'DEFGHIJKLMNOPQRSTUVWXYZ',m:'seguinte'},
+{e:'🧵',l:'CIKOPSUVWXYZ',m:'minuscula'},{e:'🎧',l:'ABCDEFGHJKLMNOPQRSTUVWYZ',m:'som'},{e:'🙈',l:'ABCDEFGHJKLMNOPRSTUVWXYZ',m:'memoria'},
+{e:'🚂',l:'GTNDKR',m:'final'},{e:'🧩',l:'AOIUE',m:'meio'},{e:'⬅️',l:'ABCDEFGHIJKLMNOPQRSTUVW',m:'antes'},
+{e:'👯',l:'ABCDEFGHJKLMNOPRSTUVWXYZ',m:'dupla'},{e:'🎲',l:'DEFGHJKLMNOPQRSTUVW',m:'mista'}];
+/* palavras das fases "última letra" e "letra do meio": [desenho, palavra] */
+const FINAL={G:[['🐶','DOG'],['🐷','PIG'],['🐸','FROG']],T:[['🐱','CAT'],['🎩','HAT'],['🦇','BAT']],N:[['☀️','SUN'],['🦁','LION']],D:[['🛏️','BED'],['🍞','BREAD']],K:[['🦆','DUCK'],['📖','BOOK']],R:[['🚗','CAR'],['⭐','STAR'],['🐯','TIGER']]};
+const MEIO={A:[['🐱','CAT'],['🎩','HAT'],['🐀','RAT']],O:[['🐶','DOG'],['🪵','LOG']],I:[['🐷','PIG']],U:[['☀️','SUN']],E:[['🛏️','BED']]};
 /* níveis de copiar */
 const COPIA=[
 {e:'🐱',p:FACEIS,abre:'Copy the word!'},
@@ -31,9 +37,18 @@ const COPIA=[
 {e:'🏰',p:[['🌸','FLOWER'],['🍌','BANANA'],['🐵','MONKEY'],['🐰','RABBIT'],['🏰','CASTLE'],['🍪','COOKIE'],['🦄','UNICORN'],['🌈','RAINBOW'],['🦋','BUTTERFLY']],abre:'Now, a big word!'},
 {e:'🎧',p:CINCO,m:'ditado',abre:'Listen and write!'},
 {e:'📖',p:[['🐱','I HAVE A CAT'],['🐱👑','MY CAT HAS A CROWN'],['🐱🐟','MY CAT LIKES FISH'],['🐱💤','MY CAT IS SLEEPY'],['🌙🐱','GOOD NIGHT CAT']],ordem:1,frase:1,abre:"Let's write a story!"},
-{e:'🎲',surpresa:1,abre:'Surprise words!'}];
+{e:'🎲',surpresa:1,abre:'Surprise words!'},
+{e:'🍓',p:[['🍚','RICE'],['🥛','MILK'],['🥚','EGG'],['🍲','SOUP'],['🧃','JUICE'],['🧀','CHEESE'],['🍪','COOKIE']],abre:"Let's write food words!"},
+{e:'👨‍👩‍👧',p:[['👩','MOM'],['👨','DAD'],['👶','BABY'],['👧','SISTER'],['👦','BROTHER'],['👵','GRANDMA'],['👴','GRANDPA']],abre:"Let's write family words!"},
+{e:'🖐️',p:[['🖐️','HAND'],['🦶','FOOT'],['👃','NOSE'],['👄','MOUTH'],['💇‍♀️','HAIR']],abre:"Let's write body words!"},
+{e:'👗',p:[['👗','DRESS'],['👟','SHOES'],['🩰👗','SKIRT'],['🧦','SOCKS'],['🎩','HAT'],['🌙👚','PAJAMAS']],abre:"Let's write clothes words!"},
+{e:'👂',p:[['🔴','RED'],['🔵','BLUE'],['🟢','GREEN'],['1️⃣','ONE'],['2️⃣','TWO'],['6️⃣','SIX'],['🔟','TEN'],['🟤','BROWN']],m:'ditado',abre:'Listen and write!'},
+{e:'🍎',p:[['🔴🍎','RED APPLE'],['🔵🐟','BLUE FISH'],['🌸👗','PINK DRESS'],['🦁','BIG LION'],['😊🐶','HAPPY DOG'],['🟡🦆','YELLOW DUCK']],par:1,abre:'Now, two words!'},
+{e:'💬',p:[['😊','I AM HAPPY'],['💖👩','I LOVE MY MOM'],['💃','I LIKE TO DANCE'],['☀️🥵','THE SUN IS HOT'],['🛏️🌸','MY BED IS PINK']],frase:1,abre:'Now, a big sentence!'},
+{e:'👸',p:[['👸🐶','THE PRINCESS HAS A DOG'],['🐶😄','THE DOG IS FUNNY'],['👸🎲🐶','THEY PLAY A GAME'],['🎂','THEY EAT CAKE'],['🌟','THE END']],ordem:1,frase:1,abre:"Let's write a story!"}];
 const soltas=()=>mistura([...new Map(COPIA.filter(n=>n.p&&!n.frase&&!n.ordem).flatMap(n=>n.p).map(x=>[x[1],x])).values()]);
-const PRES=[['🌈','a rainbow'],['👑','a crown'],['🧚','a fairy'],['🎠','a carousel'],['🏰','a castle'],['🦄','a baby unicorn'],['🧸','a teddy bear'],['🚀','a rocket']];
+/* presentes do Write: cada um libera peças de verdade no Dress up */
+const PRES=['h15 c1','p1 w1','s7 h16','c2 p2','w2 s8','h17 c3','p3 w3','s9 h18','c4 p4','w4 s10','h19 c5','p5 w5','s11'].map(x=>x.split(' '));
 const FALA={'HELLO UNI':'Hello, Uni!','GOOD NIGHT MOM':'Good night, Mom!','GOOD NIGHT CAT':'Good night, cat!'};
 
 const st=()=>{const s=U.S();s.pc=s.pc||{let:{},ach:{},cop:{}};return s.pc};
@@ -113,20 +128,27 @@ function inicio(panel){
 const s=st(),nl=Object.keys(s.let).length,soma=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const T=[['magica','✨','Magic keys',`${nl}/26`],['acha','🔎','Find the letter',`${soma(s.ach)}/${ACHA.length*3} ⭐`],['copia','✍️','Copy the word',`${soma(s.cop)}/${COPIA.length*3} ⭐`],['pagina','📝','My page',`${paginas().length} 📄`]];
 panel.innerHTML=`<div class="pc-menu">${T.map(([k,e,n,x])=>`<button class="pc-card c-${k}" data-pc="${k}"><em>${e}</em><b>${n}</b><small>${x}</small></button>`).join('')}</div>`;
+if(ganhos(s)>abertos(s)){panel.insertAdjacentHTML('afterbegin','<button class="au-presente" aria-label="Open your present"><em>🎁</em><b>You got a present!</b><em>👆</em></button>');panel.querySelector('.au-presente').onclick=()=>abrePresente(()=>inicio(panel))}
 faixa(panel,s);
 panel.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>({magica,acha:()=>mapa('ach'),copia:()=>mapa('cop'),pagina})[b.dataset.pc]());
 U.say('This is my computer! What do you want to write?');
 }
 
-/* 1 presente a cada 3 fases: os que ela já ganhou ficam brilhando até ela abrir */
+/* 1 presente a cada 3 fases: a caixa abre e as peças vão para o Dress up */
+const abertos=s=>s.pecas||0;
 const ganhos=s=>Math.min(PRES.length,Math.floor((Object.keys(s.ach).length+Object.keys(s.cop).length)/3));
-function abrePresente(){const s=st();s.gifts=s.gifts||[];const g=PRES[s.gifts.length];if(!g||ganhos(s)<=s.gifts.length)return null;s.gifts.push(g[0]);U.save();U.chime(true);U.addStar(2);U.say(`Surprise! You got ${g[1]}! It is yours!`);return g}
+function abrePresente(saiu){
+const s=st(),P=PRES[abertos(s)];if(!P||ganhos(s)<=abertos(s))return;
+Aprender.caixa(P,()=>{s.pecas=abertos(s)+1;U.save();U.addStar(2)},{saiu,vestir(){fechar()}});
+}
 function faixa(panel,s){
-const gs=s.gifts||[],n=ganhos(s),feitas=Object.keys(s.ach).length+Object.keys(s.cop).length;
+const g=abertos(s),n=ganhos(s),feitas=Object.keys(s.ach).length+Object.keys(s.cop).length;
 let q=panel.querySelector('.pc-presentes');if(!q){q=document.createElement('div');q.className='pc-presentes';q.setAttribute('aria-label','Gifts');panel.appendChild(q)}
-q.innerHTML=PRES.map((g,i)=>i<gs.length?`<button class="on" data-g="${i}" aria-label="${g[1]}">${g[0]}</button>`:i<n?`<button class="abre" data-g="${i}" aria-label="Open the present">🎁</button>`:`<span>${i===n?`<i>${'●'.repeat(feitas%3)}${'○'.repeat(3-feitas%3)}</i>`:''}🎁</span>`).join('');
-q.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(i<(st().gifts||[]).length){pula(b);U.chime(true);U.say(cap(PRES[i][1])+'!');return}
-abrePresente();faixa(panel,st());pula(q.querySelectorAll('button,span')[(st().gifts||[]).length-1])});
+q.innerHTML=PRES.map((P,i)=>i<g?`<button class="on" data-g="${i}" aria-label="${P.map(Camarim.nome).join(', ')}">${Camarim.mini(P[0])}</button>`:i<n?`<button class="abre" data-g="${i}" aria-label="Open the present">🎁</button>`:`<span>${i===n?`<i>${'●'.repeat(feitas%3)}${'○'.repeat(3-feitas%3)}</i>`:''}🎁</span>`).join('');
+/* presente aberto: um toque veste as peças */
+q.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;
+if(i<abertos(st())){Camarim.vestir(PRES[i]);U.go('wear');return}
+abrePresente(()=>faixa(panel,st()))});
 }
 /* ---------- 1. teclas mágicas ---------- */
 function magica(){
@@ -170,14 +192,14 @@ function fim(tipo,i,erros){
 const s=st()[tipo],N=tipo==='ach'?ACHA:COPIA,e=erros<=1?3:erros<=5?2:1,antes=s[i]||0;
 s[i]=Math.max(antes,e);U.save();U.addStar(antes?1:3);U.bump({study:20,fun:8});U.conta('escrita');
 const id=abre('fim');
-const P=st(),dar=ganhos(P)>(P.gifts||[]).length;
+const P=st(),dar=ganhos(P)>abertos(P);
 el.innerHTML=topo()+`<div class="pc-fim"><img class="pc-uni" src="${UNI('feliz')}" alt=""><div><div class="pc-est">${'⭐'.repeat(e)}</div>${dar?'<button class="pc-pres" aria-label="Present">🎁</button>':''}<div class="pc-bts"><button class="pc-g" data-f="m" aria-label="Levels">🗺️</button><button class="pc-g" data-f="r" aria-label="Again">🔁</button>${i+1<N.length?'<button class="pc-g vai" data-f="p" aria-label="Next">▶️</button>':''}</div></div></div>`;
 ligaTopo(()=>mapa(tipo));$('.pc-tec').remove();$('.pc-ouvir').remove();
 const joga=tipo==='ach'?acha:copia;
 $$('[data-f]').forEach(b=>b.onclick=()=>b.dataset.f==='m'?mapa(tipo):joga(b.dataset.f==='r'?i:i+1));
 festa(['⭐','🎉','💖']);const fala=U.say('You did it! You are amazing!');
 if(dar){const bt=$('.pc-pres');let aberto=0;
-const abrir=()=>{if(aberto||id!==vivo)return;aberto=1;const g=abrePresente();if(!g)return;bt.classList.add('aberto');bt.textContent=g[0];festa([g[0],'✨','🎉'])};
+const abrir=()=>{if(aberto||id!==vivo)return;aberto=1;window.Voz&&Voz.parar();abrePresente(()=>{if(abertos(st())<ganhos(st()))aberto=0;else bt.remove()})};
 bt.onclick=abrir;Promise.resolve(fala).then(()=>{if(id===vivo&&!aberto)U.say('A present for you! Tap the present!')})}
 return id;
 }
@@ -185,31 +207,45 @@ const bolinhas=(n,k)=>Array.from({length:n},(_,i)=>`<i class="${i<k?'ok':i===k?'
 
 /* ---------- 2. achar a letra ---------- */
 async function acha(nv){
-const N=ACHA[nv],lista=mistura(N.l).slice(0,6),id=abre('acha');let erros=0;
+const N=ACHA[nv],lista=mistura(N.l).slice(0,N.m==='mista'?8:N.m==='memoria'||N.m==='dupla'?5:6),id=abre('acha');let erros=0;
 el.innerHTML=topo(`<div class="pc-bol"></div>`)+`<div class="pc-palco"><img class="pc-uni" src="${UNI('parada')}" alt=""><div class="pc-show"></div></div>${teclas()}`;
 ligaTopo(()=>mapa('ach'));ligaTeclas();
 for(let r=0;r<lista.length;r++){
-const c=lista[r],[e,p]=LET[c],cor=CORES[AZ.indexOf(c)%7],i=AZ.indexOf(c);
+const m=N.m==='mista'?['ver','ouvir','inicial','minuscula','seguinte','som','antes','ouvir'][r]:N.m;
+/* nas fases de memória e de duas letras, ela escreve mais de uma, na ordem */
+const outra=mistura(AZ.filter(x=>x!==lista[r]&&!'IQ'.includes(x))),seq=m==='memoria'?[lista[r],outra[0],outra[1]]:m==='dupla'?[lista[r],outra[0]]:[lista[r]];let pos=0,c=seq[0];
+const pal=m==='final'?mistura(FINAL[c])[0]:m==='meio'?mistura(MEIO[c])[0]:null;
+const i=AZ.indexOf(c),e=pal?pal[0]:LET[c][0],p=pal?cap(pal[1]):LET[c][1],cor=CORES[i%7];
 $('.pc-bol').innerHTML=bolinhas(lista.length,r);mostra('');uni('falando',2600);
-const quadro={ver:`<b>${c}</b><em>${e}</em>`,ouvir:`<b class="q">?</b><em>👂</em>`,inicial:`<b class="q">?</b><em>${e}</em>`,minuscula:`<b>${c.toLowerCase()}</b><em>👉</em><b class="q">?</b>`,seguinte:`${[AZ[i-3],AZ[i-2],AZ[i-1]].map(x=>`<b class="peq">${x}</b>`).join('')}<b class="q peq">?</b>`}[N.m];
+const quadro={ver:`<b>${c}</b><em>${e}</em>`,ouvir:`<b class="q">?</b><em>👂</em>`,inicial:`<b class="q">?</b><em>${e}</em>`,minuscula:`<b>${c.toLowerCase()}</b><em>👉</em><b class="q">?</b>`,seguinte:`${[AZ[i-3],AZ[i-2],AZ[i-1]].map(x=>`<b class="peq">${x}</b>`).join('')}<b class="q peq">?</b>`,
+som:`<b class="q">?</b><em>🎧</em>`,antes:`<b class="q peq">?</b>${[AZ[i+1],AZ[i+2],AZ[i+3]].map(x=>`<b class="peq">${x}</b>`).join('')}`,
+final:pal&&`<em>${e}</em>${[...pal[1]].map((x,j)=>`<b class="${j===pal[1].length-1?'q ':''}peq">${j===pal[1].length-1?'?':x}</b>`).join('')}`,
+meio:pal&&`<em>${e}</em>${[...pal[1]].map((x,j)=>`<b class="${j===1?'q ':''}peq">${j===1?'?':x}</b>`).join('')}`,
+memoria:seq.map(x=>`<b class="peq sq">${x}</b>`).join(''),dupla:seq.map(()=>`<b class="peq sq q">?</b>`).join('')+'<em>👂</em>'}[m];
 $('.pc-show').innerHTML=`<div class="pc-alvo" style="--c:${cor}">${quadro}</div>`;pula($('.pc-alvo'));
-const q={ver:`Find this letter! ${c}!`,ouvir:`Listen! Find the letter! ${c}!`,inicial:`What is the first letter? ${p}!`,minuscula:`Find this letter! ${c}!`,seguinte:`What comes next? ${AZ[i-3]}! ${AZ[i-2]}! ${AZ[i-1]}!`}[N.m];
+const q={ver:`Find this letter! ${c}!`,ouvir:`Listen! Find the letter! ${c}!`,inicial:`What is the first letter? ${p}!`,minuscula:`Find this letter! ${c}!`,seguinte:`What comes next? ${AZ[i-3]}! ${AZ[i-2]}! ${AZ[i-1]}!`,
+som:`Listen! What is the first letter? ${p}!`,antes:`What comes before? ${AZ[i+1]}! ${AZ[i+2]}! ${AZ[i+3]}!`,final:`What is the last letter? ${p}!`,meio:`Find the missing letter! ${p}!`,memoria:`Remember the letters! ${seq.join('! ')}!`,dupla:`Listen! ${seq.join('! ')}!`}[m];
 $('.pc-ouvir').onclick=()=>U.say(q);
 let meus=0;
 const certa=new Promise(ok=>{
 ouve=(k,rep)=>{
 if(rep||id!==vivo)return;const t=base(k);if(t.length!==1||!/[A-Z0-9]/.test(t))return;
-if(t===c){ouve=null;clearTimeout(aviso);ok();return}
+if(t===c){
+if(seq.length>1){const d=$$('.pc-alvo .sq')[pos];d.textContent=c;d.classList.remove('q');d.classList.add('foi');pula(d);mostra('')}
+if(++pos<seq.length){c=seq[pos];meus=0;U.say(t+'!');return}
+ouve=null;clearTimeout(aviso);ok();return}
 erros++;meus++;U.chime(false);pula($('.pc-alvo'),'nao');
 /* errou: vê a letra; errou de novo: o teclado da tela acende o lugar da tecla */
-if(meus===1){const d=$('.pc-alvo .q');if(d&&N.m!=='seguinte'){d.textContent=c;d.classList.remove('q')}U.say('Good try! '+(N.m==='seguinte'?'What comes next?':c+'!'))}
+if(meus===1){const d=seq.length>1?$$('.pc-alvo .sq')[pos]:$('.pc-alvo .q'),so={seguinte:'What comes next?',antes:'What comes before?',final:'What is the last letter?',meio:'Find the missing letter!'}[m];if(d&&!so){d.textContent=c;d.classList.remove('q')}U.say('Good try! '+(so||c+'!'))}
 else{mostra(c);U.say(`Look at the keyboard! ${c}!`)}
 }});
 clearTimeout(aviso);aviso=setTimeout(()=>{if(id===vivo&&ouve){mostra(c);U.say(`Look at the keyboard! ${c}!`)}},20000);
-U.say(q);await certa;if(id!==vivo)return;
+const falou=U.say(q);
+if(m==='memoria')falou.then(async()=>{await dorme(900);if(id===vivo&&pos<seq.length)$$('.pc-alvo .sq').forEach((x,k)=>{if(k>=pos){x.textContent='?';x.classList.add('q')}})});
+await certa;if(id!==vivo)return;
 mostra('');const d=$('.pc-alvo .q');if(d){d.textContent=c;d.classList.remove('q')}
-$('.pc-alvo').classList.add('certo');pula($('.pc-alvo'));U.chime(true);festa([e]);uni('feliz',2000);
-await U.say(`${c}! ${p}!`);if(id!==vivo)return;await dorme(350);if(id!==vivo)return;
+$('.pc-alvo').classList.add('certo');pula($('.pc-alvo'));U.chime(true);festa([seq.length>1?'⭐':e]);uni('feliz',2000);
+await U.say(seq.length>1?`${c}! Great job!`:`${c}! ${p}!`);if(id!==vivo)return;await dorme(350);if(id!==vivo)return;
 }
 fim('ach',nv,erros);
 }
@@ -219,7 +255,7 @@ function meuNome(){const n=(U.S().kid||'').trim().split(/\s+/)[0]||'';return n&&
 async function copia(nv){
 const N=COPIA[nv],id=abre('copia');let erros=0;
 const nome=N.nome&&meuNome();
-const lista=N.nome?[...(nome?[['💜',nome,1]]:[]),['🦄','UNI'],['👩','MOM'],['👨','DAD']]:N.surpresa?soltas().slice(0,6):N.ordem?N.p:mistura(N.p).slice(0,N.frase||nv===6?4:5);
+const lista=N.nome?[...(nome?[['💜',nome,1]]:[]),['🦄','UNI'],['👩','MOM'],['👨','DAD']]:N.surpresa?soltas().slice(0,6):N.ordem?N.p:mistura(N.p).slice(0,N.frase||N.par||nv===6?4:5);
 el.innerHTML=topo(`<div class="pc-bol"></div>`)+`<div class="pc-palco"><img class="pc-uni" src="${UNI('parada')}" alt=""><div class="pc-show"></div></div>${teclas()}`;
 ligaTopo(()=>mapa('cop'));ligaTeclas();
 const abertura=N.nome&&!nome?'Copy the word!':N.abre;
@@ -431,6 +467,6 @@ localStorage.setItem(CH,JSON.stringify(paginas().filter(p=>p.id!==+b.dataset.x))
 addEventListener('pagehide',salvar);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)salvar()});
 
-window.Teclado={inicio,fechar,resumo(){const s=st();return{letras:Object.keys(s.let).length,ach:Object.keys(s.ach).length,cop:Object.keys(s.cop).length,nAch:ACHA.length,nCop:COPIA.length,pag:paginas().length}},
+window.Teclado={liberada:id=>{const i=PRES.findIndex(P=>P.includes(id));return i<0||i<abertos(st())},presentes:PRES,niveis:{ach:ACHA,cop:COPIA},inicio,fechar,resumo(){const s=st();return{letras:Object.keys(s.let).length,ach:Object.keys(s.ach).length,cop:Object.keys(s.cop).length,nAch:ACHA.length,nCop:COPIA.length,pag:paginas().length}},
 frases:()=>[...AZ.map(c=>`${c}! ${LET[c][1]}!`),...NUM.map(n=>n+'!'),...COPIA.flatMap(n=>[n.abre,...(n.p||[]).map(x=>FALA[x[1]]||cap(x[1]).replace(/\bi\b/g,'I')+'!')])]};
 })();

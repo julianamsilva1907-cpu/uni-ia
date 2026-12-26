@@ -149,3 +149,5 @@ body.estudo .floor,body.estudo .rug,body.estudo #win{display:none}
 .pc-presentes>.on{background:#fff3b0;box-shadow:0 0 0 3px #ffd23f}
 .pc-presentes>.abre{background:#ffe1f1;box-shadow:0 0 0 3px #e64fa0;animation:pcpres 1s ease-in-out infinite}
 .pc-caixas i.dada{background:#ece6ff;color:#5b4a9c;border-style:solid}
+.pc-presentes .mini{width:46px;height:46px;display:grid;place-items:center}.pc-presentes .mini img{position:static;max-width:100%;max-height:100%;width:auto;height:auto}
+.pc-alvo .foi{color:#2fa35a}
