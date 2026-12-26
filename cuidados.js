@@ -258,7 +258,7 @@ if(k==='hunger'){const f=rnd(FOODS);return{k,food:f[0],ic:f[1],say:`I'm hungry! 
 if(k==='clean')return{k,...HIGIENE[ORDEM[vezLimpa()]]};
 if(k==='energy'){const h=new Date().getHours();return h>=19||h<6?{k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep('night')}:{k,ic:'😌',say:"I'm tired. I want to rest a little.",go:()=>U.sleep('rest')}}
 if(k==='love')return{k,ic:'💖',say:"I need a hug! Touch me, please.",go:()=>{pet.classList.add('near');setTimeout(()=>pet.classList.remove('near'),6000)}};
-if(k==='study')return{k,ic:'📚',say:"Let's learn together!",go:()=>U.go('learn')};
+if(k==='study'){const l=U.hoje();if((l.story||0)>(l.escrita?9:0))return{k,ic:'⌨️',say:"Let's write together!",go:()=>U.go('write')};return{k,ic:'📚',say:"Let's learn together!",go:()=>U.go('learn')}}
 return{k,ic:'🎈',say:"I'm bored. Let's play!",go:()=>U.go('play')};
 }
 window.Care.cuidar=async k=>{if($('#stage').classList.contains('night'))return U.go('daily');const n=pedido(k);if(k==='hunger'||k==='study'||k==='fun'){n.go();return}if(k==='love'){U.go('talk');await U.say(n.say);n.go();return}await U.say(n.say);n.go()};

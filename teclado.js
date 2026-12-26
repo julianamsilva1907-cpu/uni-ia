@@ -48,10 +48,12 @@ const COPIA=[
 {e:'👸',p:[['👸🐶','THE PRINCESS HAS A DOG'],['🐶😄','THE DOG IS FUNNY'],['👸🎲🐶','THEY PLAY A GAME'],['🎂','THEY EAT CAKE'],['🌟','THE END']],ordem:1,frase:1,abre:"Let's write a story!"}];
 const soltas=()=>mistura([...new Map(COPIA.filter(n=>n.p&&!n.frase&&!n.ordem).flatMap(n=>n.p).map(x=>[x[1],x])).values()]);
 /* presentes do Write: cada um libera peças de verdade no Dress up */
-const PRES=['h15 c1','p1 w1','s7 h16','c2 p2','w2 s8','h17 c3','p3 w3','s9 h18','c4 p4','w4 s10','h19 c5','p5 w5','s11'].map(x=>x.split(' '));
+const PRES=['h15 c1','p1 w1','s7 h16','c2 p2','w2 s8','h17 c3','t7 p3','q8 w3','s13 h18','t13 s9','q14 c4','s19 p4','t12 q13 s18'].map(x=>x.split(' '));
+/* até a v29 os presentes eram estes; o que ela já abriu continua dela para sempre */
+const ANTES=['h15 c1','p1 w1','s7 h16','c2 p2','w2 s8','h17 c3','p3 w3','s9 h18','c4 p4','w4 s10','h19 c5','p5 w5','s11'].map(x=>x.split(' '));
 const FALA={'HELLO UNI':'Hello, Uni!','GOOD NIGHT MOM':'Good night, Mom!','GOOD NIGHT CAT':'Good night, cat!'};
 
-const st=()=>{const s=U.S();s.pc=s.pc||{let:{},ach:{},cop:{}};return s.pc};
+const st=()=>{const s=U.S();s.pc=s.pc||{let:{},ach:{},cop:{}};if(!s.pc.tem)s.pc.tem=ANTES.slice(0,s.pc.pecas||0).flat();return s.pc};
 const dorme=ms=>new Promise(r=>setTimeout(r,ms));
 function mistura(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const base=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
@@ -167,7 +169,7 @@ const [e,p]=LET[c],nova=!s.let[c],pos=p.toUpperCase().indexOf(c);
 s.let[c]=(s.let[c]||0)+1;const b=$(`.pc-abc [data-k="${c}"]`);b.classList.add('ok');pula(b);
 $('.pc-conta b').textContent=Object.keys(s.let).length;U.save();
 const f=show(`<div class="pc-letra" style="--c:${CORES[i%7]}"><b>${c}</b><em>${e}</em><span>${[...p.toUpperCase()].map((x,j)=>j===pos?`<i>${x}</i>`:x).join('')}</span></div>`,`${c}! ${p}!`);
-if(nova){festa([e]);U.conta('escrita');
+if(nova){festa([e]);U.conta('escrita');U.bump({study:4});
 if(Object.keys(s.let).length===26&&!s.abc){s.abc=1;U.save();await f;if(id!==vivo)return;U.addStar(5);uni('feliz',4000);festa(['🏆','⭐','💖']);U.say('You found all the letters! You are amazing!')}}
 return}
 if(/^\d$/.test(k)){const n=+k;show(`<div class="pc-letra" style="--c:${CORES[n%7]}"><b>${n}</b><span class="pc-qtd">${'<em>⭐</em>'.repeat(n)}</span></div>`,NUM[n]+'!');return}
@@ -190,7 +192,7 @@ U.say(tipo==='ach'?'Find the letter!':'Copy the word!');
 }
 function fim(tipo,i,erros){
 const s=st()[tipo],N=tipo==='ach'?ACHA:COPIA,e=erros<=1?3:erros<=5?2:1,antes=s[i]||0;
-s[i]=Math.max(antes,e);U.save();U.addStar(antes?1:3);U.bump({study:20,fun:8});U.conta('escrita');
+s[i]=Math.max(antes,e);U.save();U.addStar(antes?1:3);U.bump({study:35,fun:8});U.conta('escrita');
 const id=abre('fim');
 const P=st(),dar=ganhos(P)>abertos(P);
 el.innerHTML=topo()+`<div class="pc-fim"><img class="pc-uni" src="${UNI('feliz')}" alt=""><div><div class="pc-est">${'⭐'.repeat(e)}</div>${dar?'<button class="pc-pres" aria-label="Present">🎁</button>':''}<div class="pc-bts"><button class="pc-g" data-f="m" aria-label="Levels">🗺️</button><button class="pc-g" data-f="r" aria-label="Again">🔁</button>${i+1<N.length?'<button class="pc-g vai" data-f="p" aria-label="Next">▶️</button>':''}</div></div></div>`;
@@ -301,7 +303,7 @@ else U.say(pergunta.trim());
 await completa;if(id!==vivo)return;
 if(ult){await U.say(ult+'!');if(id!==vivo)return}
 Q.classList.remove('oculta');Q.classList.add('certo');await dorme(250);if(id!==vivo)return;
-pula($('.pc-fig'));festa([...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(e)].map(x=>x.segment));uni('feliz',2400);U.conta('escrita');
+pula($('.pc-fig'));festa([...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(e)].map(x=>x.segment));uni('feliz',2400);U.conta('escrita');U.bump({study:6});
 await U.say(eNome?`You wrote your name! ${U.S().kid}!`:`${falada} ${N.frase?'You wrote a sentence!':r%2?'Great job!':'You wrote it!'}`);if(id!==vivo)return;await dorme(400);if(id!==vivo)return;
 }
 fim('cop',nv,erros);
@@ -384,7 +386,7 @@ if(k==='ArrowDown'){cur=doc.x.length;sel=null;pinta();return}
 if(k==='Tab')return;
 if(rep)return;
 poe(k==='Enter'?'\n':k);
-if(ideia&&base(doc.x.slice(Math.max(0,cur-ideia[1].length),cur).map(a=>a[0]).join(''))===ideia[1]){const w=ideia;ideia=null;$('.pc-ideia').classList.remove('on');U.addStar(1);U.conta('escrita');festa([w[0]]);U.say(cap(w[1])+'! You wrote it!')}
+if(ideia&&base(doc.x.slice(Math.max(0,cur-ideia[1].length),cur).map(a=>a[0]).join(''))===ideia[1]){const w=ideia;ideia=null;$('.pc-ideia').classList.remove('on');U.addStar(1);U.conta('escrita');U.bump({study:6});festa([w[0]]);U.say(cap(w[1])+'! You wrote it!')}
 };
 /* onde o dedo toca, o cursor vai: entre as letras, em qualquer linha. Dois toques rápidos escolhem a palavra para mudar cor e tamanho. */
 function acharPos(x,y){
@@ -444,7 +446,7 @@ function ler(v){
 const parte=sel?doc.x.slice(...sel):doc.x;
 const t=parte.map(a=>a[0]).join('').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/\n/g,'. ').replace(/\s+/g,' ').trim();
 if(!/[\p{L}\d]/u.test(t)){U.say('Write what you want!');return}
-if(!sel&&!doc.lida&&t.length>=3){doc.lida=1;U.addStar(2);U.bump({study:15,fun:8});U.conta('escrita')}
+if(!sel&&!doc.lida&&t.length>=3){doc.lida=1;U.addStar(2);U.bump({study:35,fun:8});U.conta('escrita')}
 /* com o nome dela no texto, lê com a voz do aparelho: a voz gravada trocaria o nome por "friend" */
 if(v==='en'){const n=meuNome();U.say(t.toLowerCase().replace(/\bi\b/g,'I'),{kid:!!n&&t.toUpperCase().includes(n)});return}
 window.Voz&&Voz.parar();if(!('speechSynthesis' in window)||!U.S().sound)return;
@@ -467,6 +469,6 @@ localStorage.setItem(CH,JSON.stringify(paginas().filter(p=>p.id!==+b.dataset.x))
 addEventListener('pagehide',salvar);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)salvar()});
 
-window.Teclado={liberada:id=>{const i=PRES.findIndex(P=>P.includes(id));return i<0||i<abertos(st())},presentes:PRES,niveis:{ach:ACHA,cop:COPIA},inicio,fechar,resumo(){const s=st();return{letras:Object.keys(s.let).length,ach:Object.keys(s.ach).length,cop:Object.keys(s.cop).length,nAch:ACHA.length,nCop:COPIA.length,pag:paginas().length}},
+window.Teclado={ja:id=>st().tem.includes(id),liberada:id=>{const i=PRES.findIndex(P=>P.includes(id));return i<0||i<abertos(st())},presentes:PRES,niveis:{ach:ACHA,cop:COPIA},inicio,fechar,resumo(){const s=st();return{letras:Object.keys(s.let).length,ach:Object.keys(s.ach).length,cop:Object.keys(s.cop).length,nAch:ACHA.length,nCop:COPIA.length,pag:paginas().length}},
 frases:()=>[...AZ.map(c=>`${c}! ${LET[c][1]}!`),...NUM.map(n=>n+'!'),...COPIA.flatMap(n=>[n.abre,...(n.p||[]).map(x=>FALA[x[1]]||cap(x[1]).replace(/\bi\b/g,'I')+'!')])]};
 })();

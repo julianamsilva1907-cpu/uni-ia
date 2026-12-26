@@ -146,3 +146,4 @@
 @media (orientation:landscape) and (max-height:520px){#aula .au-op:has(.au-mini){width:220px}}
 
 .au-presente.au-mix{background:linear-gradient(90deg,#7657ff,#c455ea);color:#fff;animation:none}
+#aula .au-op.posta{opacity:.35;transform:scale(.88)}

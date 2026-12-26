@@ -1,4 +1,4 @@
-const C='uniia-v29';
+const C='uniia-v30';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','pintura.css','index.html','manifest.webmanifest','icone-uni-192.png','icone-uni-512.png','simples.js','instalar.js','leve.css','celular.css','cozinha.css','cuidados.css','jogos.css','aprender.css','danca.css','guia.css','voz.js','cuidados.js','jogos.js','historias.js','aprender.js','danca.js','mover.js','mover.css','teclado.js','teclado.css','uni/estudo.jpg','voz/letras.mp3','voz/nomes.mp3','desenhos.js','uni-video.js','guia.js','celular.js','voz/manifesto.json','uni/parada.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
