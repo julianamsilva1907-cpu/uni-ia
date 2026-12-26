@@ -120,7 +120,7 @@ body.estudo .floor,body.estudo .rug,body.estudo #win{display:none}
 #pc .pc-g.vai{width:112px;height:112px;background:#2fbf71;font-size:50px}
 @media (max-height:520px){
 .pc-top{padding:8px 12px 4px}#pc .pc-top .pc-b{width:46px;height:46px}
-#pc .pc-mapa button{min-height:0}
+#pc .pc-mapa button{min-height:0}.pc-mapa{gap:9px;padding-bottom:10px}.pc-mapa em{font-size:44px}
 .pc-copia{gap:4px}.pc-teclas{padding:6px 10px;gap:4px}#pc .pc-teclas button{height:36px}
 #pc .pc-teclas.livre button{height:30px}#pc .pc-teclas.livre>div:first-child button{height:24px}
 .pc-card{min-height:126px}.pc-card em{font-size:48px}
@@ -137,3 +137,15 @@ body.estudo .floor,body.estudo .rug,body.estudo #win{display:none}
 .pc-copia i{width:48px}.pc-copia.longa i{width:34px}
 .pc-fim{flex-direction:column}.pc-fim .pc-uni{height:40%;max-width:80%}
 }
+/* presentes do Write */
+.pc-pres{background:none;border:0;font-size:92px;line-height:1;margin:-6px 0 14px;cursor:pointer;animation:pcpres 1s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0004)}
+.pc-pres.aberto{animation:pcabre .7s ease-out 1}
+@keyframes pcpres{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.15)}}
+@keyframes pcabre{0%{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.5)}100%{transform:scale(1.2)}}
+.pc-presentes{display:flex;align-items:flex-end;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;padding:12px 14px;border-radius:24px;background:#ffffffd9}
+.pc-presentes>*{position:relative;width:54px;height:54px;border:0;padding:0;border-radius:18px;background:#ddd3ff;display:grid;place-items:center;font-size:32px;line-height:1}
+.pc-presentes>span{filter:grayscale(.9);opacity:.6}
+.pc-presentes>span i{position:absolute;bottom:-4px;left:0;right:0;text-align:center;font:800 13px/1 Outfit,sans-serif;letter-spacing:1px;color:#2b2150}
+.pc-presentes>.on{background:#fff3b0;box-shadow:0 0 0 3px #ffd23f}
+.pc-presentes>.abre{background:#ffe1f1;box-shadow:0 0 0 3px #e64fa0;animation:pcpres 1s ease-in-out infinite}
+.pc-caixas i.dada{background:#ece6ff;color:#5b4a9c;border-style:solid}

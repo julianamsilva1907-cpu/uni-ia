@@ -16,10 +16,10 @@
 #app .ps .tl .tb small{display:block;font-size:11px}
 #app .ps .cvbox{grid-area:cv;min-width:0;min-height:0}
 #app .ps .side{grid-area:side;display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;scrollbar-width:none}
-#app .ps .pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:5px;padding:4px;overflow:visible;flex:none}
+#app .ps .pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:5px;padding:4px;overflow:visible;flex:none}
 #app .ps .pal .sw-b{width:100%;height:auto;aspect-ratio:1/.9;border-radius:40%;border:3px solid #fff}
 #app .ps .pal .sw-b.on{border-color:#2b2150;transform:scale(1.1)}
-#app .ps .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:2px;min-height:0;overflow:visible;flex:none}
+#app .ps .sub{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:2px;min-height:0;overflow:visible;flex:none}
 #app .ps .sub .sz,#app .ps .sub .sh{min-width:0;width:auto;height:46px;background:#fff}
 #app .ps .sub .sz.on,#app .ps .sub .sh.on{outline:3px solid var(--violet)}
 #app .ps .tb-big,#app .ps .ps-x{display:none}
@@ -30,8 +30,8 @@
 #app .ps .ac .tb small{display:none}
 #app .ps .tl{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:58px}
 #app .ps .side{overflow:visible}
-#app .ps .pal{grid-template-columns:repeat(9,minmax(0,1fr))}
-#app .ps .sub{display:flex;overflow-x:auto}
+#app .ps .pal{grid-template-columns:repeat(12,minmax(0,1fr))}
+#app .ps .sub{order:0;display:flex;overflow-x:auto}
 #app .ps .sub .sz,#app .ps .sub .sh{flex:none;width:48px}
 #app .ps .tb-big{display:flex}
 #app .ps.grande{position:fixed;inset:0;z-index:50;border-radius:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"cv cv" "side x"}

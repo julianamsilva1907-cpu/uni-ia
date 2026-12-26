@@ -61,6 +61,8 @@
 #roupa img,#roupa svg{position:absolute;max-width:none}
 #roupa .base,#roupa svg{left:0;top:0;width:100%}
 #roupa .base{height:100%}
+/* com acessório de cabeça, a cabeça vem inteira na imagem do acessório */
+#roupa .base.semcab{clip-path:inset(44.6% 0 0 0)}
 #roupa svg{height:100%}
 #stage.dressed #roupa{display:block;animation:respira 4s ease-in-out infinite}
 #stage.dressed #pet{opacity:0}
