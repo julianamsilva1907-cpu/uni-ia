@@ -1464,7 +1464,8 @@ const b=$('#pick-body');b.innerHTML='';
 const tabs=document.createElement('div');tabs.className='pk-tabs';
 tabs.innerHTML=(window.DESENHOS||[]).map(t=>`<button class="pk-tab ${t.k===pickTema?'on':''}" data-tema="${t.k}">${t.e} ${t.n}</button>`).join('');
 b.append(tabs);
-Object.keys(PAGES).filter(k=>k==='blank'||PAGES[k].tema===pickTema).forEach(k=>{
+/* os desenhos mais novos aparecem primeiro */
+Object.keys(PAGES).filter(k=>k==='blank'||PAGES[k].tema===pickTema).sort((a,b)=>(b==='blank')-(a==='blank')||(PAGES[b].src||'').startsWith('des2/')-(PAGES[a].src||'').startsWith('des2/')).forEach(k=>{
 const el=document.createElement('button');el.className='pk';el.dataset.k=k;el.setAttribute('aria-label',PAGES[k].n);
 if(k==='blank')el.innerHTML='<div class="bl">⬜</div>Blank';
 else{const im=new Image();im.src=PAGES[k].src;im.alt='';el.append(im)}

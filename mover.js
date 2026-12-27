@@ -199,7 +199,7 @@ cartas('🌟 Star',[{ic:'✨',n:'Draw',img:'arestrela',v:M().ar.astro,go:astro},
 const EST='M0-10L2.7-3.4L9.8-3.1L4.3 1.4L6.1 8.3L0 4.4L-6.1 8.3L-4.3 1.4L-9.8-3.1L-2.7-3.4Z';
 /* o desenho está pontilhado em estrelinhas: só anda se o dedo dela percorrer o caminho */
 async function astro(){
-para();const id=vez,T=3,VEL=24,PERTO=15;musica('calma.mp3',.55);
+para();const id=vez,T=3,VEL=16,PERTO=15;musica('calma.mp3',.55);
 tela(`<div class="mv-ceu noite"><div class="mv-feitos"></div><svg class="mv-des" viewBox="-6 -6 112 112"><defs><linearGradient id="mv-cor" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe45c"/><stop offset=".5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#7fe9ff"/></linearGradient></defs><path class="luz"/><path class="tra"/><g class="pts"></g></svg><div class="mv-surge"></div><div class="mv-diz">⭐ 👆</div><div class="mv-astro">🌟</div><div class="mv-guia">👆</div>${pontos(T,0)}</div>`,menuAstro);
 const c=$('.mv-ceu'),a=$('.mv-astro'),svg=$('.mv-des'),luz=$('.luz'),tra=$('.tra'),pts=$('.pts'),surge=$('.mv-surge'),t=$('.mv-diz'),guia=$('.mv-guia');
 const jogadas=M().ar.astro||0;let k=0,F,LG=1,p=0,alvo=0,dedo=null,parado=0,t0=performance.now(),raf,pausa=true,perguntou=false,lado=0,ox=0,oy=0,C=[],E=[];
@@ -255,8 +255,8 @@ const onde=e=>{const r=c.getBoundingClientRect();dedo=[e.clientX-r.left,e.client
 c.onpointerdown=e=>{onde(e);[x,y]=dedo;novo=1};c.onpointermove=e=>{if(dedo&&(e.buttons||e.pointerType==='touch'))onde(e)};c.onpointerup=c.onpointercancel=()=>dedo=null;
 const passo=ag=>{const dt=Math.min(.12,(ag-t0)/1000),s=ag/1000;t0=ag;
 /* sem dedo na tela a estrela fica parada, esperando; a barra só anda enquanto ela desenha */
-if(dedo){/* câmera lenta: segue macio e nunca passa de um quarto da tela por segundo */
-let m=1-Math.exp(-3.2*dt);const d=Math.hypot(dedo[0]-x,dedo[1]-y)*m,teto=Math.max(W,H)*.25*dt;if(d>teto)m*=teto/d;const ax=(dedo[0]-x)*m,ay=(dedo[1]-y)*m;x+=ax;y+=ay;if(Math.hypot(ax,ay)>25*dt)feito+=dt}
+if(dedo){/* câmera lenta: segue macio e nunca passa de um sexto da tela por segundo */
+let m=1-Math.exp(-2.2*dt);const d=Math.hypot(dedo[0]-x,dedo[1]-y)*m,teto=Math.max(W,H)*.165*dt;if(d>teto)m*=teto/d;const ax=(dedo[0]-x)*m,ay=(dedo[1]-y)*m;x+=ax;y+=ay;if(Math.hypot(ax,ay)>17*dt)feito+=dt}
 const u=R[R.length-1];if(dedo&&(novo||!u||Math.hypot(u[0]-x,u[1]-y)>5)){cor=(cor+1.6)%360;R.push([x,y,s,cor,novo]);novo=0}
 while(R.length&&s-R[0][2]>DURA)R.shift();
 g.clearRect(0,0,W,H);
