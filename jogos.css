@@ -110,8 +110,9 @@
 #jogo .a-dica{width:52px;height:52px;border-radius:50%;background:#fff;font-size:28px;line-height:1;margin-right:12px;vertical-align:middle;padding:0}
 .j-acha .j-info,.j-dif .j-info{display:flex;align-items:center}
 .a-mundo{width:100%;height:100%;overflow:auto hidden;touch-action:pan-x;scrollbar-width:none;border-radius:20px}
+.a-mundo.perto{overflow:auto}.a-mundo.perto,.a-mundo.perto .a-cena{touch-action:pan-x pan-y}#jogo .a-zoom.on{background:#ffe14d}
 .a-mundo::-webkit-scrollbar{display:none}
-.a-cena{position:relative;aspect-ratio:16/9;margin:0 auto;touch-action:pan-x;overflow:hidden;border-radius:20px}
+.a-cena{position:relative;aspect-ratio:3/2;margin:0 auto;touch-action:pan-x;overflow:hidden;border-radius:20px}
 .a-cena img,.d-q img{position:absolute;-webkit-user-drag:none;pointer-events:none}
 .a-fundo,.d-q>img:first-child{inset:0;width:100%;height:100%}
 .a-uni.outra,html.simples .a-uni.outra{filter:hue-rotate(150deg)!important}
@@ -125,7 +126,7 @@
 #jogo .a-lado{position:absolute;top:50%;translate:0 -50%;width:58px;height:84px;border-radius:24px;background:#ffffffe6;color:#5b3fd0;font-size:56px;font-weight:800;line-height:.8;padding:0 0 8px;display:none;z-index:3}
 #jogo .a-lado.on{display:block}.a-lado.e{left:18px}.a-lado.d{right:18px}
 .d-par{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
-.d-q{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:0;box-shadow:0 0 0 3px #fff}
+.d-q{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;border:0;box-shadow:0 0 0 3px #fff}
 .d-p{z-index:1}
 @media (orientation:landscape){
 .d-par{flex-direction:row}
@@ -137,7 +138,7 @@
 .j-acha .j-back small{display:none}
 .j-acha .j-info{position:absolute;right:4px;top:8px;bottom:8px;width:54px;flex-direction:column;justify-content:flex-start}
 .j-acha .a-conta{flex-direction:column;flex:1;justify-content:center;gap:clamp(2px,1vh,10px)}
-#jogo.j-acha .a-dica{margin:0}
+#jogo.j-acha .a-dica{margin:0 0 6px}
 .j-acha .j-body{padding:3px 62px}
 }
 @media (orientation:portrait){
