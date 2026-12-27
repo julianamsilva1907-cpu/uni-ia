@@ -379,7 +379,7 @@ const usa=[];
 for(const longe of [95,70,45])for(const i of fila){if(usa.length>=q+falsas)break;if(usa.includes(i))continue;if(usa.every(j=>Math.hypot(L[i][4]-L[j][4],L[i][5]-L[j][5])>longe))usa.push(i)}
 const certas=new Set(usa.slice(0,q));
 const xs=usa.map(i=>({i,ok:certas.has(i),b:L[i]})).sort((a,b)=>a.b[3]-b.b[3]);
-tela(`Level ${n}`,`<div class="a-mundo"><div class="a-cena"><img class="a-fundo" src="jg/uni/${nome}.webp" alt="" draggable="false">${xs.map(o=>`<img class="a-uni ${o.ok?'':'outra'}" src="jg/uni/${nome}${o.i}.webp" alt="" draggable="false" style="left:${o.b[0]/16}%;top:${o.b[1]/9}%;width:${(o.b[2]-o.b[0])/16}%">`).join('')}</div></div><button class="a-lado e" aria-label="Left">‹</button><button class="a-lado d" aria-label="Right">›</button>`,()=>mapa('acha'),conta(q,'🦄'));
+tela(`Level ${n}`,`<div class="a-mundo"><div class="a-cena"><img class="a-fundo" src="jg/uni/${nome}.webp" alt="" draggable="false">${xs.map(o=>`<img class="a-uni ${o.ok?'':'outra'}" src="jg/uni2/${nome}${o.i}.webp" alt="" draggable="false" style="left:${o.b[0]/16}%;top:${o.b[1]/9}%;width:${(o.b[2]-o.b[0])/16}%">`).join('')}</div></div><button class="a-lado e" aria-label="Left">‹</button><button class="a-lado d" aria-label="Right">›</button>`,()=>mapa('acha'),conta(q,'🦄'));
 const mundo=$('.a-mundo'),cena=$('.a-cena'),imgs=[...el.querySelectorAll('.a-uni')];
 xs.forEach((o,k)=>o.e=imgs[k]);
 const lados=()=>{const m=mundo.scrollWidth-mundo.clientWidth;$('.a-lado.e').classList.toggle('on',m>4&&mundo.scrollLeft>8);$('.a-lado.d').classList.toggle('on',m>4&&mundo.scrollLeft<m-8)};
@@ -390,6 +390,11 @@ $('.a-lado.e').onclick=()=>mundo.scrollBy({left:-mundo.clientWidth*.7,behavior:'
 $('.a-lado.d').onclick=()=>mundo.scrollBy({left:mundo.clientWidth*.7,behavior:'smooth'});
 let k=0,erros=0,fim=false;
 const poe=(o,cls,t)=>{const m=marca(o.b[4]/16,o.b[5]/9,Math.max(6,(o.b[2]-o.b[0])/16+1.5),cls);cena.appendChild(m);if(t)setTimeout(()=>m.remove(),t);return m};
+/* achou: a Uni inteira pula do esconderijo, comemora e volta */
+const salta=o=>{const i=new Image(),W=cena.clientWidth,H=cena.clientHeight,h=H*.3;i.className='a-salta';i.src=`jg/uni2/${nome}${o.i}i.webp`;
+i.decode().then(()=>{const w=h*i.naturalWidth/i.naturalHeight,x=Math.max(4,Math.min(W-w-4,o.b[4]/1600*W-w/2)),y=Math.max(H*.09,Math.min(H-h-4,o.b[5]/900*H-h*.6));
+i.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;cena.appendChild(i);
+i.animate([{transform:'translateY(25%) scale(.25)',opacity:0},{transform:'translateY(-14%) scale(1.08)',opacity:1,offset:.16},{transform:'none',offset:.28},{transform:'translateY(-10%) rotate(-5deg)',offset:.42},{transform:'none',offset:.55},{transform:'translateY(-7%) rotate(5deg)',offset:.68},{transform:'none',opacity:1,offset:.82},{transform:'translateY(25%) scale(.25)',opacity:0}],{duration:1900,easing:'ease-out'}).onfinish=()=>i.remove()}).catch(()=>{})};
 const aj=ajuda(id,()=>{const o=rnd(xs.filter(o=>o.ok&&!o.f));if(!o)return;
 mundo.scrollTo({left:o.b[4]/1600*cena.clientWidth-mundo.clientWidth/2,behavior:'smooth'});poe(o,'a-luz',3600)});
 cena.onclick=async e=>{if(fim)return;
@@ -398,7 +403,7 @@ const r=cena.getBoundingClientRect(),s=1600/r.width,x=(e.clientX-r.left)*s,y=(e.
 const o=xs.filter(o=>!o.f&&x>o.b[0]-tol&&x<o.b[2]+tol&&y>o.b[1]-tol&&y<o.b[3]+tol).sort((a,b)=>Math.hypot(x-a.b[4],y-a.b[5])-Math.hypot(x-b.b[4],y-b.b[5]))[0];
 if(!o){const m=marca(x/16,y/9,4,'a-toque');cena.appendChild(m);setTimeout(()=>m.remove(),500);return}
 if(!o.ok){erros++;U.chime(false);o.e.classList.add('nao');setTimeout(()=>o.e.classList.remove('nao'),500);U.say("That's not me! Look again!");return}
-o.f=true;k++;U.chime(true);poe(o,'a-achou');o.e.classList.add('viu');el.querySelectorAll('.a-conta i')[k-1].classList.add('ok');aj.arma();
+o.f=true;k++;U.chime(true);poe(o,'a-achou');o.e.classList.add('viu');salta(o);el.querySelectorAll('.a-conta i')[k-1].classList.add('ok');aj.arma();
 if(k<q){U.say(k===1?"One! You found me!":cap(N[k-1])+'!');return}
 fim=true;await U.say(cap(N[k-1])+"! You found them all!");if(id!==vivo)return;venceu('acha',n,notaPorErros(erros+aj.usos()*2))};
 $('.a-fundo').onload=()=>{mundo.scrollLeft=(mundo.scrollWidth-mundo.clientWidth)/2;lados()};

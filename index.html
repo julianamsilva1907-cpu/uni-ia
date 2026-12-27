@@ -1510,7 +1510,7 @@ if(sleeping){bump({energy:6});return}
 bump({hunger:-.6,fun:-.5,clean:-.5,energy:-.35,love:-.45,study:-.35});
 },15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&hasTTS)speechSynthesis.cancel()});
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker;/* versão nova chegou com o app na tela de abertura: recarrega para não misturar versões */if(sw.controller)sw.addEventListener('controllerchange',()=>{const s=document.querySelector('#splash');if(s&&getComputedStyle(s).display!=='none')location.reload()},{once:true});sw.register('sw.js')}}catch(e){}
 const EMO=/(?:\p{Extended_Pictographic}️?(?:‍\p{Extended_Pictographic}️?)*)/gu;
 const ECDN='https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/';
 const BAD=new Set();

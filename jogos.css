@@ -115,6 +115,7 @@
 .a-cena img,.d-q img{position:absolute;-webkit-user-drag:none;pointer-events:none}
 .a-fundo,.d-q>img:first-child{inset:0;width:100%;height:100%}
 .a-uni.outra,html.simples .a-uni.outra{filter:hue-rotate(150deg)!important}
+.a-salta{z-index:4;transform-origin:50% 100%;filter:drop-shadow(0 0 10px #fff)}
 .a-uni.viu{animation:j-pulsa .5s 2}
 .a-uni.nao{animation:shake .4s}
 .a-achou,.a-luz,.a-toque{position:absolute;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:2;box-sizing:border-box}
