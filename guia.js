@@ -6,7 +6,7 @@ const limiteMin=()=>Math.max(5,Math.min(180,+S().limMin||30));
 const hoje=()=>new Date().toDateString();
 function uso(){const s=S();if(!s.uso||s.uso.d!==hoje())s.uso={d:hoje(),sec:0,extra:0,aviso:0,livre:0};return s.uso}
 const escondido=()=>getComputedStyle(q('#splash')).display!=='none'||!!q('.modal.open');
-const ocupado=()=>!!q('#aula.on,#danca.on,#jogo.on,#pc.on');
+const ocupado=()=>!!q('#aula.on,#danca.on,#clipes.on,#jogo.on,#pc.on');
 
 /* ---------- campos na Área dos pais ---------- */
 const salvar=q('#s-save');
@@ -49,7 +49,7 @@ if(b.dataset.l==='livre')u.livre=1;else{u.extra=u.sec+600-limiteMin()*60;u.aviso
 U().save();conferir();
 };
 function dormir(){
-if(sono.classList.contains('on'))return;
+if(sono.classList.contains('on'))return;window.Clipes&&Clipes.fechar();
 window.Aprender&&Aprender.fechar();window.Danca&&Danca.fechar();window.Care&&Care.close&&Care.close();
 q('#jogo')&&q('#jogo').classList.remove('on');q('#menu').classList.remove('open');tiraDedo();
 const h=new Date().getHours(),noite=h>=19||h<6;

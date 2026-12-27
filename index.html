@@ -326,7 +326,7 @@ body:has(#splash:not([style*="none"])) #app{visibility:hidden}
 <script src="desenhos.js"></script>
 <link rel="stylesheet" href="jogos.css">
 <link rel="stylesheet" href="aprender.css">
-<link rel="stylesheet" href="danca.css"><link rel="stylesheet" href="mover.css">
+<link rel="stylesheet" href="danca.css"><link rel="stylesheet" href="clipes.css"><link rel="stylesheet" href="mover.css">
 <link rel="stylesheet" href="guia.css">
 <link rel="stylesheet" href="cozinha.css">
 <link rel="stylesheet" href="celular.css">
@@ -859,6 +859,7 @@ R.move=()=>{++flow;panel.innerHTML='';Mover.abrir()};
 R.play=()=>{
 const card=(k,v)=>{const s=window.Jogos?Jogos.total(k):0;return `<button class="item" data-a="jg" data-v="${k}"><span class="em">${v.ic}</span>${v.nome}<small style="opacity:.55">${s}/${v.n} ⭐</small></button>`};
 panel.innerHTML=`<div class="card"><p class="hint">Let's play! 🎉</p><div class="grid">
+<button class="item" data-a="clipes" style="background:linear-gradient(135deg,#ff5fa8,#7657ff);color:#fff"><span class="em">🎬</span>Music!</button>
 ${window.Jogos?Object.entries(Jogos.lista).map(([k,v])=>card(k,v)).join(''):''}
 <button class="item" data-a="dance"><span class="em">💃</span>Dance!</button></div></div>`;
 say("Let's play! Which game do you want?");
@@ -866,6 +867,7 @@ say("Let's play! Which game do you want?");
 A.jg=(b,k)=>{++flow;Jogos.abrir(k)};
 R.write=()=>{Teclado.inicio(panel)};
 A.dance=()=>{++flow;Danca.abrir()};
+A.clipes=()=>{++flow;Clipes.abrir()};
 const ANIMALS=[['cat','🐱'],['dog','🐶'],['cow','🐮'],['pig','🐷'],['duck','🦆'],['lion','🦁'],['frog','🐸'],['fish','🐟'],['horse','🐴'],['monkey','🐵'],['rabbit','🐰'],['elephant','🐘']];
 const THINGS=[['apple','apples','🍎'],['star','stars','⭐'],['duck','ducks','🦆'],['ball','balls','⚽'],['flower','flowers','🌸'],['fish','fish','🐟']];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -923,7 +925,7 @@ function streak(){let n=DAY(),c=0;if(!met(n))n--;while(met(n)){c++;n--}return c}
 let lastInt=Date.now();
 ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{lastInt=Date.now()},true));
 setInterval(()=>{
-if(document.hidden||Date.now()-lastInt>45000||getComputedStyle($('#splash')).display!=='none')return;
+if(document.hidden||$('#clipes.on')||Date.now()-lastInt>45000||getComputedStyle($('#splash')).display!=='none')return;
 const lg=L();if(tab==='paint'){lg.art=(lg.art||0)+5;save();return}lg.sec+=5;
 if(lg.sec>=S.goal*60&&!lg.goalHit){lg.goalHit=1;addStar(3);chime(true);if(!pet.classList.contains('talk'))say("You did it! Your daily goal is done! Hooray!")}
 save();
@@ -1159,6 +1161,7 @@ ${window.Teclado?(r=>`<div class="box"><h3>⌨️ Write: letras e escrita</h3><d
 <div class="urow"><span style="flex:1">🍎 Comidas e bebidas dadas</span><b>${soma('comida')}</b></div>
 <div class="urow"><span style="flex:1">🛁 Banho, mãos e dentes</span><b>${soma('care')}</b></div></div>
 <div class="box"><h3>💃 Músicas</h3>${musicas.map((m,i)=>`<div class="urow"><span style="flex:1">${m.n}</span><span>${(S.danced||{})[i]||0}x</span></div>`).join('')}</div>
+${window.Clipes&&Clipes.resumo().length?`<div class="box"><h3>🎬 Clipes mais vistos</h3>${Clipes.resumo().map(([n,x])=>`<div class="urow"><span style="flex:1">${n.replace(/[<&]/g,'')}</span><span>${x}x</span></div>`).join('')}<p class="small">Clipe não conta como estudo, mas conta no limite de tempo.</p></div>`:''}
 <p class="small">Os dados ficam só neste aparelho. A contagem de jogos, músicas e cuidados começa a partir desta versão.</p>
 <button class="btn" id="d-copy">📋 Copiar relatório</button> <span class="small" id="d-msg"></span>`;
 $('#d-copy').onclick=()=>{
@@ -1552,7 +1555,7 @@ window.U={hoje:()=>L(),quero:f=>{R.eat.quero=f},conta,words:()=>WORDS,save:()=>s
 <script src="jogos.js"></script>
 <script src="historias.js"></script>
 <script src="aprender.js"></script>
-<script src="danca.js"></script><script src="mover.js"></script>
+<script src="danca.js"></script><script src="clipes.js"></script><script src="mover.js"></script>
 <script src="teclado.js"></script>
 <script src="uni-video.js"></script>
 <script src="guia.js"></script>
