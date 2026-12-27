@@ -245,7 +245,7 @@ diz('Follow the star with your finger.',id);
 }
 /* céu limpo: a estrela passeia sozinha e, quando ela encosta, vai com o dedo; o rastro demora para sumir */
 async function ceuLivre(){
-para();const id=vez,DURA=25,TOTAL=36;musica('calma.mp3',.55);
+para();const id=vez,DURA=15,TOTAL=36;musica('calma.mp3',.55);
 tela(`<div class="mv-ceu noite"><canvas class="mv-livre"></canvas><div class="mv-astro">🌟</div><div class="mv-barra"><i></i></div></div>`,menuAstro);
 const c=$('.mv-ceu'),a=$('.mv-astro'),cv=$('.mv-livre'),g=cv.getContext('2d'),barra=$('.mv-barra i');
 let W,H,x,y,vx=0,vy=0,dedo=null,R=[],t0=performance.now(),raf,cor=0,feito=0,novo=1,faisca=0;
@@ -255,12 +255,13 @@ const onde=e=>{const r=c.getBoundingClientRect();dedo=[e.clientX-r.left,e.client
 c.onpointerdown=e=>{onde(e);[x,y]=dedo;novo=1};c.onpointermove=e=>{if(dedo&&(e.buttons||e.pointerType==='touch'))onde(e)};c.onpointerup=c.onpointercancel=()=>dedo=null;
 const passo=ag=>{const dt=Math.min(.12,(ag-t0)/1000),s=ag/1000;t0=ag;
 /* sem dedo na tela a estrela fica parada, esperando; a barra só anda enquanto ela desenha */
-if(dedo){const m=1-Math.exp(-7*dt),ax=(dedo[0]-x)*m,ay=(dedo[1]-y)*m;x+=ax;y+=ay;if(Math.hypot(ax,ay)>25*dt)feito+=dt}
+if(dedo){/* câmera lenta: segue macio e nunca passa de um quarto da tela por segundo */
+let m=1-Math.exp(-3.2*dt);const d=Math.hypot(dedo[0]-x,dedo[1]-y)*m,teto=Math.max(W,H)*.25*dt;if(d>teto)m*=teto/d;const ax=(dedo[0]-x)*m,ay=(dedo[1]-y)*m;x+=ax;y+=ay;if(Math.hypot(ax,ay)>25*dt)feito+=dt}
 const u=R[R.length-1];if(dedo&&(novo||!u||Math.hypot(u[0]-x,u[1]-y)>5)){cor=(cor+1.6)%360;R.push([x,y,s,cor,novo]);novo=0}
 while(R.length&&s-R[0][2]>DURA)R.shift();
 g.clearRect(0,0,W,H);
 /* brilho em volta: pedaços compridos, sem emenda aparente; traço: some afinando */
-const fina=q=>Math.min(1,(1-(s-q[2])/DURA)*3);g.lineJoin='round';
+const fina=q=>Math.min(1,(1-(s-q[2])/DURA)*1.6);g.lineJoin='round';
 g.lineCap='butt';g.globalAlpha=.17;for(let i=1;i<R.length;){const a=i;g.strokeStyle=`hsl(${R[a][3]},95%,74%)`;g.lineWidth=28*fina(R[a]);g.beginPath();g.moveTo(R[a-1][0],R[a-1][1]);for(;i<R.length&&i<a+14&&!R[i][4];i++)g.lineTo(R[i][0],R[i][1]);if(i===a)i++;g.stroke()}
 g.lineCap='round';g.globalAlpha=1;for(let i=1;i<R.length;i++){const q=R[i];if(q[4])continue;g.lineWidth=11*fina(q);g.strokeStyle=`hsl(${q[3]},95%,74%)`;g.beginPath();g.moveTo(R[i-1][0],R[i-1][1]);g.lineTo(q[0],q[1]);g.stroke()}
 g.globalAlpha=1;faisca+=dt;if(dedo&&faisca>.35){faisca=0;brilho(c,x,y,1,60)}
