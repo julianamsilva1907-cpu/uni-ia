@@ -150,3 +150,6 @@
 .j-card>*{grid-column:1/-1}.j-card>#j-map{grid-column:1}.j-card>#j-sair{grid-column:2}
 .j-card>img{height:24vh}
 }
+/* fim de fase: os três botões sempre cabem, em qualquer altura de tela */
+.j-card{max-height:calc(100% - 12px);box-sizing:border-box;overflow:auto;max-width:calc(100% - 20px)}
+@media (orientation:landscape) and (max-height:430px){.j-card{padding:8px 26px;gap:4px 12px}.j-card>img{height:17vh}.j-stars{font-size:38px}.j-card h3{font-size:24px}#jogo .j-card .btn{padding-top:8px;padding-bottom:8px}}
