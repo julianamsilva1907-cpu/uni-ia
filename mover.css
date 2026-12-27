@@ -60,6 +60,12 @@ background:radial-gradient(circle at 30% 24%,#fff 0 6%,#ffffff70 13%,#fff0 26%),
 .mv-feitos path{fill:#ffe45c55;stroke:#ffe45c;stroke-width:6;stroke-linejoin:round}
 @media (orientation:portrait){.mv-feitos{top:auto;bottom:56px;left:0;right:0;justify-content:center}}
 .mv-ceu .mv-astro{width:96px;height:96px;margin:-48px 0 0 -48px;font-size:68px}
+@media (orientation:landscape){.mv-cartas.duas{grid-template-columns:1fr 1fr;width:66%;margin:0 auto}}
+/* estrelinhas pontilhadas, mãozinha e céu livre */
+.mv-des .pts path{fill:#fff;fill-opacity:.62;transition:none}.mv-des .pts path.ok{fill:#ffe45c;fill-opacity:1}
+.mv-guia{position:absolute;left:0;top:0;font-size:58px;line-height:1;margin:6px 0 0 -26px;pointer-events:none;opacity:0;transition:opacity .4s;z-index:3}
+.mv-livre{position:absolute;inset:0;width:100%;height:100%}
+#mover .mv-ok{position:absolute;right:18px;bottom:18px;width:78px;height:78px;border-radius:50%;background:#35c46a;color:#fff;font-size:42px;font-weight:800;border:4px solid #fff;opacity:0;pointer-events:none;z-index:6}#mover .mv-ok.on{opacity:1;pointer-events:auto}
 /* corrida */
 .mv-esc{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:0 20px 18px}
 .mv-modo{display:flex;gap:14px}

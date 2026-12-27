@@ -21,7 +21,7 @@ d.innerHTML=`<div><img class="u" src="uni/feliz.webp" alt=""><b>${'⭐'.repeat(e
 el.appendChild(d);d.querySelector('[data-f=de]').onclick=denovo;d.querySelector('[data-f=me]').onclick=menu;
 }
 function cartas(titulo,l,volta){
-para();tela(`<h2 class="mv-tit">${titulo}</h2><div class="mv-cartas">${l.map((c,i)=>`<button class="mv-carta" data-i="${i}" style="background-image:url(mover/${c.img}.jpg)"><b><em>${c.ic}</em>${c.n}</b>${c.v?`<i>✓ ${c.v}</i>`:''}</button>`).join('')}</div>`,volta);
+para();tela(`<h2 class="mv-tit">${titulo}</h2><div class="mv-cartas${l.length===2?' duas':''}">${l.map((c,i)=>`<button class="mv-carta" data-i="${i}" style="background-image:url(mover/${c.img}.jpg)"><b><em>${c.ic}</em>${c.n}</b>${c.v?`<i>✓ ${c.v}</i>`:''}</button>`).join('')}</div>`,volta);
 $$('[data-i]').forEach(b=>b.onclick=()=>l[+b.dataset.i].go());
 }
 
@@ -86,9 +86,9 @@ fim('Beautiful!',3,()=>yoga(a),menuYoga);
 }
 
 /* ---------- respiração ---------- */
-const AR=[{id:'balao',ic:'🎈',n:'Balloon',img:'arbalao',f:balao},{id:'bolhas',ic:'💨',n:'Bubbles',img:'arbolhas',f:bolhas},{id:'astro',ic:'🌟',n:'Star',img:'arestrela',f:astro}];
+const AR=[{id:'balao',ic:'🎈',n:'Balloon',img:'arbalao',f:balao},{id:'bolhas',ic:'💨',n:'Bubbles',img:'arbolhas',f:bolhas},{id:'astro',ic:'🌟',n:'Star',img:'arestrela',f:menuAstro}];
 function menuAr(){
-cartas('🌬️ Breathe',AR.map(a=>({ic:a.ic,n:a.n,img:a.img,v:M().ar[a.id],go:a.f})),abrir);
+cartas('🌬️ Breathe',AR.map(a=>({ic:a.ic,n:a.n,img:a.img,v:(M().ar[a.id]||0)+(a.id==='astro'?M().ar.livre||0:0)||'',go:a.f})),abrir);
 U.say("Let's breathe!");
 }
 function fimAr(k,de){M().ar[k]=(M().ar[k]||0)+1;U.bump({energy:12,love:10,fun:10});fim('Great job!',2,de,menuAr);diz('Great job!',vez)}
@@ -192,35 +192,80 @@ const FORMAS=[
 ['car','🚗','M8 70L8 54C10 46 20 46 28 44L40 26L68 26L80 44C90 46 94 52 94 70L84 70C84 84 66 84 66 70L38 70C38 84 20 84 20 70Z'],
 ['sun','☀️','M50 6L58 26L76 14L74 36L95 38L79 52L94 68L73 70L74 90L56 78L46 95L38 77L18 86L22 65L4 58L21 47L10 28L31 30L32 10Z']
 ];
-/* concentração: a estrela anda devagar com o dedo por perto e o rastro fica no céu até formar um desenho */
+/* a estrela tem dois jeitos: achar o desenho nas estrelinhas ou brincar no céu limpo */
+function menuAstro(){
+cartas('🌟 Star',[{ic:'✨',n:'Draw',img:'arestrela',v:M().ar.astro,go:astro},{ic:'🌈',n:'Free',img:'arlivre',v:M().ar.livre,go:ceuLivre}],menuAr);
+}
+const EST='M0-10L2.7-3.4L9.8-3.1L4.3 1.4L6.1 8.3L0 4.4L-6.1 8.3L-4.3 1.4L-9.8-3.1L-2.7-3.4Z';
+/* o desenho está pontilhado em estrelinhas: só anda se o dedo dela percorrer o caminho */
 async function astro(){
-para();const id=vez,T=3,DUR=15;musica('calma.mp3',.55);
-tela(`<div class="mv-ceu noite"><div class="mv-feitos"></div><svg class="mv-des" viewBox="-6 -6 112 112"><defs><linearGradient id="mv-cor" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe45c"/><stop offset=".5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#7fe9ff"/></linearGradient></defs><path class="luz"/><path class="tra"/></svg><div class="mv-surge"></div><div class="mv-diz">⭐ 👆</div><div class="mv-astro">🌟</div>${pontos(T,0)}</div>`,menuAr);
-const c=$('.mv-ceu'),a=$('.mv-astro'),svg=$('.mv-des'),luz=$('.luz'),tra=$('.tra'),surge=$('.mv-surge'),t=$('.mv-diz');
-const jogadas=M().ar.astro||0;let k=0,F,LG=1,p=0,dedo=null,t0=performance.now(),raf,faisca=0,pausa=false,perguntou=false,lado=0,ox=0,oy=0;
+para();const id=vez,T=3,VEL=24,PERTO=15;musica('calma.mp3',.55);
+tela(`<div class="mv-ceu noite"><div class="mv-feitos"></div><svg class="mv-des" viewBox="-6 -6 112 112"><defs><linearGradient id="mv-cor" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe45c"/><stop offset=".5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#7fe9ff"/></linearGradient></defs><path class="luz"/><path class="tra"/><g class="pts"></g></svg><div class="mv-surge"></div><div class="mv-diz">⭐ 👆</div><div class="mv-astro">🌟</div><div class="mv-guia">👆</div>${pontos(T,0)}</div>`,menuAstro);
+const c=$('.mv-ceu'),a=$('.mv-astro'),svg=$('.mv-des'),luz=$('.luz'),tra=$('.tra'),pts=$('.pts'),surge=$('.mv-surge'),t=$('.mv-diz'),guia=$('.mv-guia');
+const jogadas=M().ar.astro||0;let k=0,F,LG=1,p=0,alvo=0,dedo=null,parado=0,t0=performance.now(),raf,pausa=true,perguntou=false,lado=0,ox=0,oy=0,C=[],E=[];
 const mede=()=>{const W=c.clientWidth,H=c.clientHeight;lado=Math.min(W*.92,H-124);ox=(W-lado)/2;oy=70+(H-124-lado)/2;svg.style.cssText=`left:${ox}px;top:${oy}px;width:${lado}px;height:${lado}px`;surge.style.cssText=`left:${W/2}px;top:${oy+lado/2}px;font-size:${lado*.42}px`};
 mede();addEventListener('resize',mede);
-const novo=()=>{F=FORMAS[(jogadas*T+k)%FORMAS.length];[luz,tra].forEach(x=>{x.setAttribute('d',F[2]);x.style.fillOpacity=0});LG=tra.getTotalLength();[luz,tra].forEach(x=>{x.style.strokeDasharray=LG+' '+LG;x.style.strokeDashoffset=LG});p=0;perguntou=false;pausa=false;svg.style.opacity=1;a.style.display='';surge.textContent=''};
+const novo=()=>{F=FORMAS[(jogadas*T+k)%FORMAS.length];[luz,tra].forEach(x=>{x.setAttribute('d',F[2]);x.style.fillOpacity=0});LG=tra.getTotalLength();[luz,tra].forEach(x=>{x.style.strokeDasharray=LG+' '+LG;x.style.strokeDashoffset=LG});
+/* C: o caminho de meio em meio passo; E: as estrelinhas */
+C=[];for(let s=0;s<=LG;s+=.5){const q=tra.getPointAtLength(s);C.push([q.x,q.y])}
+const n=Math.round(LG/6);pts.innerHTML=Array.from({length:n},(_,i)=>{const q=tra.getPointAtLength(i*LG/n);return `<path d="${EST}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(.19)"/>`}).join('');E=[...pts.children].map((e,i)=>({e,s:i*LG/n}));
+p=alvo=0;parado=9;dedo=null;perguntou=false;pausa=false;svg.style.opacity=1;a.style.display='';surge.textContent=''};
 novo();
-const onde=e=>{const r=c.getBoundingClientRect();dedo=[e.clientX-r.left,e.clientY-r.top]};
-c.onpointerdown=c.onpointermove=e=>{if(e.type==='pointerdown'||e.buttons||e.pointerType==='touch')onde(e)};
+const lugar=s=>{const q=C[Math.max(0,Math.min(C.length-1,Math.round(s*2)))],e=lado/112;return [ox+(q[0]+6)*e,oy+(q[1]+6)*e]};
+/* procura o ponto do caminho mais perto do dedo, só um pouco à frente de onde ela já chegou */
+const anda=(x,y)=>{let m=PERTO,b=-1;const i0=Math.round(alvo*2);for(let i=i0;i<Math.min(C.length,i0+42);i++){const d=Math.hypot(C[i][0]-x,C[i][1]-y);if(d<m-.01){m=d;b=i}}if(b>i0){alvo=b/2;parado=0;if(alvo>LG-9)alvo=LG}};
+const onde=e=>{if(pausa)return;const r=c.getBoundingClientRect(),z=112/lado,x=(e.clientX-r.left-ox)*z-6,y=(e.clientY-r.top-oy)*z-6,de=dedo||[x,y],n=Math.max(1,Math.ceil(Math.hypot(x-de[0],y-de[1])/3));
+for(let i=1;i<=n;i++)anda(de[0]+(x-de[0])*i/n,de[1]+(y-de[1])*i/n);dedo=[x,y]};
+c.onpointerdown=e=>{dedo=null;onde(e)};c.onpointermove=e=>{if(e.buttons||e.pointerType==='touch')onde(e)};
 c.onpointerup=c.onpointercancel=()=>dedo=null;
-async function pronto(){pausa=true;luz.style.strokeDashoffset=tra.style.strokeDashoffset=0;a.style.display='none';tra.style.fillOpacity=.28;U.chime(true);brilho(c,c.clientWidth/2,oy+lado/2,22,lado*.6);
-surge.textContent=F[1];surge.animate([{transform:'translate(-50%,-50%) scale(0) rotate(-25deg)'},{transform:'translate(-50%,-50%) scale(1.2) rotate(6deg)',offset:.7},{transform:'translate(-50%,-50%) scale(1)'}],{duration:800,easing:'ease-out',fill:'forwards'});t.textContent=F[0][0].toUpperCase()+F[0].slice(1)+'!';
-marca(T,k+1);await diz(t.textContent,id);await dorme(1700);if(id!==vez)return;
+async function pronto(){pausa=true;a.style.display='none';guia.style.opacity=0;U.chime(true);
+/* primeiro o contorno, depois o desenho, depois a Uni fala */
+luz.style.strokeDashoffset=tra.style.strokeDashoffset=0;svg.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:1500,easing:'ease-in-out'});brilho(c,c.clientWidth/2,oy+lado/2,18,lado*.6);
+await dorme(1300);if(id!==vez)return;pts.innerHTML='';tra.style.fillOpacity=.28;
+surge.textContent=F[1];surge.animate([{transform:'translate(-50%,-50%) scale(0) rotate(-25deg)'},{transform:'translate(-50%,-50%) scale(1.15) rotate(6deg)',offset:.75},{transform:'translate(-50%,-50%) scale(1)'}],{duration:1500,easing:'ease-out',fill:'forwards'});
+await dorme(1200);if(id!==vez)return;t.textContent=F[0][0].toUpperCase()+F[0].slice(1)+'!';
+marca(T,k+1);await diz(t.textContent,id);await dorme(1900);if(id!==vez)return;
 /* o desenho pronto vai para o cantinho do céu */
 const g=document.createElement('div');g.innerHTML=`<svg viewBox="-6 -6 112 112"><path d="${F[2]}"/></svg>`;$('.mv-feitos').appendChild(g.firstChild);k++;
 if(k>=T){festa(c,50);await dorme(1900);if(id===vez)fimAr('astro',astro);return}
 t.textContent='⭐ 👆';novo()}
 const passo=ag=>{const dt=Math.min(.12,(ag-t0)/1000);t0=ag;
-if(!pausa){const q=tra.getPointAtLength(p*LG),e=lado/112,x=ox+(q.x+6)*e,y=oy+(q.y+6)*e,perto=dedo&&Math.hypot(dedo[0]-x,dedo[1]-y)<Math.max(85,lado*.24);
-if(perto){p=Math.min(1,p+dt/DUR);const o=LG*(1-p);luz.style.strokeDashoffset=tra.style.strokeDashoffset=o;faisca+=dt;if(faisca>.3){faisca=0;brilho(c,x,y,2,55)}
-if(p>.62&&!perguntou){perguntou=true;diz('What is it?',id)}}
-a.style.transform=`translate(${x}px,${y}px) scale(${perto?1.12:.9})`;a.style.opacity=perto?1:.8;
-if(p>=1)pronto()}
+if(!pausa){parado+=dt;
+/* a estrela segue o dedo em câmera lenta */
+if(p<alvo){p=Math.min(alvo,p+dt*VEL);luz.style.strokeDashoffset=tra.style.strokeDashoffset=LG-p;
+for(const o of E)if(!o.ok&&o.s<=p){o.ok=true;o.e.classList.add('ok');const[x,y]=lugar(o.s);brilho(c,x,y,1,46)}
+if(p>LG*.62&&!perguntou){perguntou=true;diz('What is it?',id)}}
+const[x,y]=lugar(p);a.style.transform=`translate(${x}px,${y}px) scale(${1+Math.sin(ag/420)*.08})`;
+/* parou um pouco: a mãozinha mostra para onde ir */
+const mostra=parado>2.4&&p>=alvo;guia.style.opacity=mostra?1:0;if(mostra){const[gx,gy]=lugar(p+(ag/1000*13)%26);guia.style.transform=`translate(${gx}px,${gy}px)`}
+if(p>=LG)pronto()}
 raf=requestAnimationFrame(passo)};
 raf=requestAnimationFrame(passo);limpar.push(()=>{cancelAnimationFrame(raf);removeEventListener('resize',mede)});
-diz('Follow the star and draw!',id);
+diz('Follow the star with your finger.',id);
+}
+/* céu limpo: a estrela passeia sozinha e, quando ela encosta, vai com o dedo; o rastro demora para sumir */
+async function ceuLivre(){
+para();const id=vez,DURA=16;musica('calma.mp3',.55);
+tela(`<div class="mv-ceu noite"><canvas class="mv-livre"></canvas><div class="mv-astro">🌟</div><button class="mv-ok" aria-label="Done">✓</button></div>`,menuAstro);
+const c=$('.mv-ceu'),a=$('.mv-astro'),cv=$('.mv-livre'),g=cv.getContext('2d'),ok=$('.mv-ok');
+let W,H,x,y,vx=0,vy=0,dedo=null,R=[],t0=performance.now(),raf,ang=0,cor=0,tocou=0,faisca=0;
+const mede=()=>{const d=Math.min(1.5,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);g.lineCap='butt'};
+mede();x=W/2;y=H/2;addEventListener('resize',mede);
+const onde=e=>{const r=c.getBoundingClientRect();dedo=[e.clientX-r.left,e.clientY-r.top]};
+c.onpointerdown=e=>{if(e.target!==ok)onde(e)};c.onpointermove=e=>{if(dedo&&(e.buttons||e.pointerType==='touch'))onde(e)};c.onpointerup=c.onpointercancel=()=>dedo=null;
+ok.onclick=()=>fimAr('livre',ceuLivre);
+const passo=ag=>{const dt=Math.min(.12,(ag-t0)/1000),s=ag/1000;t0=ag;
+let tx,ty,f;if(dedo){[tx,ty]=dedo;f=5.5;tocou+=dt}else{ang+=dt;tx=W/2+Math.sin(ang*.42)*W*.36;ty=H/2+Math.sin(ang*.84)*H*.3;f=1.4}
+const m=1-Math.exp(-f*dt);x+=(tx-x)*m;y+=(ty-y)*m;
+const u=R[R.length-1];if(!u||Math.hypot(u[0]-x,u[1]-y)>5){cor=(cor+1.6)%360;R.push([x,y,s,cor])}
+while(R.length&&s-R[0][2]>DURA)R.shift();
+g.clearRect(0,0,W,H);
+for(const[larg,op]of[[26,.16],[9,.95]]){g.lineWidth=larg;for(let i=1;i<R.length;i++){const q=R[i],v=1-(s-q[2])/DURA;g.globalAlpha=op*Math.min(1,v*2.2);g.strokeStyle=`hsl(${q[3]},95%,74%)`;g.beginPath();g.moveTo(R[i-1][0],R[i-1][1]);g.lineTo(q[0],q[1]);g.stroke()}}
+g.globalAlpha=1;faisca+=dt;if(dedo&&faisca>.35){faisca=0;brilho(c,x,y,1,60)}
+a.style.transform=`translate(${x}px,${y}px) scale(${dedo?1.15:.95})`;ok.classList.toggle('on',tocou>12);
+raf=requestAnimationFrame(passo)};
+raf=requestAnimationFrame(passo);limpar.push(()=>{cancelAnimationFrame(raf);removeEventListener('resize',mede)});
+diz('Follow the star with your finger.',id);
 }
 
 /* ---------- corrida ---------- */
