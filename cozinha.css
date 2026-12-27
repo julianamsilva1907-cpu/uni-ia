@@ -30,3 +30,10 @@ body.cozinha .floor,body.cozinha .rug,body.cozinha #win{display:none}
 .coz-drink .item{padding-top:12px}
 .coz-drink .item::after{content:"";order:1;align-self:stretch;height:8px;background:linear-gradient(#cdefff,#8fc4e6);margin-top:6px}
 .coz-drink .nome{order:2;margin-top:4px}
+
+/* comidas com desenho próprio; as que já vêm no prato ou no pote dispensam o prato da mesa */
+.comida{display:inline-block;width:1.32em;height:1.32em;object-fit:contain;vertical-align:bottom;pointer-events:none}
+.coz .item.pote::before{visibility:hidden;height:8px;margin-top:-4px}
+.coz .item.pote .comida{width:1.55em;height:1.55em}
+.coz-drink .comida{width:1.2em;height:1.2em}
+#want .comida{width:1.3em;height:1.3em}

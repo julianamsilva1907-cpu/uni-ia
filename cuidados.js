@@ -243,7 +243,9 @@ window.Care={teeth:()=>open(teeth),hands:()=>open(hands),bath:()=>open(bath),clo
 
 /* ---------- a Uni pede o que precisa ---------- */
 const want=document.createElement('button');want.id='want';want.hidden=true;$('#stage').appendChild(want);
-const FOODS=[['apple','🍎'],['banana','🍌'],['carrot','🥕'],['strawberry','🍓'],['milk','🥛'],['cake','🍰']];
+/* o que ela pede: só coisas saudáveis, e a bebida é sempre água */
+const FOODS=[['water','💧','some'],['apple','🍎','an'],['banana','🍌','a'],['carrot','🥕','a'],['strawberry','🍓','a'],['grapes','🍇','some'],['watermelon','🍉','some'],['broccoli','🥦','some'],['egg','🥚','an'],['salad','🥗','some'],['soup','🍲','some'],['rice and beans','🍛','some']];
+let ultimo_='';
 let need=null,asked=Date.now();
 const ocupado=()=>!!cur||!!document.querySelector('#aula.on,#danca.on,#jogo.on,#pc.on,#limite.on')||['learn','paint'].includes(U.tab());
 window.Care.ocupado=ocupado;
@@ -254,7 +256,8 @@ teeth:{ic:'🪥',say:'My teeth are dirty! Can you brush them, please?',go:()=>{U
 bath:{ic:'🛁',say:"I'm dirty! Can you give me a bath?",go:()=>{U.go('daily');open(bath)}}};
 let sossego=0;   /* depois de atendida, ela fica um tempo sem pedir nada */
 function pedido(k){
-if(k==='hunger'){const f=rnd(FOODS);return{k,food:f[0],ic:f[1],say:`I'm hungry! I want ${f[0]==='milk'||f[0]==='cake'?'some':f[0]==='apple'?'an':'a'} ${f[0]}, please!`,go:()=>{U.quero(f[0]);U.go('eat')}}}
+if(k==='hunger'){let f;do f=Math.random()<.2?FOODS[0]:rnd(FOODS);while(f[0]===ultimo_);ultimo_=f[0];
+return{k,food:f[0],ic:f[0]==='rice and beans'?'<img class="comida" src="comida/rice-beans.webp" alt="">':f[1],say:`I'm ${f[0]==='water'?'thirsty':'hungry'}! I want ${f[2]} ${f[0]}, please!`,go:()=>{U.quero(f[0]);U.go('eat')}}}
 if(k==='clean')return{k,...HIGIENE[ORDEM[vezLimpa()]]};
 if(k==='energy'){const h=new Date().getHours();return h>=19||h<6?{k,ic:'🌙',say:"I'm so sleepy. Put me to bed, please.",go:()=>U.sleep('night')}:{k,ic:'😌',say:"I'm tired. I want to rest a little.",go:()=>U.sleep('rest')}}
 if(k==='love')return{k,ic:'💖',say:"I need a hug! Touch me, please.",go:()=>{pet.classList.add('near');setTimeout(()=>pet.classList.remove('near'),6000)}};
