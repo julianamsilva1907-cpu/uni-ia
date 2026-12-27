@@ -18,7 +18,9 @@ aventura:{nome:'Adventure',ic:'🗺️',n:24,say:"Let's go on an adventure!"},
 doces:{nome:'Fruit Match',ic:'🍓',n:15,say:"Match three!"},
 comilao:{nome:'Hungry Uni',ic:'🍒',n:10,say:"Eat all the fruit!"},
 logica:{nome:'Unicorn Logic',ic:'🧠',n:28,say:"One unicorn in each color!"},
-quebra:{nome:'Puzzle',ic:'🧩',n:24,say:"Let's build the puzzle!"}
+quebra:{nome:'Puzzle',ic:'🧩',n:24,say:"Let's build the puzzle!"},
+acha:{nome:'Find Uni',ic:'🔎',n:30,say:"Can you find me?"},
+erros:{nome:'Differences',ic:'👀',n:24,say:"Find the differences!"}
 };
 function tela(titulo,corpo,voltar,extra=''){
 el.classList.add('on');
@@ -351,7 +353,84 @@ gira.addEventListener('change',virou);limpar.push(()=>gira.removeEventListener('
 U.say("Let's build the puzzle!");
 }
 
-const FASE={aventura:(n,id)=>[bolhas,pares,cesta][(n-1)%3](n,id),doces,comilao,logica,quebra};
+/* ---------- encontre a Uni e jogo das diferenças ---------- */
+const CENAS={"praia":[[261,715,339,841,298,774],[1041,670,1119,796,1081,731],[681,515,749,624,713,567],[1443,530,1517,650,1480,586],[970,360,1031,459,999,406],[1360,225,1411,307,1385,264],[272,90,321,142,295,118],[802,43,845,88,823,67],[558,505,622,609,588,555],[1021,333,1083,434,1052,380],[1253,720,1327,823,1288,767],[855,590,914,699,882,639],[802,365,863,464,830,412],[314,630,382,750,349,682],[1354,510,1422,619,1387,561],[666,228,715,306,692,260]],"disco":[[690,680,791,843,738,757],[910,670,1011,833,961,749],[344,438,426,571,383,501],[1114,492,1207,643,1160,563],[56,560,144,702,98,628],[1481,615,1579,773,1530,690],[621,208,683,309,650,256],[912,242,978,349,945,293],[883,680,965,843,921,762],[428,680,510,843,470,762],[1140,625,1219,783,1175,704],[760,485,841,633,798,556],[1315,605,1395,758,1351,680],[392,150,450,193,418,173],[72,358,148,481,107,417],[1176,335,1241,449,1207,388]],"cidade":[[294,545,365,659,328,599],[523,640,597,760,560,696],[861,735,939,861,897,796],[1092,695,1169,821,1131,755],[352,265,409,358,379,309],[1443,580,1517,700,1480,637],[1122,350,1179,443,1149,394],[1007,343,1068,415,1037,378],[394,103,437,143,417,122],[166,710,233,782,199,743],[134,326,184,393,158,357],[885,213,931,290,905,249],[782,700,849,823,814,759],[1436,415,1483,524,1463,469],[587,542,653,649,618,593],[1254,595,1325,709,1289,649]],"espaco":[[664,209,739,305,699,256],[937,142,1009,228,973,184],[532,126,601,209,565,166],[354,219,415,296,384,257],[1310,353,1391,454,1349,402],[1117,367,1182,452,1149,409],[477,746,560,876,517,806],[859,746,942,876,900,807],[1167,756,1250,886,1207,816],[1372,769,1450,891,1411,825],[674,758,745,870,709,809],[271,85,347,178,307,130],[1171,40,1250,137,1210,86],[191,740,265,861,227,795],[1208,604,1265,694,1237,648],[37,672,89,756,61,713]],"parque":[[347,738,413,844,378,789],[517,728,583,834,550,778],[782,718,847,824,813,768],[1097,753,1163,859,1130,803],[178,675,242,779,208,724],[904,544,955,627,929,583],[328,449,373,521,349,483],[1224,494,1275,577,1250,534],[598,469,643,541,619,503],[164,500,216,601,187,546],[483,406,527,485,505,444],[568,709,626,814,597,759],[848,705,899,809,874,751],[1224,678,1279,779,1250,723],[1090,698,1146,799,1116,746],[178,745,235,849,203,794],[1366,596,1423,688,1393,639]],"neve":[[798,723,863,829,829,773],[966,778,1035,889,1000,831],[352,480,409,573,379,524],[1369,508,1431,609,1400,555],[665,206,715,287,688,244],[303,410,357,497,330,452],[795,251,845,332,818,289],[1266,758,1335,869,1300,811],[665,739,736,852,701,786],[548,758,613,881,579,814],[1426,734,1486,849,1456,784],[618,207,671,303,643,251],[1118,744,1171,849,1145,791],[1277,688,1334,789,1304,734],[557,650,619,751,586,697],[307,528,368,612,336,568]],"mar":[[782,223,866,335,819,279],[682,118,752,211,719,164],[895,159,962,245,924,201],[1095,130,1160,217,1130,172],[803,586,887,721,842,651],[476,680,564,822,520,747],[1154,700,1235,831,1192,762],[467,163,518,247,490,204],[842,648,938,802,888,716],[121,438,198,529,159,478],[905,612,1004,773,950,688],[1172,597,1258,758,1217,673],[648,627,737,778,692,698],[266,152,326,195,292,177],[1291,150,1355,201,1325,180],[1392,710,1487,836,1440,755]],"doces":[[270,652,329,748,297,698],[570,655,631,754,600,700],[937,773,1003,879,968,823],[664,374,715,457,689,414],[1043,520,1097,607,1068,561],[794,432,847,517,820,472],[372,566,429,658,399,610],[1212,596,1269,688,1241,640],[95,564,157,669,127,606],[139,733,199,844,168,780],[1116,733,1185,822,1147,769],[591,733,647,844,618,779],[876,247,935,340,906,287],[624,193,669,282,644,233],[1107,662,1163,761,1134,710],[236,358,285,447,262,396]],"brinquedos":[[698,698,801,863,747,777],[482,512,569,651,526,578],[189,478,271,611,228,541],[355,17,409,104,382,58],[716,558,805,702,758,627],[308,362,381,480,344,418],[1386,485,1454,594,1418,537],[873,312,927,399,900,353],[642,670,729,833,682,749],[889,644,974,803,929,717],[464,560,559,713,510,632],[184,680,271,843,227,749],[1132,394,1198,501,1164,443],[1316,488,1389,621,1352,549],[1467,543,1543,664,1504,595],[1111,750,1193,900,1151,816],[666,465,737,596,697,528]],"jardim":[[729,353,791,454,758,401],[950,536,1020,649,985,590],[688,617,761,735,723,673],[1178,627,1251,745,1214,682],[772,273,827,362,798,315],[539,113,581,181,560,145],[1109,468,1171,569,1138,516],[829,468,891,569,860,516],[1049,606,1121,721,1083,660],[583,586,641,701,608,637],[848,530,917,641,881,582],[902,250,959,351,931,301],[760,672,829,767,792,716],[668,749,731,868,698,789],[472,386,523,445,496,418],[81,235,141,334,110,278]]};
+const DIFS={"praia":[[2,306,461,86,88],[8,522,518,116,98],[0,23,267,129,61],[10,674,643,64,61],[3,728,292,74,75],[1,237,546,54,64],[4,177,231,123,59],[9,603,624,72,71],[11,648,134,111,48],[7,564,172,67,54],[6,837,461,82,101]],"disco":[[6,551,545,80,131],[4,225,232,69,107],[1,655,372,85,133],[3,639,539,100,156],[8,274,455,89,142],[0,31,4,70,89],[10,759,549,73,111],[7,469,24,70,125],[9,865,488,94,164],[11,387,337,84,130],[2,160,411,84,142],[5,311,273,66,121]],"cidade":[[6,637,560,67,109],[8,824,528,77,118],[0,243,53,171,106],[1,303,335,55,93],[2,399,279,55,110],[3,533,0,140,71],[7,511,656,57,55],[11,250,448,65,106],[4,175,170,60,51],[12,461,533,62,55],[5,536,367,54,88]],"espaco":[[11,227,495,90,134],[0,87,87,182,177],[10,535,506,93,139],[1,368,177,84,124],[7,60,28,72,57],[9,759,81,56,55],[6,512,55,139,86],[3,492,367,84,124],[5,784,385,92,127],[12,331,45,99,90],[4,647,357,91,133],[8,869,52,47,45],[2,482,181,86,122]],"parque":[[13,441,613,65,95],[9,355,293,81,82],[1,55,161,117,133],[7,551,498,49,73],[2,329,86,121,78],[4,771,567,60,91],[10,610,621,55,51],[0,0,323,133,80],[8,621,458,61,77],[6,257,394,49,57],[14,712,622,57,51]],"neve":[[5,788,598,59,95],[1,344,644,74,71],[4,856,549,60,88],[0,306,602,74,76],[3,736,500,52,75],[7,150,284,44,61],[6,207,541,79,55],[12,433,638,64,82],[2,453,496,52,80],[13,699,653,50,64],[8,513,248,47,80]],"mar":[[8,535,462,176,197],[0,64,405,133,157],[2,339,573,154,96],[9,791,313,139,162],[6,441,199,169,141],[7,304,256,94,120],[4,157,323,155,120],[5,509,309,117,162],[1,178,500,112,126],[3,241,396,157,137],[10,652,155,74,122],[12,585,130,52,44],[11,285,139,45,30],[13,544,0,58,58]],"doces":[[2,0,438,117,129],[0,534,360,80,93],[7,250,396,61,83],[10,736,518,88,68],[4,162,565,83,79],[3,387,132,72,69],[12,789,278,47,72],[11,830,523,75,104],[5,299,608,71,66],[9,517,8,168,142],[15,814,645,74,75],[6,215,325,60,79],[16,235,535,51,47],[8,340,409,58,75],[13,638,649,53,45]],"brinquedos":[[0,477,189,102,64],[10,585,393,62,87],[9,53,501,67,137],[3,108,349,80,125],[14,510,532,65,105],[6,718,247,53,97],[4,200,435,109,152],[1,558,231,95,68],[2,768,293,115,99],[15,686,559,78,123],[7,266,280,58,94],[11,505,119,62,61],[8,67,270,59,94],[5,367,534,83,149],[12,281,371,106,65]],"jardim":[[2,306,574,159,107],[1,516,504,75,71],[12,664,532,79,76],[8,769,458,57,55],[13,285,267,55,50],[6,687,581,110,82],[11,418,295,76,76],[7,622,61,127,71],[9,468,554,59,42],[10,304,517,67,64],[3,491,378,63,45]],"lua":[[2,476,416,80,110],[3,639,369,59,78],[9,403,543,73,89],[10,673,622,65,61],[6,706,310,44,57],[5,781,575,113,111],[1,514,569,106,104],[7,206,25,62,60],[0,231,495,80,113],[4,467,37,80,78],[11,550,277,31,41]],"ferias":[[0,179,416,116,90],[11,800,521,76,100],[1,700,427,80,96],[6,168,269,67,92],[10,336,357,53,48],[9,276,580,111,87],[12,612,596,66,84],[2,469,226,41,41],[7,0,353,101,101],[3,474,32,62,35],[13,469,344,78,95],[4,800,246,82,51],[8,219,161,96,88]]};
+const comClasse=c=>{el.classList.add(c);limpar.push(()=>el.classList.remove(c))};
+const conta=(q,ic)=>`<button class="a-dica" aria-label="Help">💡</button><span class="a-conta">${`<i>${ic}</i>`.repeat(q)}</span>`;
+const marca=(cx,cy,d,cls)=>{const m=document.createElement('span');m.className=cls;m.style.cssText=`left:${cx}%;top:${cy}%;width:${d}%`;return m};
+function aoMudar(f){const h=()=>f();addEventListener('resize',h);limpar.push(()=>removeEventListener('resize',h));f()}
+/* ajuda: a lâmpada, ou sozinha depois de um tempo sem achar nada */
+function ajuda(id,mostra){
+let t,usos=0;const arma=()=>{clearTimeout(t);t=setTimeout(()=>{if(id===vivo){mostra();arma()}},24000)};
+limpar.push(()=>clearTimeout(t));arma();
+$('.a-dica').onclick=()=>{usos++;U.say("Look here!");mostra();arma()};
+return {arma,usos:()=>usos}}
+const FALA_CENA={praia:"I'm at the beach!",disco:"I'm at the party!",cidade:"I'm in the city!",espaco:"I'm in space!",parque:"I'm at the park!",neve:"I'm in the snow!",mar:"I'm in the sea!",doces:"I'm in candy land!",brinquedos:"I'm at the toy store!",jardim:"I'm in the garden!"};
+const ORDEM=['praia','disco','cidade','espaco','parque','neve','mar','doces','brinquedos','jardim'];
+const ACHA_Q=[3,3,4,4,5,5,5,6,6,6, 6,6,7,7,7,8,8,8,8,8, 8,8,9,9,9,10,10,10,10,10];
+function acha(n,id){
+comClasse('j-acha');
+const nome=ORDEM[(n-1)%10],volta=Math.floor((n-1)/10),L=CENAS[nome],q=ACHA_Q[n-1],falsas=[0,2,4][volta];
+/* os lugares vêm do mais fácil para o mais escondido */
+const ord=[...L.keys()],meio=9;
+const fila=volta===0?[...shuffle(ord.slice(0,meio)),...shuffle(ord.slice(meio))]:[...shuffle(ord.slice(meio)).slice(0,volta*2+1),...shuffle(ord)];
+const usa=[];
+for(const longe of [95,70,45])for(const i of fila){if(usa.length>=q+falsas)break;if(usa.includes(i))continue;if(usa.every(j=>Math.hypot(L[i][4]-L[j][4],L[i][5]-L[j][5])>longe))usa.push(i)}
+const certas=new Set(usa.slice(0,q));
+const xs=usa.map(i=>({i,ok:certas.has(i),b:L[i]})).sort((a,b)=>a.b[3]-b.b[3]);
+tela(`Level ${n}`,`<div class="a-mundo"><div class="a-cena"><img class="a-fundo" src="jg/uni/${nome}.webp" alt="" draggable="false">${xs.map(o=>`<img class="a-uni ${o.ok?'':'outra'}" src="jg/uni/${nome}${o.i}.webp" alt="" draggable="false" style="left:${o.b[0]/16}%;top:${o.b[1]/9}%;width:${(o.b[2]-o.b[0])/16}%">`).join('')}</div></div><button class="a-lado e" aria-label="Left">‹</button><button class="a-lado d" aria-label="Right">›</button>`,()=>mapa('acha'),conta(q,'🦄'));
+const mundo=$('.a-mundo'),cena=$('.a-cena'),imgs=[...el.querySelectorAll('.a-uni')];
+xs.forEach((o,k)=>o.e=imgs[k]);
+const lados=()=>{const m=mundo.scrollWidth-mundo.clientWidth;$('.a-lado.e').classList.toggle('on',m>4&&mundo.scrollLeft>8);$('.a-lado.d').classList.toggle('on',m>4&&mundo.scrollLeft<m-8)};
+aoMudar(()=>{const c=$('.a-mundo');if(!c)return;const W=c.clientWidth,H=c.clientHeight,deitado=innerWidth>innerHeight;
+const w=deitado?Math.min(W,H*16/9):Math.max(W,H*16/9);cena.style.width=Math.floor(w)+'px';lados()});
+mundo.onscroll=lados;
+$('.a-lado.e').onclick=()=>mundo.scrollBy({left:-mundo.clientWidth*.7,behavior:'smooth'});
+$('.a-lado.d').onclick=()=>mundo.scrollBy({left:mundo.clientWidth*.7,behavior:'smooth'});
+let k=0,erros=0,fim=false;
+const poe=(o,cls,t)=>{const m=marca(o.b[4]/16,o.b[5]/9,Math.max(6,(o.b[2]-o.b[0])/16+1.5),cls);cena.appendChild(m);if(t)setTimeout(()=>m.remove(),t);return m};
+const aj=ajuda(id,()=>{const o=rnd(xs.filter(o=>o.ok&&!o.f));if(!o)return;
+mundo.scrollTo({left:o.b[4]/1600*cena.clientWidth-mundo.clientWidth/2,behavior:'smooth'});poe(o,'a-luz',3600)});
+cena.onclick=async e=>{if(fim)return;
+const r=cena.getBoundingClientRect(),s=1600/r.width,x=(e.clientX-r.left)*s,y=(e.clientY-r.top)*s,tol=22*s;
+/* o toque vale para a Uni mais perto do dedo */
+const o=xs.filter(o=>!o.f&&x>o.b[0]-tol&&x<o.b[2]+tol&&y>o.b[1]-tol&&y<o.b[3]+tol).sort((a,b)=>Math.hypot(x-a.b[4],y-a.b[5])-Math.hypot(x-b.b[4],y-b.b[5]))[0];
+if(!o){const m=marca(x/16,y/9,4,'a-toque');cena.appendChild(m);setTimeout(()=>m.remove(),500);return}
+if(!o.ok){erros++;U.chime(false);o.e.classList.add('nao');setTimeout(()=>o.e.classList.remove('nao'),500);U.say("That's not me! Look again!");return}
+o.f=true;k++;U.chime(true);poe(o,'a-achou');o.e.classList.add('viu');el.querySelectorAll('.a-conta i')[k-1].classList.add('ok');aj.arma();
+if(k<q){U.say(k===1?"One! You found me!":cap(N[k-1])+'!');return}
+fim=true;await U.say(cap(N[k-1])+"! You found them all!");if(id!==vivo)return;venceu('acha',n,notaPorErros(erros+aj.usos()*2))};
+$('.a-fundo').onload=()=>{mundo.scrollLeft=(mundo.scrollWidth-mundo.clientWidth)/2;lados()};
+U.say((FALA_CENA[nome]||'')+" Can you find me?");
+}
+const DIF_ORD=['ferias','espaco','praia','mar','disco','brinquedos','cidade','neve','doces','lua','parque','jardim'];
+function erros7(n,id){
+comClasse('j-dif');
+const nome=DIF_ORD[(n-1)%12],L=DIFS[nome],q=n<=4?3:n<=8?4:n<=12?5:n<=18?6:7;
+/* a lista vem da diferença mais visível para a mais discreta */
+const ord=[...L.keys()],fila=n<=12?[...shuffle(ord.slice(0,q+2)),...ord.slice(q+2)]:shuffle(ord);
+const bate=(a,b)=>a[1]<b[1]+b[3]&&b[1]<a[1]+a[3]&&a[2]<b[2]+b[4]&&b[2]<a[2]+a[4];
+const usa=[];for(const i of fila){if(usa.length>=q)break;if(!usa.some(j=>bate(L[i],L[j])))usa.push(i)}
+const xs=usa.map(i=>({b:L[i]})),fundo=`<img src="jg/dif/${nome}.webp" alt="" draggable="false">`;
+tela(`Level ${n}`,`<div class="d-par"><div class="d-q">${fundo}</div><div class="d-q">${fundo}${xs.map(o=>`<img class="d-p" src="jg/dif/${nome}${o.b[0]}.webp" alt="" draggable="false" style="left:${o.b[1]/9.6}%;top:${o.b[2]/7.2}%;width:${o.b[3]/9.6}%">`).join('')}</div></div>`,()=>mapa('erros'),conta(q,'⭐'));
+const qs=[...el.querySelectorAll('.d-q')];
+aoMudar(()=>{const c=$('.j-body');if(!c||!qs[0].isConnected)return;const W=c.clientWidth-20,H=c.clientHeight-20,d=innerWidth>innerHeight;
+const w=d?Math.min((W-10)/2,H*4/3):Math.min(W,(H-10)/2*4/3);qs.forEach(x=>x.style.width=Math.floor(w)+'px')});
+let k=0,erros=0,fim=false,fala=0;
+const poe=(o,cls,t)=>qs.forEach(c=>{const b=o.b,m=marca((b[1]+b[3]/2)/9.6,(b[2]+b[4]/2)/7.2,Math.max(9,Math.max(b[3],b[4])/9.6+2),cls);c.appendChild(m);if(t)setTimeout(()=>m.remove(),t)});
+const aj=ajuda(id,()=>{const o=rnd(xs.filter(o=>!o.f));o&&poe(o,'a-luz',3600)});
+qs.forEach(c=>c.onclick=async e=>{if(fim)return;
+const r=c.getBoundingClientRect(),s=960/r.width,x=(e.clientX-r.left)*s,y=(e.clientY-r.top)*s,tol=20*s,perto=o=>Math.hypot(x-o.b[1]-o.b[3]/2,y-o.b[2]-o.b[4]/2);
+const o=xs.filter(o=>!o.f&&x>o.b[1]-tol&&x<o.b[1]+o.b[3]+tol&&y>o.b[2]-tol&&y<o.b[2]+o.b[4]+tol).sort((a,b)=>perto(a)-perto(b))[0];
+if(!o){if(xs.some(o=>o.f&&perto(o)<Math.max(o.b[3],o.b[4])/2+tol))return;
+erros++;const m=marca(x/9.6,y/7.2,7,'a-toque');c.appendChild(m);setTimeout(()=>m.remove(),500);if(Date.now()-fala>5000){fala=Date.now();U.say("Look again!")}return}
+o.f=true;k++;U.chime(true);poe(o,'a-achou');el.querySelectorAll('.a-conta i')[k-1].classList.add('ok');aj.arma();fala=Date.now();
+if(k<q){U.say(k===1?"One! You found one!":cap(N[k-1])+'!');return}
+fim=true;await U.say(cap(N[k-1])+"! You found them all!");if(id!==vivo)return;venceu('erros',n,notaPorErros(Math.floor(erros/3)+aj.usos()*2))});
+U.say("Find the differences!");
+}
+const FASE={aventura:(n,id)=>[bolhas,pares,cesta][(n-1)%3](n,id),doces,comilao,logica,quebra,acha,erros:erros7};
 window.Jogos={
 lista:JOGOS,estrelas,
 total:g=>Object.values(prog()[g]||{}).length,
