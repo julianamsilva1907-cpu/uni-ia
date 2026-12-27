@@ -44,3 +44,6 @@
 #s-clipes summary{font-weight:700;min-height:40px;display:flex;align-items:center;cursor:pointer}
 #s-clista{max-height:300px;overflow-y:auto}
 .cl-linha img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+#clipes .cl-todas{background:linear-gradient(135deg,#ff5fa8,#7657ff);width:100%;aspect-ratio:16/9;height:auto;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:20px}
+.cl-todas i{position:relative;right:auto;bottom:auto;width:64px;height:64px;background:#fff;box-shadow:0 0 0 6px #fff5}
+.cl-todas i:after{left:25px;top:18px;border-width:14px;border-left:22px solid #ff4f9a;border-right:0}

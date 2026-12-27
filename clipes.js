@@ -3,9 +3,10 @@
 (()=>{
 /* [id do vídeo, nome] - cada lista vai do mais ouvido para o menos ouvido */
 const L={
-disney:['👑','Disney',[['cSWSMf6F6VQ','Something That I Want'],['L0MK7qz13bU','Let It Go'],['oIfXG_kscH4','De nada'],['0Jj9WOKSf74','Só Vai'],['Bn1OgpWpeaA','Um Sonho Eu Tenho'],['v8O44HJG4XA','A Vida é Boa no Mar'],['LwX5_UpejvU','Quer Brincar na Neve?'],['DwuJeGYlYyw','Steal the Show'],['Xry6B0I3pT8','Zoo'],['DQQRjFzB8gY','Nobody Like U'],['RTWhvp_OD6s','Where You Are'],['3OM7oi79hd4','Hawaiian Roller Coaster Ride'],['s0p293H4Zg0','Voltar'],['TeQ_TTyLGMs','Do You Want to Build a Snowman?'],['r4KTqce-9Z0',"You're Welcome"],['kRXmAIHYQR4','When Will My Life Begin?'],['c6rP-YP4c5I','Try Everything'],['IyO-vdsgq1s','Fixer Upper']]],
-filmes:['🎤','Movies',[['rZvw2CEH750','Break Free (Sing)'],['yebNIHKAC4A','Golden (KPop Demon Hunters)'],['AqzEHzZQ6-c','Could Have Been Me (Sing 2)'],['2fLvEeycMAE','Shake It Off (Sing)'],['vz6jyIW3AOU',"I'm Still Standing (Sing)"],['7Z6G9g5s3bA','Sky Full of Stars (Sing 2)'],['svV7JOCOh4c','Set It All Free (Sing)'],['ru0K8uYEZWw',"Can't Stop the Feeling (Trolls)"],['2vHB9MEp4nU','Y.M.C.A. (Minions)'],['tE-9qiT4_BY','Banana (Minions)'],['hNVoO6doPuk','Eu Quero Festa (Rio)']]],
-pop:['💃','Pop',[['FiXCxfWWwPo','Dance Monkey'],['-RP19fnff_c','Single Ladies (Chipettes)'],['09R8_2nJtjg','Sugar'],['CevxZvSJLk8','Roar'],['MkElfR_NPBI','Black Magic'],['XorCG9p_nP4','Shake It Off (Disney style)'],['fcnDmrtj6Sk','Dai Dai'],['S3IQwuYX_ls','What Makes You Beautiful'],['ekr2nIex040','APT.'],['nfWlot6h_JM','Shake It Off'],['u2ah9tWTkmk','Ordinary'],['QGJuMBdaqIw','Firework'],['y7L9kfTzU2k','Like a Girl'],['okmfBtNEdPI','Confident (ballet)'],['zSR_dKGbtLQ','Barbie Girl'],['pRpeEdMmmQ0','Waka Waka'],['ZbZSe6N_BXs','Happy']]]
+disney:['👑','Disney',[['cSWSMf6F6VQ','Something That I Want'],['L0MK7qz13bU','Let It Go'],['oIfXG_kscH4','De nada'],['0Jj9WOKSf74','Só Vai'],['Bn1OgpWpeaA','Um Sonho Eu Tenho'],['v8O44HJG4XA','A Vida é Boa no Mar'],['LwX5_UpejvU','Quer Brincar na Neve?'],['DwuJeGYlYyw','Steal the Show'],['Xry6B0I3pT8','Zoo'],['DQQRjFzB8gY','Nobody Like U'],['RTWhvp_OD6s','Where You Are'],['3OM7oi79hd4','Hawaiian Roller Coaster Ride'],['s0p293H4Zg0','Voltar'],['TeQ_TTyLGMs','Do You Want to Build a Snowman?'],['r4KTqce-9Z0',"You're Welcome"],['kRXmAIHYQR4','When Will My Life Begin?'],['c6rP-YP4c5I','Try Everything'],['IyO-vdsgq1s','Fixer Upper'],["cPAbx5kgCJo", "How Far I'll Go"],["ILRs2r6lcHY", "I See the Light"],["ZrX1XKtShSI", "For the First Time in Forever"],["sRITrFmTT3s", "Vejo Enfim a Luz Brilhar"],["kQDw88hEr2c", "Love Is an Open Door"],["fDPtgieRK2M", "Sua Mãe Sabe Mais"],["bvWRMAU6V-c", "We Don't Talk About Bruno"],["zi5Z6rNU9Hw", "I've Got a Dream"],["gIOyB9ZXn8s", "Into the Unknown"],["nrZxwPwmgrw", "Show Yourself"],["3TkIR4U4seA", "Livre Estou"],["nVW9QOIeqQg", "Some Things Never Change"],["9tcaM06eGrY", "In Summer"],["0JTjU_Y8dno", "When We're Together"],["NbCNDSRdPtw", "We Know the Way"],["93lrosBEW-Q", "Shiny"],["4SUpJide3RI", "Beyond"],["GsdxoL89Qsc", "Can I Get a Chee Hoo?"],["KNg04Ew6Rh4", "What Could Be Better Than This?"],["mUVUmG9vOFw", "Saber Quem Sou"],["tQwVKr8rCYw", "Surface Pressure"],["bBeZSuHI4Qc", "What Else Can I Do?"],["Yp5nPGWWMh4", "The Family Madrigal"],["kf7Dss2gCe0", "Part of Your World"],["1QOOiOflJ1I", "Under the Sea"],["eitDnP0_83k", "A Whole New World"],["-8Q_OpCE-4k", "Touch the Sky"],["aCofb-qQxKc", "This Wish"],["ThMwHKfzz1I", "Almost There"],["yg8116aeD7E", "Un Poco Loco"],["kaOIxll4LCA", "Hakuna Matata"]]],
+filmes:['🎤','Movies',[['rZvw2CEH750','Break Free (Sing)'],['yebNIHKAC4A','Golden (KPop Demon Hunters)'],['AqzEHzZQ6-c','Could Have Been Me (Sing 2)'],['2fLvEeycMAE','Shake It Off (Sing)'],['vz6jyIW3AOU',"I'm Still Standing (Sing)"],['7Z6G9g5s3bA','Sky Full of Stars (Sing 2)'],['svV7JOCOh4c','Set It All Free (Sing)'],['ru0K8uYEZWw',"Can't Stop the Feeling (Trolls)"],['2vHB9MEp4nU','Y.M.C.A. (Minions)'],['tE-9qiT4_BY','Banana (Minions)'],['hNVoO6doPuk','Eu Quero Festa (Rio)'],["983bBbJx0Mk", "Soda Pop (KPop Demon Hunters)"],["Qz7-Pa3QFQI", "What It Sounds Like (KPop Demon Hunters)"],["tzFadK-XJ8g", "How It's Done (KPop Demon Hunters)"],["IFuFm0m2wj0", "Get Back Up Again (Trolls)"],["Z5cYi1q24JU", "Hair Up (Trolls)"],["la0-5QFLr14", "True Colors (Trolls)"],["oFhACMgf6Qc", "Let's Go Crazy (Sing 2)"],["LoKe4zypU-o", "I Say a Little Prayer (Sing 2)"]]],
+kids:['🕺','Kids',[["FiXCxfWWwPo", "Dance Monkey"],["y7L9kfTzU2k", "Like a Girl"],["yYPNrg-s-NI", "Old Town Road"],["btouk-6irm4", "Golden"],["8OXf3ufjOsM", "Havana"],["ohqYQG-TIas", "Uptown Funk"],["VT9r2W1urbU", "APT."],["HzcTN4YyHZs", "Can't Stop the Feeling"],["b-gvV1U_smM", "Levitating"],["Rsl3YzLSPp8", "Blinding Lights"],["gdCm1geGszM", "Dynamite"],["i9kZZJzSNeo", "Flowers"],["zuXcUXWVxt8", "Sunflower"],["kktER7kuvDc", "Roar"],["iiiuFwh_MDM", "Shake It Off"],["_DrpMHSRSZg", "Happier"],["mzfhWFhPofI", "Butter"],["DP3UkmBZnbg", "Shivers"],["BHXGZCz2JqA", "Anything You Can Do"],["dLQez3qFBHY", "Perfect for Me"]]],
+pop:['💃','Pop',[['-RP19fnff_c','Single Ladies (Chipettes)'],['09R8_2nJtjg','Sugar'],['CevxZvSJLk8','Roar'],['QGJuMBdaqIw','Firework'],["0KSOMA3QBU0", "Dark Horse"],["k0BWlvnBmIE", "Wide Awake"],["uuwfgXD8qV8", "Part of Me"],["XjwZAa2EjKA", "Unconditionally"],['MkElfR_NPBI','Black Magic'],['XorCG9p_nP4','Shake It Off (Disney style)'],['fcnDmrtj6Sk','Dai Dai'],['S3IQwuYX_ls','What Makes You Beautiful'],['ekr2nIex040','APT.'],['nfWlot6h_JM','Shake It Off'],['u2ah9tWTkmk','Ordinary'],['okmfBtNEdPI','Confident (ballet)'],['zSR_dKGbtLQ','Barbie Girl'],['pRpeEdMmmQ0','Waka Waka'],['ZbZSe6N_BXs','Happy'],["Um7pMggPnug", "Chained to the Rhythm"],["aEb5gNsmGJ8", "Never Really Over"],["vZA5heWazIQ", "Smile"],["ojpTpT5i-PI", "Electric"],["pkCyfBibIbI", "Better When I'm Dancin'"],["VuNIsY6JdUw", "You Belong With Me"],["cOQDsmEqVt8", "Wings"],["fWNaR-rxAic", "Call Me Maybe"]]]
 };
 /* as que mais tocaram em casa abrem a lista */
 const TOP=['FiXCxfWWwPo','-RP19fnff_c','09R8_2nJtjg','CevxZvSJLk8','MkElfR_NPBI','XorCG9p_nP4','rZvw2CEH750','cSWSMf6F6VQ','fcnDmrtj6Sk','L0MK7qz13bU','S3IQwuYX_ls','oIfXG_kscH4'];
@@ -16,8 +17,14 @@ const nome=id=>(todos().find(x=>x[0]===id)||[,''])[1];
 const vale=ids=>{const c=D(),t=new Set(todos().map(x=>x[0]));return [...new Set(ids)].filter(i=>t.has(i)&&!c.off.includes(i))};
 const lista=aba=>{const c=D();
 if(aba==='top')return vale([...c.fav,...c.add.map(x=>x[0]),...TOP]);
-return vale(L[aba][2].map(x=>x[0]))};
-let el=null,aba='top',fila=[],cur='',yt=null,rel=null,erros=0,contou=false,vez=0;
+const l=L[aba][2].map(x=>x[0]);return vale([...c.fav.filter(i=>l.includes(i)),...l])};
+/* a sequência começa no clipe tocado, segue a ordem da tela e traz um com coração a cada três */
+const sequencia=ini=>{const l=lista(aba),f=D().fav,gira=x=>{const k=x.indexOf(ini);return k<0?x:[...x.slice(k+1),...x.slice(0,k)]};
+const am=l.filter(i=>f.includes(i)),am2=gira(am),ou=gira(l.filter(i=>!f.includes(i))),s=[ini];
+if(am.includes(ini))am2.push(ini);let a=0,o=0;
+while(o<ou.length||a<am2.length){for(let k=0;k<2&&o<ou.length;k++)s.push(ou[o++]);if(am2.length)s.push(am2[a++%am2.length])}
+while(s.length>1&&s[s.length-1]===ini)s.pop();return s};
+let el=null,aba='top',fila=[],pos=0,cur='',yt=null,rel=null,erros=0,contou=false,vez=0;
 const $=s=>el.querySelector(s);
 const capa=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 function caixa(){if(!el){el=document.createElement('div');el.id='clipes';document.body.appendChild(el)}return el}
@@ -27,11 +34,13 @@ function menu(){
 para();window.Voz&&Voz.parar();caixa().className='on';
 const abas=[['top','⭐','Favorites'],...Object.entries(L).map(([k,v])=>[k,v[0],v[1]])],c=D();
 el.innerHTML=`<div class="cl-topo"><button class="cl-volta" aria-label="Back">←</button>${abas.map(([k,e,n])=>`<button class="cl-aba${k===aba?' on':''}" data-aba="${k}"><em>${e}</em><b>${n}</b></button>`).join('')}</div>
-<div class="cl-grade">${lista(aba).map(i=>`<button class="cl-capa" data-id="${i}"><img src="${capa(i)}" alt="" loading="lazy"><i></i>${c.fav.includes(i)?'<u>❤️</u>':''}</button>`).join('')||'<p class="cl-vazio">🎵</p>'}</div>`;
-el.querySelectorAll('.cl-capa').forEach(b=>b.setAttribute('aria-label',nome(b.dataset.id)));
+<div class="cl-grade">${lista(aba).length?`<button class="cl-capa cl-todas" aria-label="Play all"><i></i><b>Play all</b></button>`:''}${lista(aba).map(i=>`<button class="cl-capa" data-id="${i}"><img src="${capa(i)}" alt="" loading="lazy"><i></i>${c.fav.includes(i)?'<u>❤️</u>':''}</button>`).join('')||'<p class="cl-vazio">🎵</p>'}</div>`;
+el.querySelectorAll('.cl-capa[data-id]').forEach(b=>b.setAttribute('aria-label',nome(b.dataset.id)));
 $('.cl-volta').onclick=()=>{fechar();U.go('play')};
 el.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{aba=b.dataset.aba;menu()});
-el.querySelectorAll('.cl-capa').forEach(b=>b.onclick=()=>{fila=lista(aba);abrir(b.dataset.id)});
+const toca=i=>{fila=sequencia(i);pos=0;abrir(i)};
+el.querySelectorAll('.cl-capa[data-id]').forEach(b=>b.onclick=()=>toca(b.dataset.id));
+if($('.cl-todas'))$('.cl-todas').onclick=()=>toca(lista(aba)[0]);
 }
 /* o tocador oficial do YouTube só é carregado quando ela abre um clipe */
 let api=null;
@@ -49,7 +58,7 @@ el.innerHTML=`<div class="cl-tela"><span class="cl-espera">🎵</span></div>
 $('.cl-volta').onclick=menu;
 $('[data-b=ant]').onclick=()=>anda(-1);$('[data-b=prox]').onclick=()=>anda(1);
 $('[data-b=play]').onclick=()=>{if(!yt||!yt.getPlayerState)return;yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
-$('[data-b=fav]').onclick=()=>{const f=D().fav,k=f.indexOf(cur);if(k<0)f.unshift(cur);else f.splice(k,1);U.save();botoes();if(k<0)U.chime(true)};
+$('[data-b=fav]').onclick=()=>{const f=D().fav,k=f.indexOf(cur);if(k<0)f.unshift(cur);else f.splice(k,1);U.save();fila=sequencia(cur);pos=0;$('.cl-mais').dataset.c='';botoes();if(k<0)U.chime(true)};
 botoes();
 if(!navigator.onLine)return semRede();
 try{await carrega()}catch(e){if(eu===vez)semRede();return}
@@ -75,7 +84,7 @@ if(d>5&&d-t<.7&&yt.getPlayerState()===1)anda(1);
 }
 function anda(p){
 if(!fila.length)return menu();
-const k=fila.indexOf(cur);cur=fila[(k+p+fila.length)%fila.length];contou=false;botoes();
+pos=(pos+p+fila.length)%fila.length;cur=fila[pos];contou=false;botoes();
 if(yt&&yt.loadVideoById)yt.loadVideoById(cur);
 }
 let mostrado='';
@@ -85,10 +94,10 @@ const poe=(b,e)=>{if(b.dataset.e!==e){b.dataset.e=e;b.textContent=e}};
 poe($('[data-b=fav]'),D().fav.includes(cur)?'❤️':'🤍');
 let st=-1;try{st=yt?yt.getPlayerState():-1}catch(e){}
 poe($('[data-b=play]'),st===2?'▶️':'⏸️');
-const m=$('.cl-mais');if(m.dataset.c===cur)return;m.dataset.c=cur;
-const k=fila.indexOf(cur),prox=Array.from({length:Math.min(6,fila.length-1)},(_,i)=>fila[(k+1+i)%fila.length]);
-m.innerHTML=prox.map(i=>`<button class="cl-capa" data-id="${i}"><img src="${capa(i)}" alt=""></button>`).join('');
-m.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.id;contou=false;botoes();yt&&yt.loadVideoById&&yt.loadVideoById(cur)});
+const m=$('.cl-mais');if(m.dataset.c===pos+cur)return;m.dataset.c=pos+cur;
+const prox=Array.from({length:Math.min(6,fila.length-1)},(_,i)=>(pos+1+i)%fila.length);
+m.innerHTML=prox.map(i=>`<button class="cl-capa" data-p="${i}"><img src="${capa(fila[i])}" alt="">${D().fav.includes(fila[i])?'<u>❤️</u>':''}</button>`).join('');
+m.querySelectorAll('button').forEach(b=>b.onclick=()=>{pos=+b.dataset.p;cur=fila[pos];contou=false;botoes();yt&&yt.loadVideoById&&yt.loadVideoById(cur)});
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&yt&&yt.pauseVideo)yt.pauseVideo()});
 
