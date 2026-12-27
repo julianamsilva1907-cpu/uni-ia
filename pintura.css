@@ -48,3 +48,14 @@
 #app .ps.grande .ac,#app .ps.grande .tl,#app .ps.grande .sub{display:none}
 #app .ps.grande .ps-x{display:block;grid-area:x;align-self:center}
 }
+
+/* 12 temas: figura grande e nome pequeno, em linhas iguais */
+#pick .pk-tabs{position:static;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#pick .pk-tab{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:16px;font-size:12px;line-height:1.1;white-space:nowrap;overflow:hidden}
+#pick .pk-tab b{font-size:28px;line-height:1.1;font-weight:400}
+/* carimbos: caixinha que rola sozinha, para as cores continuarem à vista */
+#app .ps .sub .formas{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-height:176px;overflow-y:auto;padding:3px;scrollbar-width:thin}
+#app .ps .sub .formas .sh{height:40px;font-size:22px}
+#app .ps .sub .sh svg{width:28px;height:28px}
+#app .ps .sub .sh svg path{fill:var(--c);fill-rule:evenodd;stroke:#2b2150;stroke-width:3;paint-order:stroke}
+@media (orientation:portrait){#app .ps .sub .formas{display:flex;flex:none;max-height:none;overflow:visible;padding:0}#app .ps .sub .formas .sh{height:46px}}
