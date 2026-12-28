@@ -499,11 +499,14 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=v=>Math.max(0,Math.min(100,v));
-const KEY='uniia-v1';
+/* ?teste=1: versão de teste, com tudo aberto e guardada à parte. O progresso de verdade não é tocado. */
+const TESTE=window.TESTE=/[?&]teste=1/.test(location.search);
+const KEY=TESTE?'uniia-teste':'uniia-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const DEF={kid:'',pet:'Uni',stars:0,hunger:70,fun:70,clean:70,energy:70,love:80,study:75,vol:2,danced:{},hat:null,glasses:null,top:null,extra:null,rate:0.85,sound:true,subs:true,seen:{},words:{},log:{},goal:10,art:[],lockPaint:false};
 let S=Object.assign({},DEF,load()||{});
+if(TESTE&&!S.kid)try{S.kid=(JSON.parse(localStorage.getItem('uniia-v1'))||{}).kid||''}catch(e){}
 const t=s=>s.replace(/\{kid\}/g,S.kid||'friend').replace(/\{pet\}/g,S.pet||'Uni');
 let voice=null;
 const hasTTS='speechSynthesis' in window;
@@ -709,7 +712,7 @@ touch(f.n);const k='eat-'+f.n; if(!S.seen[k]){S.seen[k]=1;addStar(1)}
 panel.querySelectorAll('button').forEach(x=>x.disabled=false);
 };
 /* ===== camarim ===== */
-const POS={"v0":[[49,219,341,418]],"v1":[[78,218,293,419]],"v2":[[49,217,341,418]],"v3":[[49,217,341,420]],"v4":[[51,218,337,419]],"v5":[[48,220,336,417]],"h0":[[0,-60,431,352]],"h1":[[0,-60,431,352]],"h2":[[0,-60,431,352]],"h3":[[0,-60,431,352]],"h4":[[0,-60,431,352]],"h5":[[0,-60,431,352]],"g0":[[116,145,207,95]],"g1":[[112,138,206,97]],"g2":[[64,73,255,167]],"g3":[[109,73,237,250]],"g4":[[134,152,176,73]],"g5":[[118,141,202,103]],"a0":[[8,156,420,368]],"a1":[[8,156,420,367]],"a2":[[176,284,86,82]],"a3":[[176,284,86,95]],"a4":[[321,275,62,163]],"a5":[[51,386,82,93]],"s0":[[96,486,222,152]],"s1":[[94,486,224,155]],"s2":[[89,486,229,152]],"s3":[[93,486,225,153]],"s4":[[96,486,222,153]],"s5":[[92,486,226,155]],"t0":[[22,297,344,165]],"t1":[[76,294,288,151]],"t2":[[102,291,228,151]],"t3":[[82,261,274,167]],"t4":[[97,296,240,137]],"q0":[[94,368,242,175]],"q1":[[48,376,334,205]],"q2":[[104,376,210,238]],"q3":[[113,378,190,212]],"q4":[[115,379,193,168]],"q5":[[111,384,199,156]],"j0":[[75,295,285,320]],"j1":[[72,289,288,348]],"j2":[[99,306,228,249]],"j3":[[105,292,210,314]],"z0":[[132,141,184,97]],"v6":[[60,274,306,295]],"t5":[[33,236,379,299]],"j4":[[81,295,277,317]],"q6":[[85,366,250,234]],"v7":[[41,293,331,227]],"v8":[[73,298,281,301]],"v9":[[73,274,293,274]],"v10":[[68,296,332,289]],"v11":[[46,292,327,299]],"v12":[[43,281,351,304]],"h6":[[0,-60,431,352]],"h7":[[0,-60,431,352]],"z1":[[92,134,229,104]],"h8":[[0,-60,431,352]],"g6":[[128,153,189,82]],"h9":[[0,-60,431,352]],"h10":[[0,-60,431,352]],"h11":[[0,-60,431,352]],"h12":[[0,-60,431,352]],"h13":[[0,-60,431,352]],"e1":[[130,131,184,94]],"l1":[[183,225,81,37]],"b1":[[123,206,202,43]],"e2":[[130,131,184,94]],"l2":[[186,225,78,37]],"b2":[[123,206,202,43]],"e3":[[130,131,184,94]],"l3":[[189,225,75,37]],"b3":[[123,206,202,43]],"e4":[[130,131,184,94]],"l4":[[184,225,76,37]],"e5":[[130,131,184,94]],"l5":[[185,224,80,38]],"e6":[[130,131,184,94]],"l6":[[185,225,78,37]],"k1":[[133,200,183,42]],"k2":[[127,199,182,58]],"k3":[[130,199,187,60]],"k4":[[126,199,189,59]],"k5":[[125,199,202,60]],"c2":[[169,299,98,58]],"c1":[[162,293,114,46]],"c0":[[165,295,107,70]],"p2":[[300,337,55,74]],"p1":[[304,342,54,67]],"p0":[[293,339,64,71]],"w2":[[47,343,91,142]],"w1":[[29,391,94,112]],"w0":[[43,352,100,176]],"s7":[[94,486,224,153]],"s6":[[98,486,220,152]],"s8":[[97,486,221,152]],"c3":[[165,296,107,70]],"c4":[[167,295,103,71]],"p3":[[307,343,53,68]],"c5":[[169,296,99,70]],"p4":[[303,341,55,68]],"p5":[[299,338,55,68]],"w3":[[46,346,92,158]],"w4":[[36,344,97,152]],"w5":[[36,341,108,167]],"s9":[[99,486,219,151]],"s11":[[94,486,224,152]],"s10":[[97,486,221,152]],"h14":[[0,-60,431,352]],"h15":[[0,-60,431,352]],"h16":[[0,-60,431,352]],"h17":[[0,-60,431,352]],"h18":[[0,-60,431,352]],"h19":[[0,-60,431,352]],"t8":[[95,295,249,162]],"t10":[[108,287,221,150]],"t11":[[105,294,224,144]],"t6":[[71,292,275,175]],"t9":[[75,281,272,153]],"t7":[[94,278,234,162]],"q7":[[69,374,283,158]],"t12":[[65,270,282,186]],"q8":[[74,374,274,172]],"q9":[[117,377,191,154]],"q11":[[116,378,189,157]],"t13":[[58,270,289,199]],"q12":[[110,380,200,152]],"q10":[[68,374,284,173]],"s12":[[97,486,226,155]],"v13":[[53,278,294,324]],"q13":[[85,374,257,158]],"s14":[[91,486,232,152]],"q14":[[110,381,203,147]],"s16":[[92,486,231,152]],"s13":[[99,486,224,153]],"s18":[[96,486,227,153]],"s15":[[97,486,226,156]],"s17":[[96,486,227,153]],"s19":[[93,486,230,153]],"n0":[[138,371,152,44]],"n1":[[138,370,152,46]],"n2":[[138,369,152,49]],"s20":[[92,486,231,153]],"s21":[[93,486,230,153]],"s22":[[91,486,232,153]],"t14":[[90,275,255,194]],"q15":[[107,362,210,227]],"t0i":[[22,297,344,125]],"t1i":[[76,294,288,118]],"t2i":[[102,291,228,117]],"t3i":[[82,261,274,147]],"t4i":[[97,296,240,112]],"t5i":[[33,293,379,180]],"t6i":[[71,292,275,116]],"t7i":[[94,278,234,130]],"t8i":[[95,295,249,113]],"t9i":[[75,281,272,127]],"t10i":[[108,287,221,121]],"t11i":[[105,294,224,114]],"t13i":[[58,270,289,144]],"t14i":[[90,275,255,134]]};
+const POS={"t15":[[76,294,288,151]],"t15i":[[76,294,288,118]],"t16":[[76,294,288,151]],"t16i":[[76,294,288,118]],"t17":[[22,297,344,165]],"t17i":[[22,297,344,125]],"t18":[[102,291,228,151]],"t18i":[[102,291,228,117]],"t19":[[108,287,221,150]],"t19i":[[108,287,221,121]],"q16":[[69,374,283,158]],"q17":[[85,374,257,158]],"q18":[[111,384,199,156]],"q19":[[117,377,191,154]],"v14":[[48,220,336,417]],"v15":[[68,296,332,289]],"h20":[[0,-60,431,352]],"w6":[[51,386,82,93]],"s23":[[91,486,232,152]],"s24":[[93,486,225,153]],"g7":[[128,153,189,82]],"c6":[[176,284,86,82]],"v16":[[112,304,196,236]],"v17":[[112,304,196,236]],"n3":[[138,354,152,79]],"n4":[[138,354,152,79]],"n5":[[61,392,300,150]],"v0":[[49,219,341,418]],"v1":[[78,218,293,419]],"v2":[[49,217,341,418]],"v3":[[49,217,341,420]],"v4":[[51,218,337,419]],"v5":[[48,220,336,417]],"h0":[[0,-60,431,352]],"h1":[[0,-60,431,352]],"h2":[[0,-60,431,352]],"h3":[[0,-60,431,352]],"h4":[[0,-60,431,352]],"h5":[[0,-60,431,352]],"g0":[[116,145,207,95]],"g1":[[112,138,206,97]],"g2":[[64,73,255,167]],"g3":[[109,73,237,250]],"g4":[[134,152,176,73]],"g5":[[118,141,202,103]],"a0":[[8,156,420,368]],"a1":[[8,156,420,367]],"a2":[[176,284,86,82]],"a3":[[176,284,86,95]],"a4":[[321,275,62,163]],"a5":[[51,386,82,93]],"s0":[[96,486,222,152]],"s1":[[94,486,224,155]],"s2":[[89,486,229,152]],"s3":[[93,486,225,153]],"s4":[[96,486,222,153]],"s5":[[92,486,226,155]],"t0":[[22,297,344,165]],"t1":[[76,294,288,151]],"t2":[[102,291,228,151]],"t3":[[82,261,274,167]],"t4":[[97,296,240,137]],"q0":[[94,368,242,175]],"q1":[[48,376,334,205]],"q2":[[104,376,210,238]],"q3":[[113,378,190,212]],"q4":[[115,379,193,168]],"q5":[[111,384,199,156]],"j0":[[75,295,285,320]],"j1":[[72,289,288,348]],"j2":[[99,306,228,249]],"j3":[[105,292,210,314]],"z0":[[132,141,184,97]],"v6":[[60,274,306,295]],"t5":[[33,236,379,299]],"j4":[[81,295,277,317]],"q6":[[85,366,250,234]],"v7":[[41,293,331,227]],"v8":[[73,298,281,301]],"v9":[[73,274,293,274]],"v10":[[68,296,332,289]],"v11":[[46,292,327,299]],"v12":[[43,281,351,304]],"h6":[[0,-60,431,352]],"h7":[[0,-60,431,352]],"z1":[[92,134,229,104]],"h8":[[0,-60,431,352]],"g6":[[128,153,189,82]],"h9":[[0,-60,431,352]],"h10":[[0,-60,431,352]],"h11":[[0,-60,431,352]],"h12":[[0,-60,431,352]],"h13":[[0,-60,431,352]],"e1":[[130,131,184,94]],"l1":[[183,225,81,37]],"b1":[[123,206,202,43]],"e2":[[130,131,184,94]],"l2":[[186,225,78,37]],"b2":[[123,206,202,43]],"e3":[[130,131,184,94]],"l3":[[189,225,75,37]],"b3":[[123,206,202,43]],"e4":[[130,131,184,94]],"l4":[[184,225,76,37]],"e5":[[130,131,184,94]],"l5":[[185,224,80,38]],"e6":[[130,131,184,94]],"l6":[[185,225,78,37]],"k1":[[133,200,183,42]],"k2":[[127,199,182,58]],"k3":[[130,199,187,60]],"k4":[[126,199,189,59]],"k5":[[125,199,202,60]],"c2":[[169,299,98,58]],"c1":[[162,293,114,46]],"c0":[[165,295,107,70]],"p2":[[300,337,55,74]],"p1":[[304,342,54,67]],"p0":[[293,339,64,71]],"w2":[[47,343,91,142]],"w1":[[29,391,94,112]],"w0":[[43,352,100,176]],"s7":[[94,486,224,153]],"s6":[[98,486,220,152]],"s8":[[97,486,221,152]],"c3":[[165,296,107,70]],"c4":[[167,295,103,71]],"p3":[[307,343,53,68]],"c5":[[169,296,99,70]],"p4":[[303,341,55,68]],"p5":[[299,338,55,68]],"w3":[[46,346,92,158]],"w4":[[36,344,97,152]],"w5":[[36,341,108,167]],"s9":[[99,486,219,151]],"s11":[[94,486,224,152]],"s10":[[97,486,221,152]],"h14":[[0,-60,431,352]],"h15":[[0,-60,431,352]],"h16":[[0,-60,431,352]],"h17":[[0,-60,431,352]],"h18":[[0,-60,431,352]],"h19":[[0,-60,431,352]],"t8":[[95,295,249,162]],"t10":[[108,287,221,150]],"t11":[[105,294,224,144]],"t6":[[71,292,275,175]],"t9":[[75,281,272,153]],"t7":[[94,278,234,162]],"q7":[[69,374,283,158]],"t12":[[65,270,282,186]],"q8":[[74,374,274,172]],"q9":[[117,377,191,154]],"q11":[[116,378,189,157]],"t13":[[58,270,289,199]],"q12":[[110,380,200,152]],"q10":[[68,374,284,173]],"s12":[[97,486,226,155]],"v13":[[53,278,294,324]],"q13":[[85,374,257,158]],"s14":[[91,486,232,152]],"q14":[[110,381,203,147]],"s16":[[92,486,231,152]],"s13":[[99,486,224,153]],"s18":[[96,486,227,153]],"s15":[[97,486,226,156]],"s17":[[96,486,227,153]],"s19":[[93,486,230,153]],"n0":[[138,371,152,44]],"n1":[[138,370,152,46]],"n2":[[138,369,152,49]],"s20":[[92,486,231,153]],"s21":[[93,486,230,153]],"s22":[[91,486,232,153]],"t14":[[90,275,255,194]],"q15":[[107,362,210,227]],"t0i":[[22,297,344,125]],"t1i":[[76,294,288,118]],"t2i":[[102,291,228,117]],"t3i":[[82,261,274,147]],"t4i":[[97,296,240,112]],"t5i":[[33,293,379,180]],"t6i":[[71,292,275,116]],"t7i":[[94,278,234,130]],"t8i":[[95,295,249,113]],"t9i":[[75,281,272,127]],"t10i":[[108,287,221,121]],"t11i":[[105,294,224,114]],"t13i":[[58,270,289,144]],"t14i":[[90,275,255,134]]};
 const ids=(p,n)=>Array.from({length:n},(_,i)=>p+i);
 const NOME={v0:'A pink princess dress',v1:'A yellow flower dress',v2:'A blue snow dress',v3:'A rainbow dress',v4:'A starry night dress',v5:'A red polka dot dress',
 h0:'A golden crown',h1:'A pink tiara',h2:'Flowers in my hair',h3:'A big pink bow',h4:'A party hat',h5:'A sun hat',
@@ -726,42 +729,47 @@ h14:'A strawberry headband',c0:'A strawberry necklace',p0:'A red bracelet',w0:'A
 t6:'A strawberry blouse',t7:'A butterfly blouse',t8:'A sunflower T-shirt',t9:'A snowflake sweater',t10:'A golden star T-shirt',t11:'A mermaid top',t12:'A black leather jacket',t13:'A rainbow sweater',
 q7:'A red polka dot skirt',q8:'A purple ruffle skirt',q9:'Yellow daisy shorts',q10:'An ice princess skirt',q11:'Sparkly pink shorts',q12:'Seashell shorts',q13:'A pink plaid skirt',q14:'White rainbow shorts',
 s12:'Red daisy sandals',s13:'Butterfly boots',s14:'Orange sneakers',s15:'Silver snow boots',s16:'Pink star sneakers',s17:'Seashell sandals',s18:'Shiny black shoes',s19:'Rainbow rain boots',v13:'A storybook queen dress',
+t15:'A white blouse',t16:'A red blouse',t17:'A white T-shirt with a red heart',t18:'A black and white striped T-shirt',t19:'A black T-shirt with a silver star',
+q16:'A black polka dot skirt',q17:'A black and white plaid skirt',q18:'Black shorts',q19:'Beach shorts',v14:'A black polka dot dress',v15:'A white dress with black hearts',v16:'A daisy swimsuit',v17:'A striped swimsuit',
+h20:'A black polka dot bow',w6:'A black heart bag',s23:'Black and white sneakers',s24:'White shoes',g7:'Black sunglasses',c6:'A black pearl necklace',n3:'A butterfly belt',n4:'A daisy belt',n5:'A swim ring',
 t14:'A white chef jacket',q15:'Black and white chef pants',s20:'Pink flip-flops',s21:'Blue flip-flops',s22:'Yellow flip-flops',n0:'A pink heart belt',n1:'A golden star belt',n2:'A rainbow belt',
 b1:'Pink blush',b2:'Peach blush',b3:'Rose blush',e1:'Rose eye shadow',e2:'Golden eye shadow',e3:'Purple eye shadow',e4:'Brown eye shadow',e5:'Blue eye shadow',e6:'Rainbow eye shadow',
 l1:'Rose lipstick',l2:'Coral lipstick',l3:'Berry lipstick',l4:'Red lipstick',l5:'Candy pink lipstick',l6:'Sparkly lipstick',k1:'A star sticker',k2:'A heart sticker',k3:'Sparkles',k4:'A butterfly on my face',k5:'Flowers on my face'};
+/* peça sem o nome gravado: ela elogia em vez de falar com a voz do aparelho */
+const falaNome=(id,resto='')=>!window.Voz||Voz.partes(NOME[id]+'!','')?NOME[id]+'!'+(resto?' '+resto:''):resto||'So pretty!';
 /* prêmios do Learn: cada nível concluído libera peças novas */
 const nivelDe=id=>+(Object.keys(window.PREMIOS||{}).find(n=>PREMIOS[n].includes(id))||0);
 /* prêmios do Write: os acessórios dos presentes abrem com as fases do computador da Uni */
 const doWrite=id=>!!window.Teclado&&!Teclado.liberada(id);
 const livre=id=>!!window.Teclado&&Teclado.ja(id)||!doWrite(id)&&(!nivelDe(id)||!window.Aprender||Aprender.nivelFeito(nivelDe(id)));
-const CAT={vest:['👗','Dresses',ids('v',14)],top:['👚','Tops',ids('t',15)],baixo:['👖','Bottoms',[...ids('q',16),'j3',...ids('n',3)]],pj:['🌙','Pajamas',[...ids('j',3),'j4','z0','z1']],cab:['👑','Head',ids('h',20)],ocu:['🕶️','Glasses',['g0','g1','g2','g3','g5','g6']],sap:['👠','Shoes',ids('s',23)],
-joia:['📿','Jewelry',[...ids('c',6),'a2','a3',...ids('p',6)]],bol:['👜','Bags',[...ids('w',6),'a5']],
+const CAT={vest:['👗','Dresses',ids('v',18)],top:['👚','Tops',ids('t',20)],baixo:['👖','Bottoms',[...ids('q',20),'j3',...ids('n',6)]],pj:['🌙','Pajamas',[...ids('j',3),'j4','z0','z1']],cab:['👑','Head',ids('h',21)],ocu:['🕶️','Glasses',['g0','g1','g2','g3','g5','g6','g7']],sap:['👠','Shoes',ids('s',25)],
+joia:['📿','Jewelry',[...ids('c',7),'a2','a3',...ids('p',6)]],bol:['👜','Bags',[...ids('w',7),'a5']],
 ace:['✨','Magic',['a0','a1','a4']],mk:['💄','Makeup',['l1','l2','l3','l4','l5','l6','e1','e2','e3','e4','e5','e6','b1','b2','b3','k1','k2','k3','k4','k5']]};
 /* peças que combinam entre si: com uma roupa vestida, as que combinam ganham o brilho ✨ */
-const TEMA=['v6 v5 v10 h11 s3 a5 h14 c0 p0 w0 s6 t6 q7 s12 n0 s20','v3 v11 t5 j4 q3 h15 c1 p1 w1 s7 t13 q14 s19 n2 s21','v7 a1 t1 q5 s1 k4 h16 c2 p2 w2 s8 t7 q8 s13','v1 v9 t3 h5 s5 h17 c3 p3 w3 s9 t8 q9 s14 s22','v2 v4 j1 q0 h13 a2 h18 c4 p4 w4 s10 t9 q10 s15','v8 v12 h0 h9 a3 s4 g1 h19 c5 p5 w5 s11 t10 q11 s16 v13 n1','q6 t11 q12 s17 a2','t12 q13 s18 g6','h12 t14 q15 s2'].map(x=>x.split(' '));
+const TEMA=['v6 v5 v10 h11 s3 a5 h14 c0 p0 w0 s6 t6 q7 s12 n0 s20 t15 t16 t17','v3 v11 t5 j4 q3 h15 c1 p1 w1 s7 t13 q14 s19 n2 s21','v7 a1 t1 q5 s1 k4 h16 c2 p2 w2 s8 t7 q8 s13','v1 v9 t3 h5 s5 h17 c3 p3 w3 s9 t8 q9 s14 s22','v2 v4 j1 q0 h13 a2 h18 c4 p4 w4 s10 t9 q10 s15','v8 v12 h0 h9 a3 s4 g1 h19 c5 p5 w5 s11 t10 q11 s16 v13 n1','q6 t11 q12 s17 a2','t12 q13 s18 g6','h12 t14 q15 s2','v14 v15 t15 t18 t19 q16 q17 q18 h20 c6 w6 s23 s18 s24 g7','v16 v17 q19 t11 h5 s20 s21 s22 s17 g6 n5','v7 t7 q8 h16 n3','v1 q9 h2 n4'].map(x=>x.split(' '));
 const daRoupa=()=>['vest','top','baixo'].map(k=>S.w[k]).filter(Boolean);
 const combina=id=>!'vtjq'.includes(id[0])&&TEMA.some(t=>t.includes(id)&&daRoupa().some(r=>t.includes(r)));
 const slot=id=>({v:'vest',j:'vest',t:'top',q:'baixo',z:'ocu',h:'cab',g:'ocu',s:'sap',b:'blush',e:'sombra',l:'batom',k:'adesivo',c:'colar',p:'pulso',w:'bolsa',n:'cinto'})[id[0]]||['asa','asa','colar','colar','mao','bolsa'][+id[1]];
 const pc=(v,t)=>(v/t*100).toFixed(2)+'%';
 /* com sapato, o vestido entra sem as perninhas desenhadas nele, senão elas cobrem o sapato */
-const SEMPE=['v0','v1','v2','v3','v4','v5','j1'];
+const SEMPE=['v0','v1','v2','v3','v4','v5','v14','j1'];
 /* blusa com saia, short ou calça entra por dentro do cós: usa o recorte sem a barra (final "i"); a jaqueta aberta fica por fora */
 const PORFORA=['t12'];
 /* altura do cós de cada parte de baixo, para o cinto cair no lugar */
-const COS={q2:30,q4:30,q5:6,q14:8,q9:4,q3:4,q11:6,q12:6};
+const COS={q2:30,q4:30,q5:6,q14:8,q9:4,q3:4,q11:6,q12:6,q18:6,q19:4};
 const dentro=()=>S.w.top&&S.w.baixo&&!PORFORA.includes(S.w.top);
 function pecas(id){
 if(id[0]==='t'&&dentro())id+='i';
-const n=S.w.sap&&SEMPE.includes(id)?'n':'',desce=id[0]==='n'?COS[S.w.baixo]||0:0;
+const n=S.w.sap&&SEMPE.includes(id)?'n':'',desce=id[0]==='n'&&id!=='n5'?COS[S.w.baixo]||0:0;
 return POS[id].map(([x,y,w,h],i)=>`<img alt="" src="uni/roupa/${id}${POS[id].length>1?'ed'[i]:''}${n}.webp" style="left:${pc(x,431)};top:${pc(y+desce,650)};width:${pc(w,431)};height:${pc(h,650)}">`).join('');
 }
 if(!S.w)S.w={};
 const roupa=document.createElement('div');roupa.id='roupa';pet.after(roupa);
 function drawOutfit(){
-const w=S.w,p=k=>w[k]?pecas(w[k]):'';
+const w=S.w,p=k=>w[k]&&!(k==='cinto'&&w[k]==='n5')?pecas(w[k]):'';
 roupa.innerHTML=p('asa')+`<img class="base${w.cab?' semcab':''}" alt="" src="uni/roupa/${w.sap?'base_s':'base'}.webp">`+p('cab')+
 ['blush','sombra','batom','adesivo'].map(p).join('')+
-p('sap')+(dentro()?p('top')+p('baixo')+p('cinto'):p('baixo')+(w.top?p('cinto')+p('top'):p('top')+p('vest')+p('cinto')))+p('colar')+p('pulso')+p('bolsa')+p('mao')+p('ocu');
+p('sap')+(dentro()?p('top')+p('baixo')+p('cinto'):p('baixo')+(w.top?p('cinto')+p('top'):p('top')+p('vest')+p('cinto')))+(w.cinto==='n5'?pecas('n5'):'')+p('colar')+p('pulso')+p('bolsa')+p('mao')+p('ocu');
 }
 let wearCat='vest',antes=[];
 const guarda=()=>{antes.push(JSON.stringify(S.w));if(antes.length>40)antes.shift()};
@@ -792,17 +800,17 @@ S.w[k]=id;
 if(k==='vest'){delete S.w.top;delete S.w.baixo}else if(k==='top'||k==='baixo')delete S.w.vest;
 mudou();anim('wiggle',800);chime&&chime();
 const key='wear-'+id;if(!S.seen[key]){S.seen[key]=1;addStar(1)}
-bump({fun:4});const t=TEMA.find(t=>t.includes(id));
-if(t&&daRoupa().some(r=>t.includes(r))&&Object.values(S.w).filter(x=>t.includes(x)).length===3){addStar(1);say(NOME[id]+'! Everything matches! So pretty!');return}
-say(NOME[id]+'! '+rnd(['So pretty!','I love it!','Look at me!','Beautiful!']));
+bump({fun:4});const t=TEMA.find(t=>t.includes(id)&&daRoupa().some(r=>t.includes(r))&&Object.values(S.w).filter(x=>t.includes(x)).length===3);
+if(t&&Object.values(S.w).filter(x=>t.includes(x)).length===3){addStar(1);say(falaNome(id,'Everything matches! So pretty!'));return}
+say(falaNome(id,rnd(['So pretty!','I love it!','Look at me!','Beautiful!'])));
 };
-window.Camarim={nome:id=>NOME[id],mini:miniatura,vestir(l){guarda();l.forEach(id=>{const k=slot(id);S.w[k]=id;if(k==='vest'){delete S.w.top;delete S.w.baixo}else if(k==='top'||k==='baixo')delete S.w.vest});save();drawOutfit()}};
+window.Camarim={nome:id=>NOME[id],fala:id=>falaNome(id),mini:miniatura,vestir(l){guarda();l.forEach(id=>{const k=slot(id);S.w[k]=id;if(k==='vest'){delete S.w.top;delete S.w.baixo}else if(k==='top'||k==='baixo')delete S.w.vest});save();drawOutfit()}};
 A.desfazer=()=>{if(!antes.length)return;S.w=JSON.parse(antes.pop());mudou();say("Okay, let's go back!")};
 A.tirar=()=>{guarda();S.w={};mudou();say("All clean and simple!")};
 A.surprise=()=>{
 guarda();const um=c=>rnd(CAT[c][2].filter(x=>livre(x)&&x[0]!=='n'));S.w={};
 [...(Math.random()<.5?[um('vest')]:[um('top'),um('baixo')]),um('cab'),um('sap'),um('ace'),um('joia'),um('bol'),rnd(['b1','b2','b3']),rnd(ids('l',7).slice(1))].forEach(id=>S.w[slot(id)]=id);
-if(Math.random()<.4)S.w.ocu=um('ocu');if(Math.random()<.35)S.w.cinto=rnd(ids('n',3));
+if(Math.random()<.4)S.w.ocu=um('ocu');if(Math.random()<.35)S.w.cinto=rnd(ids('n',5).filter(livre));
 if(Math.random()<.5){const t=rnd(TEMA.filter(t=>t.some(i=>'vtj'.includes(i[0])&&livre(i)))).filter(livre),r=rnd(t.filter(i=>'vtj'.includes(i[0])));delete S.w.vest;delete S.w.ocu;if(r[0]!=='t'){delete S.w.top;delete S.w.baixo}else S.w.baixo=t.find(i=>i[0]==='q')||S.w.baixo||um('baixo');
 [r,...['h','c','p','w','s'].map(l=>t.filter(i=>i[0]===l).pop())].forEach(i=>i&&(S.w[slot(i)]=i))}
 mudou();anim('jump',1800);say("Wow! So fancy! I love my new look!");
@@ -838,11 +846,26 @@ else{draw();panel.querySelector('.target').disabled=true;bump(a.st);await say(`$
 };
 };
 A.backd=()=>go('daily');
+/* na cama ela fica com a roupa que está usando: manga, blusa, barra da calça e máscara de dormir por cima do desenho */
+const CAMA={"t19":[351,145,206,159],"p_j0":[168,276,123,79],"j0":[351,145,243,159],"p_j1":[168,276,123,79],"j1":[351,145,243,159],"j2":[351,145,206,159],"p_j3":[168,276,123,79],"j3":[351,145,206,159],"p_j4":[168,276,123,79],"j4":[351,145,243,159],"p_q2":[168,276,123,79],"p_q3":[168,276,123,79],"p_q15":[168,276,123,79],"v16":[351,145,206,159],"v17":[351,145,206,159],"t14":[351,145,243,159],"t15":[351,145,206,159],"t16":[351,145,206,159],"t17":[351,145,206,159],"t18":[351,145,206,159],"z0":[550,135,138,117],"z1":[561,141,126,107],"t13":[351,145,243,159],"t0":[351,145,206,159],"t1":[351,145,206,159],"t2":[351,145,206,159],"t3":[351,145,243,159],"t4":[351,145,206,159],"t5":[351,145,206,159],"t6":[351,145,206,159],"t7":[351,145,206,159],"t8":[351,145,206,159],"t9":[351,145,243,159],"t10":[351,145,206,159],"t11":[351,145,206,159],"t12":[351,145,243,159],"v15":[351,145,206,159],"v0":[351,145,206,159],"v1":[351,145,206,159],"v2":[351,145,206,159],"v3":[351,145,206,159],"v4":[351,145,206,159],"v5":[351,145,206,159],"v6":[351,145,206,159],"v7":[351,145,206,159],"v8":[351,145,206,159],"v9":[351,145,243,159],"v10":[351,145,206,159],"v11":[351,145,206,159],"v12":[351,145,206,159],"v13":[351,145,206,159],"v14":[351,145,206,159]};
+const foto=src=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=x;i.src=src});
+let camaUrl='';
+async function arrumaCama(){
+const w=S.w,l=['p_'+(w.baixo||w.vest),w.vest||w.top,w.ocu].filter(k=>k&&CAMA[k]);let url='';
+if(l.length)try{
+const [b,...r]=await Promise.all([foto('uni/cama.webp'),...l.map(k=>foto(`uni/cama/${k}.webp`))]),c=document.createElement('canvas');c.width=b.width;c.height=b.height;
+const x=c.getContext('2d');x.drawImage(b,0,0);l.forEach((k,i)=>x.drawImage(r[i],CAMA[k][0],CAMA[k][1]));
+url=URL.createObjectURL(await new Promise(r=>c.toBlob(r,'image/webp',.92)));
+}catch(e){url=''}
+const st=$('#stage').style;if(url)st.setProperty('--cama',`url("${url}")`);else st.removeProperty('--cama');
+if(camaUrl)URL.revokeObjectURL(camaUrl);camaUrl=url;
+}
 /* de dia ela só descansa; à noite ela dorme */
 const eNoite=()=>{const h=new Date().getHours();return h>=19||h<6};
 async function sleep(modo){
 const id=++flow;sleeping=true;
 const noite=modo==='night'||(modo!=='rest'&&eNoite());
+await Promise.race([arrumaCama(),wait(700)]);if(id!==flow){sleeping=false;return}
 document.body.classList.remove('cozinha','papelzao');$('#app').classList.remove('painting');panel.className='panel';
 $('#stage').classList.toggle('rest',!noite);$('#stage').classList.add('night');pet.dataset.m='sleep';$('#win').textContent=noite?'🌙':'☀️';
 panel.innerHTML=`<div class="card center"><div class="big">${noite?'🌙':'😌'}</div><p class="hint">Shhh... ${S.pet} is ${noite?'sleeping':'resting'}.</p><button class="btn" data-a="wake">${noite?'Wake up':'All rested'}</button></div>`;
@@ -1148,7 +1171,7 @@ ${window.Aprender&&proxima?`<p>Nível <b>${proxima.n} de ${Aprender.niveis.lengt
 ${feitas.map(c=>`<div class="urow"><span style="flex:1">${c.cheia}</span><span>${au[c.id]}x ${quando((S.auD||{})[c.id])}</span></div>`).join('')}
 <p class="small">“x” é quantas vezes ela fez a história. As falas são gravadas e elogiadas; o app não corrige pronúncia.</p></div>
 <div class="box"><h3>🧩 Jogos</h3>${jogos.map(j=>`<div class="urow"><span style="width:150px">${j.e} ${j.n}</span><div class="tr"><i style="width:${pct(j.t,j.m)}%"></i></div><span>nível ${j.t}/${j.m}</span></div>`).join('')}</div>
-${window.Teclado?(r=>`<div class="box"><h3>⌨️ Write: letras e escrita</h3><div class="urow"><span style="flex:1">Letras que já descobriu</span><b>${r.letras}/26</b></div><div class="urow"><span style="flex:1">Níveis de achar a letra</span><b>${r.ach}/${r.nAch}</b></div><div class="urow"><span style="flex:1">Níveis de copiar palavras</span><b>${r.cop}/${r.nCop}</b></div><div class="urow"><span style="flex:1">Páginas escritas por ela</span><b>${r.pag}</b></div></div>`)(Teclado.resumo()):''}
+${window.Teclado?(r=>`<div class="box"><h3>⌨️ Write: letras e escrita</h3><div class="urow"><span style="flex:1">Letras que já descobriu</span><b>${r.letras}/26</b></div><div class="urow"><span style="flex:1">Níveis de achar a letra</span><b>${r.ach}/${r.nAch}</b></div><div class="urow"><span style="flex:1">Níveis de copiar palavras</span><b>${r.cop}/${r.nCop}</b></div><div class="urow"><span style="flex:1">Níveis de brincar com palavras</span><b>${r.jog}/${r.nJog}</b></div><div class="urow"><span style="flex:1">Páginas escritas por ela</span><b>${r.pag}</b></div></div>`)(Teclado.resumo()):''}
 <div class="box"><h3>Minutos por dia (últimos 14)</h3>
 <div class="dbars" style="margin-bottom:26px">${days.map(d=>`<div class="${d.sec>=goal*60?'met':''}" style="height:${Math.max(2,Math.min(100,d.sec/(goal*60)*100))}%" title="${dkey(d.n)}: ${Math.floor(d.sec/60)} min"><span>${'DSTQQSS'[new Date(d.n*864e5).getUTCDay()]}</span></div>`).join('')}</div>
 <p class="small">Verde = meta de ${goal} min atingida.</p></div>
@@ -1560,5 +1583,6 @@ window.U={hoje:()=>L(),quero:f=>{R.eat.quero=f},conta,words:()=>WORDS,save:()=>s
 <script src="uni-video.js"></script>
 <script src="guia.js"></script>
 <script src="celular.js"></script>
+<script src="teste.js"></script>
 </body>
 </html>

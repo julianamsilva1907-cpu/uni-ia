@@ -1,4 +1,4 @@
-/* Learn, níveis 5 a 20. Cada nível tem 3 histórias e muda o que ela aprende e o jeito de falar.
+/* Learn, níveis 5 a 26. Cada nível tem 3 histórias e muda o que ela aprende e o jeito de falar.
    Passos: toque (pontos que brilham), acha (tocar na imagem), conta (contar tocando), opcoes (escolher a resposta certa),
    fala (repetir com a Uni), responde (ela responde sozinha), escolhe (ela decide e pede),
    livre (resposta aberta), monta (tocar os desenhos na ordem da frase), qual (qual imagem é; a primeira é a certa), cena (troca a imagem), ordem (o que vem primeiro), diz (a Uni conta).
@@ -12,7 +12,9 @@ const NIVEIS=[
 {e:'💛',n:'Feelings',pt:'Sentimentos: como ele se sente e o que quer'},{e:'💬',n:"Let's talk",pt:'Conversa: pedir, escolher e agradecer'},{e:'📚',n:'Big stories',pt:'Histórias com começo e fim, contadas por ela'},
 {e:'👨‍👩‍👧',n:'Family',pt:'Família: mãe, pai, avó e dizer que ama'},{e:'🌦️',n:'Weather',pt:'O tempo: sol, chuva e neve'},{e:'↔️',n:'Opposites',pt:'Opostos: grande e pequeno, alto e baixo, rápido e devagar'},
 {e:'🚜',n:'The farm',pt:'A fazenda: o que cada bicho faz e tem'},{e:'🚌',n:"Let's go",pt:'Passeio: aonde vai e o que consegue fazer'},{e:'⏰',n:'My day',pt:'Meu dia: frases com três ações em ordem'},
-{e:'🚒',n:'Jobs',pt:'Profissões: quem é e quem ajuda'},{e:'🤝',n:'Good friends',pt:'Amizade: explicar o porquê, dividir e pedir desculpas'},{e:'🍕',n:'Big conversations',pt:'Conversas maiores: pedir, perguntar e responder'},{e:'👑',n:'My storybook',pt:'O livro dela: histórias no passado, contadas por ela'}
+{e:'🚒',n:'Jobs',pt:'Profissões: quem é e quem ajuda'},{e:'🤝',n:'Good friends',pt:'Amizade: explicar o porquê, dividir e pedir desculpas'},{e:'🍕',n:'Big conversations',pt:'Conversas maiores: pedir, perguntar e responder'},{e:'👑',n:'My storybook',pt:'O livro dela: histórias no passado, contadas por ela'},
+{e:'🖐️',n:'My body',pt:'Meu corpo: mostrar, dizer o nome e mexer'},{e:'👗',n:'My clothes',pt:'Minhas roupas: dizer o que está vestindo'},{e:'🏖️',n:'Where am I?',pt:'Onde estou: praia, neve, festa e jardim'},
+{e:'😋',n:'Yummy food',pt:'Comidas: quente, fria, doce e as cores'},{e:'💪',n:'I can!',pt:'O que eu sei fazer: pular, dançar, bater palmas'},{e:'💖',n:'What I like',pt:'Do que eu gosto: responder sim e não'}
 ];
 const CORES=[['🔴','red'],['🔵','blue'],['🟢','green']];
 const SENTE=[['😢','sad'],['😋','hungry'],['😴','tired']];
@@ -286,7 +288,83 @@ const H=[
 ['cena','alone'],['fala','The elephant was sad because he was alone.','🐘 the elephant was sad|❓ because|😢 he was alone'],
 ['cena','party'],['fala','Then, his friends came with a big cake!','👫 his friends came|🎂 with a big cake'],
 ['responde','How was the elephant at the end?','He was very happy!','🐘 he was|🥳 very happy'],
-['livre','Now you are the storyteller! Tell me a story!','What a beautiful story! You are amazing!','📖 my story']]}
+['livre','Now you are the storyteller! Tell me a story!','What a beautiful story! You are amazing!','📖 my story']]},
+/* 21. meu corpo: mostrar, nomear e mexer */
+{id:'bodyface',n:21,eq:'🦄',curta:'My face',cheia:'Open your eyes!',p:[
+['toque',[[53,73],'Nose!','👃','nose'],[[73,31],'Ears!','👂','ears']],
+['acha','Find the eyes!',[52,63],'👀'],['acha','Find the mouth!',[52,81],'👄'],
+['opcoes','What is this?',[['👃','nose'],['👂','ears'],['🦶','foot']],0,'Nose!'],
+['fala','Open your eyes!','👐 open|👀 your eyes'],['fala','Open your mouth!','👐 open|👄 your mouth']]},
+{id:'bodyarms',n:21,eq:'🦄',curta:'My arms and legs',cheia:'Open your arms!',p:[
+['toque',[[72,41],'Hand!','🖐️','hand'],[[38,81],'Foot!','🦶','foot']],
+['acha','Find the arm!',[64,43,36,43],'💪'],['acha','Find the leg!',[61,72,42,75],'🦵'],
+['fala','Open your arms!','👐 open|💪 your arms'],['cena','bodyleg'],['fala','Stand on one leg!','🧍 stand|🦵 on one leg'],
+['qual','Open your arms!',['bodyarms','bodyleg','ugarden']]]},
+{id:'bodyup',n:21,eq:'🦄',curta:'Move with me',cheia:'Put your arms up!',p:[
+['fala','Put your arms up!','⬆️ put|💪 your arms up'],['cena','ugarden'],['fala','Sit down!','🪑 sit|⬇️ down'],['cena','cclap'],['fala','Clap your hands!','👏 clap|🖐️ your hands'],
+['qual','Put your arms up!',['bodyup','ugarden','cclap']],['qual','Sit down!',['ugarden','bodyup','bodyleg']],
+['responde','Do you want to play?','Yes, please!','👍 yes|💖 please']]},
+/* 22. minhas roupas */
+{id:'wdress',n:22,eq:'🦄',curta:'I wear a dress.',cheia:'I wear a dress.',p:[
+['toque',[[50,68],'Dress!','👗','dress'],[[50,20],'Hat!','👒','hat']],['acha','Find the shoes!',[50,91],'👠'],
+['fala','I wear a dress.','👉 I wear|👗 a dress'],['fala','I wear a hat.','👉 I wear|👒 a hat'],
+['responde','What is this?',"It's a hat!","👉 it's|👒 a hat"]]},
+{id:'wglasses',n:22,eq:'🦄',curta:'I wear glasses.',cheia:'I wear pants.',p:[
+['toque',[[50,33],'Glasses!','👓','glasses'],[[48,77],'Pants!','👖','pants']],['acha','Find the shirt!',[50,57],'👕'],
+['fala','I wear glasses.','👉 I wear|👓 glasses'],['fala','I wear pants.','👉 I wear|👖 pants'],
+['qual','I wear glasses.',['wglasses','wdress','wjacket']]]},
+{id:'wjacket',n:22,eq:'🦄',curta:'I wear a jacket.',cheia:'I wear a jacket.',p:[
+['acha','Find the jacket!',[50,60],'🧥'],['fala','I wear a jacket.','👉 I wear|🧥 a jacket'],
+['escolhe','What do you want to wear?',[['👗','dress','I wear a dress.','👉 I wear|👗 a dress'],['👖','pants','I wear pants.','👉 I wear|👖 pants'],['👠','shoes','I wear shoes.','👉 I wear|👠 shoes']],'So pretty!'],
+['livre','What do you want to wear?','Wow! I love it!','👗 I wear']]},
+/* 23. onde eu estou */
+{id:'ubeach',n:23,eq:'🏖️',curta:"I'm at the beach!",cheia:"I'm in the snow!",p:[
+['diz',"I'm at the beach!",'🦄 I am|🏖️ at the beach'],['acha','Find the hat!',[50,28],'👒'],['fala',"I'm at the beach!",'🦄 I am|🏖️ at the beach'],
+['cena','usnow'],['responde','How is the weather?',"It's snowy!","👉 it's|❄️ snowy"],['fala',"I'm in the snow!",'🦄 I am|❄️ in the snow'],
+['qual',"I'm at the beach!",['ubeach','usnow','uparty']]]},
+{id:'uparty',n:23,eq:'🎉',curta:"I'm at the party!",cheia:"I'm in the garden!",p:[
+['acha','Find the hat!',[55,24],'🎩'],['fala',"I'm at the party!",'🦄 I am|🎉 at the party'],
+['cena','ugarden'],['toque',[[16,23],'Butterfly!','🦋','butterfly'],[[88,86],'Flower!','🌸','flower']],['fala',"I'm in the garden!",'🦄 I am|🌷 in the garden'],
+['qual',"I'm in the garden!",['ugarden','uparty','usnow']]]},
+{id:'usky',n:23,eq:'🎈',curta:'Where do you want to go?',cheia:"Let's go together!",p:[
+['toque',[[50,22],'Balloon!','🎈','balloon'],[[17,51],'Rainbow!','🌈','rainbow']],['diz','In the sky!','🎈 in the sky'],
+['fala',"Let's go together!","🚀 let's go|👫 together"],['qual',"I'm in the snow!",['usnow','ubeach','ugarden']],['qual',"I'm at the party!",['uparty','usky','ubeach']],
+['livre','Where do you want to go?',"Good idea! Let's go!",'👉 I want to go']]},
+/* 24. comidas gostosas: quente, fria, doce e as cores */
+{id:'fcake',n:24,eq:'🎂',curta:'The cake is sweet.',cheia:'I want some cake, please.',p:[
+['opcoes','What is it?',[['🎂','cake'],['🍕','pizza'],['🍎','apple']],0,'Cake!'],['acha','Where is the cake?',[37,55],'🎂'],
+['fala','The cake is sweet.','🎂 the cake|🍬 is sweet'],['responde','What do you want?','I want some cake, please.','👉 I want|🎂 some cake|💖 please']]},
+{id:'fhot',im:'pizza',n:24,eq:'🍕',curta:'The pizza is hot.',cheia:'The ice cream is cold.',p:[
+['diz','The pizza is hot!','🍕 the pizza|🔥 is hot'],['fala','The pizza is hot.','🍕 the pizza|🔥 is hot'],['responde','Do you like the pizza?','It is delicious!','😋 it is delicious'],
+['cena','icecream'],['fala','The ice cream is cold.','🍦 the ice cream|❄️ is cold'],
+['qual','The pizza is hot.',['pizza','icecream','fcake']]]},
+{id:'fapple',n:24,eq:'🍎',curta:'The apple is red.',cheia:'The banana is yellow.',p:[
+['acha','Find the apple!',[50,58],'🍎'],['monta','The apple is red.','🍎 apple|🔴 red'],['fala','The apple is red.','🍎 the apple|🔴 is red'],
+['cena','banana'],['fala','The banana is yellow.','🍌 the banana|🟡 is yellow'],['cena','cow'],['fala','The milk is white.','🥛 the milk|⚪ is white'],
+['qual','The apple is red.',['fapple','banana','cow']]]},
+/* 25. o que eu sei fazer */
+{id:'cjump',n:25,eq:'🦘',curta:'I can jump!',cheia:'I can jump!',p:[
+['fala','I can jump!','💪 I can|🦘 jump'],['responde','Can you jump?','Yes, I can!','👍 yes|💪 I can'],
+['cena','cclap'],['fala','I can clap!','💪 I can|👏 clap'],['qual','I can jump!',['cjump','cclap','csleep']]]},
+{id:'cdance',n:25,eq:'💃',curta:'I can dance!',cheia:'I love to dance!',p:[
+['fala','I can dance!','💪 I can|💃 dance'],['responde','Can you dance?','Yes, I can!','👍 yes|💪 I can'],['fala','I love to dance!','💖 I love|💃 to dance'],
+['qual','I can dance!',['cdance','csleep','fapple']],['livre','What do you like to do?','Wow! I like that too!','💖 I like']]},
+{id:'csleep',n:25,eq:'😴',curta:'I can sleep.',cheia:'I sleep in my bed.',p:[
+['responde','What do you want to do?','I want to sleep.','👉 I want|😴 to sleep'],['fala','I can sleep.','💪 I can|😴 sleep'],
+['responde','Where do you sleep?','I sleep in my bed.','😴 I sleep|🛏️ in my bed'],
+['responde','Can the cat fly a plane?',"No, I can't!","👎 no|🙅 I can't"],['qual','I can sleep.',['csleep','cjump','cdance']]]},
+/* 26. do que eu gosto: sim, eu gosto / não, eu não gosto */
+{id:'lcat',n:26,eq:'🐱',curta:'I like cats.',cheia:'Yes, I do!',p:[
+['acha','Where is the cat?',[37,71],'🐱'],['fala','I like cats.','💖 I like|🐱 cats'],['responde','Do you like cats?','Yes, I do!','👍 yes|💖 I do'],
+['escolhe','Do you like cats?',[['👍','yes','Yes, I do!','👍 yes|💖 I do'],['👎','no',"No, I don't.","👎 no|🙅 I don't"]],'Thank you for telling me!']]},
+{id:'ldog',n:26,eq:'🐶',curta:'I like dogs.',cheia:'I like bunnies.',p:[
+['acha','Where is the dog?',[62,71],'🐶'],['fala','I like dogs.','💖 I like|🐶 dogs'],
+['escolhe','Do you like dogs?',[['👍','yes','Yes, I do!','👍 yes|💖 I do'],['👎','no',"No, I don't.","👎 no|🙅 I don't"]],'Thank you for telling me!'],
+['cena','lbunny'],['acha','Where is the rabbit?',[82,75],'🐰'],['fala','I like bunnies.','💖 I like|🐰 bunnies']]},
+{id:'lplay',im:'uparty',n:26,eq:'💖',curta:'What do you like?',cheia:'I like to dance.',p:[
+['escolhe','What do you like to do?',[['💃','dance','I like to dance.','💖 I like|💃 to dance'],['🦘','jump','I love to jump.','💖 I love|🦘 to jump'],['🍕','pizza','I like pizza.','💖 I like|🍕 pizza']],'I like that too!'],
+['responde','What is your favorite color?','I like pink!','💖 I like|🌸 pink'],['cena','bodyarms'],['fala','I love to play with you!','💖 I love|🎲 to play|👫 with you'],
+['livre','Tell me about your favorite animal!','I love that animal too!','💖 my favorite animal']]}
 ];
 /* perguntas soltas: só aparecem na lição surpresa, de vez em quando */
 const SOLTAS=[
@@ -298,5 +376,6 @@ const SOLTAS=[
 window.HISTORIAS={NIVEIS,H,SOLTAS};
 /* roupas e acessórios que cada nível concluído libera no Dress up */
 window.PREMIOS={1:['v6','h6'],2:['t5','h7'],3:['j4','z1'],4:['q6','h8'],5:['v7','g6'],6:['v8','h9'],7:['v9','h10'],8:['v10','h11'],9:['v11','h12'],10:['v12','h13'],
-11:['t6','q7'],12:['s12','w4'],13:['t9','q10'],14:['s15','h19'],15:['t11','q12'],16:['s17','c5'],17:['t10','q11'],18:['s16','p5'],19:['s10','w5'],20:['v13','s11']};
+11:['t6','q7'],12:['s12','w4'],13:['t9','q10'],14:['s15','h19'],15:['t11','q12'],16:['s17','c5'],17:['t10','q11'],18:['s16','p5'],19:['s10','w5'],20:['v13','s11'],
+21:['t15','n3'],22:['t16','n4'],23:['v16','g7'],24:['v14','h20'],25:['q16','t18'],26:['v15','c6']};
 })();

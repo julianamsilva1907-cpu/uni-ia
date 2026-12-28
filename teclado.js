@@ -46,14 +46,40 @@ const COPIA=[
 {e:'🍎',p:[['🔴🍎','RED APPLE'],['🔵🐟','BLUE FISH'],['🌸👗','PINK DRESS'],['🦁','BIG LION'],['😊🐶','HAPPY DOG'],['🟡🦆','YELLOW DUCK']],par:1,abre:'Now, two words!'},
 {e:'💬',p:[['😊','I AM HAPPY'],['💖👩','I LOVE MY MOM'],['💃','I LIKE TO DANCE'],['☀️🥵','THE SUN IS HOT'],['🛏️🌸','MY BED IS PINK']],frase:1,abre:'Now, a big sentence!'},
 {e:'👸',p:[['👸🐶','THE PRINCESS HAS A DOG'],['🐶😄','THE DOG IS FUNNY'],['👸🎲🐶','THEY PLAY A GAME'],['🎂','THEY EAT CAKE'],['🌟','THE END']],ordem:1,frase:1,abre:"Let's write a story!"}];
+/* níveis de brincar com palavras: 4 rodadas curtas com as imagens, as frases e as palavras do Learn.
+   m: corre (a Uni corre a cada letra), abre (cada letra descobre um pedaço da imagem), escolhe (tocar na palavra certa), troca (muda uma letra), frase (completar a palavra que falta na frase) */
+const JOGO=[
+{e:'🏁',m:'corre',p:[['🐱','CAT','cat'],['🐶','DOG','dog'],['🐷','PIG','pig'],['🐮','COW','cow']]},
+{e:'🖼️',m:'abre',p:[['🐸','FROG','frog'],['🦆','DUCK','duck'],['🎩','HAT','hat'],['🚙','CAR','car']]},
+{e:'👆',m:'escolhe',p:[['🐱','CAT','cat','DOG','CAKE'],['🎂','CAKE','fcake','HAT','MILK'],['🐶','DOG','dog','CAR','FISH'],['🐸','FROG','frog','BED','PIZZA']]},
+{e:'🔄',m:'troca',p:[['🎩','HAT','🐱','CAT'],['🦇','BAT','🎩','HAT'],['🐀','RAT','🦇','BAT'],['🐱','CAT','🐀','RAT']]},
+{e:'💬',m:'frase',p:[['🎩','HAT','hat','The dog has a red hat.','🐶 dog|🔴 red'],['🚙','CAR','car','The bear has a blue car.','🐻 bear|🔵 blue'],['📖','BOOK','bear','The bear is reading a book.','🐻 bear|👀 reading'],['🪁','KITE','monkey','The monkey is playing with a kite.','🐵 monkey|🤸 playing']]},
+{e:'🖐️',m:'corre',p:[['👃','NOSE','bodyface'],['🖐️','HAND','bodyarms'],['🦵','LEG','bodyleg'],['💪','ARM','bodyup']]},
+{e:'🍕',m:'abre',p:[['🍕','PIZZA','pizza'],['🎂','CAKE','fcake'],['🥛','MILK','cow'],['🍎','APPLE','fapple']]},
+{e:'👗',m:'escolhe',p:[['👗','DRESS','wdress','SHOES','HAT'],['👓','GLASSES','wglasses','BED','SOCKS'],['🧥','JACKET','wjacket','DRESS','BALL'],['👒','HAT','ubeach','PANTS','EGG']]},
+{e:'🍎',m:'frase',p:[['🔴','RED','fapple','The apple is red.','🍎 apple'],['🎂','CAKE','fcake','The cake is sweet.','👉 the|❓'],['🥛','MILK','cow','The milk is white.','⚪ white'],['🍕','PIZZA','pizza','The pizza is hot.','🔥 hot']]},
+{e:'🔁',m:'troca',p:[['🪵','LOG','🐶','DOG'],['🐘','BIG','🐷','PIG'],['🏃','RUN','☀️','SUN'],['🔴','RED','🛏️','BED']]},
+{e:'🏃',m:'corre',p:[['🦘','JUMP','cjump'],['👏','CLAP','cclap'],['💃','DANCE','cdance'],['😴','SLEEP','csleep']]},
+{e:'🎈',m:'abre',p:[['⛵','BOAT','boat'],['🎈','BALLOON','balloon'],['🌸','FLOWER','flower'],['🐵','MONKEY','monkey']]},
+{e:'😋',m:'escolhe',p:[['😴','SLEEP','csleep','SAD','RUN'],['😢','SAD','bearsad','TIRED','HUNGRY'],['😴','TIRED','cattired','HUNGRY','SAD'],['😋','HUNGRY','rabbithungry','TIRED','SAD']]},
+{e:'💪',m:'frase',p:[['🦘','JUMP','cjump','I can jump!','💪 I can'],['💃','DANCE','cdance','I can dance!','💪 I can'],['👏','CLAP','cclap','I can clap!','💪 I can'],['😴','SLEEP','csleep','I can sleep.','💪 I can']]},
+{e:'🏠',m:'troca',p:[['🏖️','SAND','🖐️','HAND'],['🏠','HOUSE','🐭','MOUSE'],['6️⃣','SIX','🪑','SIT'],['😢','SAD','👨','DAD']]},
+{e:'🏖️',m:'corre',p:[['☀️','SUN','dogsun'],['🌙','MOON','starhappy'],['⭐','STAR','starsad'],['🌈','RAINBOW','usky']]},
+{e:'🐰',m:'abre',p:[['🐰','RABBIT','rabbit'],['🐘','ELEPHANT','elephant'],['🍌','BANANA','banana'],['🥕','CARROT','rabbithungry']]},
+{e:'🔢',m:'escolhe',p:[['🦆🦆🦆','THREE','ducks3','ONE','TWO'],['🐤🐤','TWO','birds2','FOUR','THREE'],['🐰🐰🐰🐰','FOUR','rabbits4','TWO','ONE'],['🐶','ONE','dogtable','THREE','FOUR']]},
+{e:'👒',m:'frase',p:[['👒','HAT','ubeach','I wear a hat.','👉 I wear'],['👗','DRESS','uparty','I wear a dress.','👉 I wear'],['👖','PANTS','wglasses','I wear pants.','👉 I wear'],['🧥','JACKET','wjacket','I wear a jacket.','👉 I wear']]},
+{e:'🎉',m:'mista',p:[['🎂','CAKE','birthday','BED','FISH'],['🐶','DOG','ldog'],['🏠','HOUSE','🐭','MOUSE'],['🦋','BUTTERFLY','ugarden']],ms:['escolhe','corre','troca','abre']}];
+/* nas frases ela escreve só a palavra principal; o resto já vem pronto */
+const CHAVE={"I LOVE YOU":"LOVE","HELLO UNI":"UNI","I SEE A CAT":"CAT","I LIKE PIZZA":"PIZZA","GOOD NIGHT MOM":"MOM","MY DOG IS BIG":"DOG","I HAVE A CAT":"CAT","MY CAT HAS A CROWN":"CROWN","MY CAT LIKES FISH":"FISH","MY CAT IS SLEEPY":"CAT","GOOD NIGHT CAT":"NIGHT","I AM HAPPY":"HAPPY","I LOVE MY MOM":"MOM","I LIKE TO DANCE":"DANCE","THE SUN IS HOT":"SUN","MY BED IS PINK":"PINK","THE PRINCESS HAS A DOG":"DOG","THE DOG IS FUNNY":"FUNNY","THEY PLAY A GAME":"PLAY","THEY EAT CAKE":"CAKE","THE END":"END"};
+const LISTA={ach:ACHA,cop:COPIA,jog:JOGO},TITULO={ach:['🔎','Find the letter!'],cop:['✍️','Copy the word!'],jog:['🎮',"Let's play!"]};
 const soltas=()=>mistura([...new Map(COPIA.filter(n=>n.p&&!n.frase&&!n.ordem).flatMap(n=>n.p).map(x=>[x[1],x])).values()]);
 /* presentes do Write: cada um libera peças de verdade no Dress up */
-const PRES=['h15 c1','p1 w1','s7 h16','c2 p2','w2 s8','h17 c3','t7 p3','q8 w3','s13 h18','t13 s9','q14 c4','s19 p4','t12 q13 s18'].map(x=>x.split(' '));
+const PRES=['h15 c1','p1 w1','s7 h16','c2 p2','w2 s8','h17 c3','t7 p3','q8 w3','s13 h18','t13 s9','q14 c4','s19 p4','t12 q13 s18','t17 s24','q19 n5','t19 q17','v17 w6','q18 s23'].map(x=>x.split(' '));
 /* até a v29 os presentes eram estes; o que ela já abriu continua dela para sempre */
 const ANTES=['h15 c1','p1 w1','s7 h16','c2 p2','w2 s8','h17 c3','p3 w3','s9 h18','c4 p4','w4 s10','h19 c5','p5 w5','s11'].map(x=>x.split(' '));
 const FALA={'HELLO UNI':'Hello, Uni!','GOOD NIGHT MOM':'Good night, Mom!','GOOD NIGHT CAT':'Good night, cat!'};
 
-const st=()=>{const s=U.S();s.pc=s.pc||{let:{},ach:{},cop:{}};if(!s.pc.tem)s.pc.tem=ANTES.slice(0,s.pc.pecas||0).flat();return s.pc};
+const st=()=>{const s=U.S();s.pc=s.pc||{let:{},ach:{},cop:{}};s.pc.jog=s.pc.jog||{};if(!s.pc.tem)s.pc.tem=ANTES.slice(0,s.pc.pecas||0).flat();return s.pc};
 const dorme=ms=>new Promise(r=>setTimeout(r,ms));
 function mistura(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const base=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
@@ -128,23 +154,24 @@ tecla(k,e.repeat);
 /* ---------- entrada: as quatro atividades ---------- */
 function inicio(panel){
 const s=st(),nl=Object.keys(s.let).length,soma=o=>Object.values(o).reduce((a,b)=>a+b,0);
-const T=[['magica','✨','Magic keys',`${nl}/26`],['acha','🔎','Find the letter',`${soma(s.ach)}/${ACHA.length*3} ⭐`],['copia','✍️','Copy the word',`${soma(s.cop)}/${COPIA.length*3} ⭐`],['pagina','📝','My page',`${paginas().length} 📄`]];
+const T=[['magica','✨','Magic keys',`${nl}/26`],['acha','🔎','Find the letter',`${soma(s.ach)}/${ACHA.length*3} ⭐`],['copia','✍️','Copy the word',`${soma(s.cop)}/${COPIA.length*3} ⭐`],['jogo','🎮','Word play',`${soma(s.jog)}/${JOGO.length*3} ⭐`],['pagina','📝','My page',`${paginas().length} 📄`]];
 panel.innerHTML=`<div class="pc-menu">${T.map(([k,e,n,x])=>`<button class="pc-card c-${k}" data-pc="${k}"><em>${e}</em><b>${n}</b><small>${x}</small></button>`).join('')}</div>`;
 if(ganhos(s)>abertos(s)){panel.insertAdjacentHTML('afterbegin','<button class="au-presente" aria-label="Open your present"><em>🎁</em><b>You got a present!</b><em>👆</em></button>');panel.querySelector('.au-presente').onclick=()=>abrePresente(()=>inicio(panel))}
 faixa(panel,s);
-panel.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>({magica,acha:()=>mapa('ach'),copia:()=>mapa('cop'),pagina})[b.dataset.pc]());
+panel.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>({magica,acha:()=>mapa('ach'),copia:()=>mapa('cop'),jogo:()=>mapa('jog'),pagina})[b.dataset.pc]());
 U.say('This is my computer! What do you want to write?');
 }
 
 /* 1 presente a cada 3 fases: a caixa abre e as peças vão para o Dress up */
 const abertos=s=>s.pecas||0;
-const ganhos=s=>Math.min(PRES.length,Math.floor((Object.keys(s.ach).length+Object.keys(s.cop).length)/3));
+const fases=s=>['ach','cop','jog'].reduce((n,k)=>n+Object.keys(s[k]).length,0);
+const ganhos=s=>Math.min(PRES.length,Math.floor(fases(s)/3));
 function abrePresente(saiu){
 const s=st(),P=PRES[abertos(s)];if(!P||ganhos(s)<=abertos(s))return;
 Aprender.caixa(P,()=>{s.pecas=abertos(s)+1;U.save();U.addStar(2)},{saiu,vestir(){fechar()}});
 }
 function faixa(panel,s){
-const g=abertos(s),n=ganhos(s),feitas=Object.keys(s.ach).length+Object.keys(s.cop).length;
+const g=abertos(s),n=ganhos(s),feitas=fases(s);
 let q=panel.querySelector('.pc-presentes');if(!q){q=document.createElement('div');q.className='pc-presentes';q.setAttribute('aria-label','Gifts');panel.appendChild(q)}
 q.innerHTML=PRES.map((P,i)=>i<g?`<button class="on" data-g="${i}" aria-label="${P.map(Camarim.nome).join(', ')}">${Camarim.mini(P[0])}</button>`:i<n?`<button class="abre" data-g="${i}" aria-label="Open the present">🎁</button>`:`<span>${i===n?`<i>${'●'.repeat(feitas%3)}${'○'.repeat(3-feitas%3)}</i>`:''}🎁</span>`).join('');
 /* presente aberto: um toque veste as peças */
@@ -183,21 +210,21 @@ U.say('Magic keys! Press any key!');
 
 /* ---------- mapa de níveis ---------- */
 function mapa(tipo){
-abre('niveis');const s=st()[tipo],N=tipo==='ach'?ACHA:COPIA,prox=N.findIndex((_,i)=>!s[i]);
-el.innerHTML=topo(`<b>${tipo==='ach'?'🔎 Find the letter':'✍️ Copy the word'}</b>`)+
+abre('niveis');const s=st()[tipo],N=LISTA[tipo],[ico,tit]=TITULO[tipo],prox=N.findIndex((_,i)=>!s[i]);
+el.innerHTML=topo(`<b>${ico} ${tipo==='jog'?'Word play':tit.slice(0,-1)}</b>`)+
 `<div class="pc-mapa">${N.map((n,i)=>{const ab=!i||s[i-1];return `<button class="${s[i]?'ok':''} ${i===prox?'vez':''}" data-n="${i}" ${ab?'':'disabled'} aria-label="Level ${i+1}"><em>${ab?n.e:'🔒'}</em><b>${i+1}</b><small>${'⭐'.repeat(s[i]||0)}</small></button>`}).join('')}</div>`;
-ligaTopo();$('.pc-tec').remove();$('.pc-ouvir').onclick=()=>U.say(tipo==='ach'?'Find the letter!':'Copy the word!');
-$$('[data-n]').forEach(b=>b.onclick=()=>(tipo==='ach'?acha:copia)(+b.dataset.n));
-U.say(tipo==='ach'?'Find the letter!':'Copy the word!');
+ligaTopo();$('.pc-tec').remove();$('.pc-ouvir').onclick=()=>U.say(tit);
+$$('[data-n]').forEach(b=>b.onclick=()=>({ach:acha,cop:copia,jog:brinca})[tipo](+b.dataset.n));
+U.say(tit);
 }
 function fim(tipo,i,erros){
-const s=st()[tipo],N=tipo==='ach'?ACHA:COPIA,e=erros<=1?3:erros<=5?2:1,antes=s[i]||0;
+const s=st()[tipo],N=LISTA[tipo],e=erros<=1?3:erros<=5?2:1,antes=s[i]||0;
 s[i]=Math.max(antes,e);U.save();U.addStar(antes?1:3);U.bump({study:35,fun:8});U.conta('escrita');
 const id=abre('fim');
 const P=st(),dar=ganhos(P)>abertos(P);
 el.innerHTML=topo()+`<div class="pc-fim"><img class="pc-uni" src="${UNI('feliz')}" alt=""><div><div class="pc-est">${'⭐'.repeat(e)}</div>${dar?'<button class="pc-pres" aria-label="Present">🎁</button>':''}<div class="pc-bts"><button class="pc-g" data-f="m" aria-label="Levels">🗺️</button><button class="pc-g" data-f="r" aria-label="Again">🔁</button>${i+1<N.length?'<button class="pc-g vai" data-f="p" aria-label="Next">▶️</button>':''}</div></div></div>`;
 ligaTopo(()=>mapa(tipo));$('.pc-tec').remove();$('.pc-ouvir').remove();
-const joga=tipo==='ach'?acha:copia;
+const joga={ach:acha,cop:copia,jog:brinca}[tipo];
 $$('[data-f]').forEach(b=>b.onclick=()=>b.dataset.f==='m'?mapa(tipo):joga(b.dataset.f==='r'?i:i+1));
 festa(['⭐','🎉','💖']);const fala=U.say('You did it! You are amazing!');
 if(dar){const bt=$('.pc-pres');let aberto=0;
@@ -273,8 +300,10 @@ const M=$$('.pc-modelo [data-p]'),K=$$('.pc-caixas [data-p]'),Q=$('.pc-copia');
 pula($('.pc-fig'));
 let p=0,meus=0,ult='';
 /* letras que já vêm prontas: ela só completa as que faltam */
-const falta=modo==='primeira'?[0]:modo==='falta'?mistura(L.map((_,i)=>i)).slice(0,Math.ceil(L.length/2)):null,dada=i=>falta&&i<L.length&&!falta.includes(i);
-K.forEach((x,i)=>{if(dada(i)){x.textContent=L[i];x.classList.add('dada')}});
+const chave=N.frase&&CHAVE[w]?w.lastIndexOf(CHAVE[w]):-1;
+const falta=chave>=0?[...CHAVE[w]].map((_,i)=>chave+i):modo==='primeira'?[0]:modo==='falta'?mistura(L.map((_,i)=>i)).slice(0,Math.ceil(L.length/2)):null,dada=i=>falta&&i<L.length&&!falta.includes(i);
+K.forEach((x,i)=>{if(dada(i)){x.textContent=L[i];x.classList.add('dada')}else if(chave>=0)x.dataset.l=L[i]});
+if(chave>=0)Q.classList.add('chave');
 const anda=()=>{while(dada(p))p++};anda();
 const marca=()=>{K.forEach((x,i)=>x.classList.toggle('vez',i===p));M.forEach((x,i)=>x.classList.toggle('vez',i===p))};marca();
 const pergunta=(r?'':abertura+' ')+(eNome?(r?'Write your name!':''):falada);
@@ -309,8 +338,59 @@ await U.say(eNome?`You wrote your name! ${U.S().kid}!`:`${falada} ${N.frase?'You
 fim('cop',nv,erros);
 }
 
+/* ---------- 3b. brincar com as palavras do Learn ---------- */
+const ABRE={corre:'Run with me!',abre:'Copy the word!',escolhe:'Choose the right one!',troca:'Find the missing letter!',frase:'Listen!'};
+async function brinca(nv){
+const N=JOGO[nv],id=abre('copia brinca');let erros=0;
+el.innerHTML=topo(`<div class="pc-bol"></div>`)+`<div class="pc-palco"><div class="pc-show"></div></div>${teclas()}`;
+ligaTopo(()=>mapa('jog'));ligaTeclas();
+const lista=N.m==='mista'?N.p.map((p,i)=>[p,N.ms[i]]):(N.m==='troca'?N.p:mistura(N.p)).map(p=>[p,N.m]);
+const seg=e=>[...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(e)].map(x=>x.segment);
+for(let r=0;r<lista.length;r++){
+const [p,m]=lista[r],[e,w,im]=p,L=[...w],fala=cap(w)+'!';
+$('.pc-bol').innerHTML=bolinhas(lista.length,r);mostra('');el.classList.toggle('semtec',m==='escolhe');
+const foto=n=>`<div class="pj-foto"><img src="aula/${n}.jpg" alt="">${m==='abre'?`<div class="pj-tampa">${L.map((_,i)=>`<i style="--c:${ARCO[i%7]}">?</i>`).join('')}</div>`:''}</div>`;
+const falta=m==='troca'?[L.findIndex((c,i)=>c!==p[3][i])]:m==='frase'?mistura(L.map((_,i)=>i)).slice(0,Math.ceil(L.length/2)):L.map((_,i)=>i);
+const caixas=`<div class="pc-copia ${w.length>6?'longa':''}">${m==='corre'||m==='abre'?`<div class="pc-modelo">${L.map(c=>`<i>${c}</i>`).join('')}</div>`:''}<div class="pc-caixas">${L.map((c,i)=>`<i class="${falta.includes(i)?'':'dada'}">${falta.includes(i)?'':c}</i>`).join('')}</div></div>`;
+const chips=(p[4]||'').split('|').map(x=>{const i=x.indexOf(' ');return i<0?'':`<span><em>${x.slice(0,i)}</em>${x.slice(i+1)}</span>`}).join('');
+$('.pc-show').innerHTML=`<div class="pj ${m}">${m==='corre'?`<div class="pj-pista"><img class="pj-uni" src="${UNI('feliz')}" alt="">${foto(im)}</div>${caixas}`
+:m==='troca'?`<div class="pj-troca"><em>${p[2]}</em><b>➜</b><em>${e}</em></div>${caixas}`
+:m==='escolhe'?`${foto(im)}<div class="pj-ops">${mistura([w,p[3],p[4]]).map(x=>`<button data-w="${x}">${x}</button>`).join('')}</div>`
+:`${foto(im)}<div class="pj-lado">${m==='frase'?`<div class="pj-chips">${chips}<span class="q"><em>${e}</em></span></div>`:''}${caixas}</div>`}${m==='troca'||m==='frase'?'<button class="pc-olho" aria-label="Help">💡</button>':''}</div>`;
+pula($('.pj'));
+const dizer={corre:fala,abre:'Copy the word!',escolhe:'Choose the right one!',troca:m==='troca'&&`${cap(p[3])}! ${fala}`,frase:p[3]}[m];
+$('.pc-ouvir').onclick=()=>U.say(dizer);
+let meus=0;
+if(m==='escolhe'){
+await Promise.race([new Promise(ok=>$$('.pj-ops button').forEach(b=>b.onclick=()=>{
+if(id!==vivo)return;
+if(b.dataset.w===w){$$('.pj-ops button').forEach(x=>x.disabled=true);b.classList.add('ok');U.chime(true);ok();return}
+erros++;b.classList.add('nao');b.disabled=true;U.chime(false);U.say(`${cap(b.dataset.w)}! Good try!`)})),(U.say(dizer),new Promise(()=>{}))]);
+}else{
+const K=$$('.pc-caixas i'),M=$$('.pc-modelo i'),Q=$('.pc-copia'),u=$('.pj-uni');let k=0;
+const vez=()=>{K.forEach((x,i)=>x.classList.toggle('vez',i===falta[k]));M.forEach((x,i)=>x.classList.toggle('vez',i===falta[k]))};falta.sort((a,b)=>a-b);vez();
+const olho=$('.pc-olho');if(olho)olho.onclick=()=>{if(k<falta.length){const c=L[falta[k]];K[falta[k]].textContent=c;K[falta[k]].classList.add('dica');mostra(c);U.say(c+'!')}};
+const feito=new Promise(ok=>{ouve=(t,rep)=>{
+if(rep||id!==vivo||[...t].length!==1||t===' ')return;const i=falta[k],c=L[i];
+if(base(t)===c){
+const x=K[i];x.textContent=c;x.classList.remove('dica');x.classList.add('ok');x.style.setProperty('--c',CORES[i%7]);pula(x);k++;meus=0;mostra('');vez();
+if(u){u.style.left=k/falta.length*62+'%';pula(u.parentNode.lastElementChild)}
+const tp=$$('.pj-tampa i')[i];if(tp)tp.classList.add('foi');
+if(k===falta.length){ouve=null;U.chime(true);ok()}else U.say(c+'!');return}
+erros++;meus++;U.chime(false);pula(K[i],'nao');if(meus>1){mostra(c);U.say(`Look at the keyboard! ${c}!`)}
+}});
+U.say((r&&m!=='abre'?'':ABRE[m]+' ')+(m==='abre'?'':dizer));
+await feito;if(id!==vivo)return;Q.classList.add('certo');
+}
+if(id!==vivo)return;await dorme(m==='abre'?650:350);if(id!==vivo)return;
+festa(seg(e));U.conta('escrita');U.bump({study:6});
+await U.say(m==='frase'?`${p[3]} Great job!`:`${fala} ${r%2?'Great job!':'You did it!'}`);if(id!==vivo)return;await dorme(350);if(id!==vivo)return;
+}
+fim('jog',nv,erros);
+}
+
 /* ---------- 4. minha página: escrever o que quiser ---------- */
-const CH='uniia-escritos',MAX=320,MAXP=12;
+const CH=window.TESTE?'uniia-teste-escritos':'uniia-escritos',MAX=320,MAXP=12;
 const FONTES=["'Outfit',sans-serif","'Patrick Hand',cursive","'Baloo 2',sans-serif","'Pacifico',cursive"];
 const TAM=[24,34,46,62,84],MARCA=['','#ffe66d','#a8f0c0','#ffc2dd','#bfe0ff'];
 const PAPEL=['#ffffff','#fff6dc','#ffe9f3','#e6f3ff','#e9fbe9','#2b2150'];
@@ -469,6 +549,6 @@ localStorage.setItem(CH,JSON.stringify(paginas().filter(p=>p.id!==+b.dataset.x))
 addEventListener('pagehide',salvar);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)salvar()});
 
-window.Teclado={ja:id=>st().tem.includes(id),liberada:id=>{const i=PRES.findIndex(P=>P.includes(id));return i<0||i<abertos(st())},presentes:PRES,niveis:{ach:ACHA,cop:COPIA},inicio,fechar,resumo(){const s=st();return{letras:Object.keys(s.let).length,ach:Object.keys(s.ach).length,cop:Object.keys(s.cop).length,nAch:ACHA.length,nCop:COPIA.length,pag:paginas().length}},
-frases:()=>[...AZ.map(c=>`${c}! ${LET[c][1]}!`),...NUM.map(n=>n+'!'),...COPIA.flatMap(n=>[n.abre,...(n.p||[]).map(x=>FALA[x[1]]||cap(x[1]).replace(/\bi\b/g,'I')+'!')])]};
+window.Teclado={ja:id=>st().tem.includes(id),liberada:id=>{const i=PRES.findIndex(P=>P.includes(id));return i<0||i<abertos(st())},presentes:PRES,niveis:LISTA,inicio,fechar,resumo(){const s=st();return{letras:Object.keys(s.let).length,ach:Object.keys(s.ach).length,cop:Object.keys(s.cop).length,jog:Object.keys(s.jog).length,nJog:JOGO.length,nAch:ACHA.length,nCop:COPIA.length,pag:paginas().length}},
+frases:()=>[...AZ.map(c=>`${c}! ${LET[c][1]}!`),...NUM.map(n=>n+'!'),...COPIA.flatMap(n=>[n.abre,...(n.p||[]).map(x=>FALA[x[1]]||cap(x[1]).replace(/\bi\b/g,'I')+'!')]),...Object.values(ABRE),...JOGO.flatMap(n=>n.p.flatMap((p,i)=>{const m=n.ms?n.ms[i]:n.m;return [cap(p[1])+'!',...(m==='frase'?[p[3]]:m==='troca'?[cap(p[3])+'!']:m==='escolhe'?[cap(p[3])+'!',cap(p[4])+'!']:[])]}))]};
 })();
