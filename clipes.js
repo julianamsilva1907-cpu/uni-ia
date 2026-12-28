@@ -28,18 +28,22 @@ if(am.includes(ini))am2.push(ini);let a=0,o=0;
 while(o<ou.length||a<am2.length){for(let k=0;k<2&&o<ou.length;k++)s.push(ou[o++]);if(am2.length)s.push(am2[a++%am2.length])}
 while(s.length>1&&s[s.length-1]===ini)s.pop();return s};
 let el=null,aba='top',fila=[],pos=0,cur='',yt=null,rel=null,erros=0,contou=false,vez=0;
+/* o vídeo mora numa caixa própria, que nunca sai do lugar na página: assim ele passa de grande para janelinha sem parar */
+let box=null,mini=false,sobre=false,calado=false,tocava=false,volAtual=-1;
 const $=s=>el.querySelector(s);
 const capa=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const JANELA='<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><rect x="11.5" y="11.5" width="7.5" height="6" rx="1.5" fill="#ff4f9a" stroke="#ff4f9a"/></svg>';
 function caixa(){if(!el){el=document.createElement('div');el.id='clipes';document.body.appendChild(el)}return el}
-function para(){vez++;clearInterval(rel);rel=null;if(yt){try{yt.destroy()}catch(e){}yt=null}cur=''}
-function fechar(){para();if(el){el.className='';el.innerHTML=''}}
+function some(){if(el){el.className='';el.innerHTML=''}sobre=false}
+function para(){vez++;clearInterval(rel);rel=null;if(yt){try{yt.destroy()}catch(e){}yt=null}cur='';mini=calado=false;volAtual=-1;if(box){box.className='';box.querySelector('.cl-vid').replaceChildren()}}
+function fechar(){para();some()}
 function menu(){
-para();window.Voz&&Voz.parar();caixa().className='on';
+window.Voz&&Voz.parar();caixa().className='on';sobre=false;
 const abas=[['top','⭐','Favorites'],...Object.entries(L).map(([k,v])=>[k,v[0],v[1]])],c=D();
 el.innerHTML=`<div class="cl-topo"><button class="cl-volta" aria-label="Back">←</button>${abas.map(([k,e,n])=>`<button class="cl-aba${k===aba?' on':''}" data-aba="${k}"><em>${e}</em><b>${n}</b></button>`).join('')}</div>
 <div class="cl-grade">${lista(aba).length?`<button class="cl-capa cl-todas" aria-label="Play all"><i></i><b>Play all</b></button>`:''}${lista(aba).map(i=>`<button class="cl-capa" data-id="${i}"><img src="${capa(i)}" alt="" loading="lazy"><i></i>${c.fav.includes(i)?'<u>❤️</u>':''}</button>`).join('')||'<p class="cl-vazio">🎵</p>'}</div>`;
 el.querySelectorAll('.cl-capa[data-id]').forEach(b=>b.setAttribute('aria-label',nome(b.dataset.id)));
-$('.cl-volta').onclick=()=>{fechar();U.go('play')};
+$('.cl-volta').onclick=()=>{some();U.go('play')};
 el.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{aba=b.dataset.aba;menu()});
 const toca=i=>{fila=sequencia(i);pos=0;abrir(i)};
 el.querySelectorAll('.cl-capa[data-id]').forEach(b=>b.onclick=()=>toca(b.dataset.id));
@@ -51,33 +55,85 @@ const carrega=()=>api||(api=new Promise((ok,nao)=>{
 if(window.YT&&YT.Player)return ok();
 window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
 s.onerror=()=>{api=null;s.remove();nao()};document.head.appendChild(s);setTimeout(()=>{if(!(window.YT&&YT.Player)){api=null;nao()}},15000)}));
-const semRede=()=>{const t=el&&$('.cl-tela');if(!t)return;clearInterval(rel);t.innerHTML='<div class="cl-aviso"><span>📶</span><b>No internet</b><button aria-label="Try again">🔄</button></div>';t.querySelector('button').onclick=()=>{const i=cur;para();abrir(i)}};
+const semRede=()=>{const i=cur,eraMini=mini;para();if(eraMini)return;const t=el&&$('.cl-tela');if(!t)return;t.innerHTML='<div class="cl-aviso"><span>📶</span><b>No internet</b><button aria-label="Try again">🔄</button></div>';t.querySelector('button').onclick=()=>abrir(i)};
+const estado=()=>{try{return yt&&yt.getPlayerState?yt.getPlayerState():-1}catch(e){return -1}};
+const alterna=()=>{if(!yt||!yt.getPlayerState)return;estado()===1?yt.pauseVideo():yt.playVideo()};
+
+/* ---------- a caixa do vídeo: grande ou janelinha ---------- */
+function montaBox(){
+if(box)return;
+box=document.createElement('div');box.id='cl-box';
+box.innerHTML=`<div class="cl-vid"></div><div class="cl-pega" role="button" aria-label="Open the video"></div><div class="cl-mb"><button data-m="play" aria-label="Pause">⏸️</button><button data-m="prox" aria-label="Next">⏭️</button><button data-m="x" aria-label="Close">✕</button></div>`;
+document.body.appendChild(box);
+box.querySelector('[data-m=play]').onclick=alterna;
+box.querySelector('[data-m=prox]').onclick=()=>anda(1);
+box.querySelector('[data-m=x]').onclick=()=>{para();some()};
+/* arrastar muda de lugar; um toque simples volta para a tela grande */
+const pg=box.querySelector('.cl-pega');let d=null;
+pg.onpointerdown=e=>{const r=box.getBoundingClientRect();d={x:e.clientX,y:e.clientY,l:r.left,t:r.top,foi:false};try{pg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()};
+pg.onpointermove=e=>{if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;if(!d.foi&&Math.hypot(x,y)<10)return;d.foi=true;box.classList.add('leva');poe(d.l+x,d.t+y)};
+pg.onpointerup=()=>{if(!d)return;const foi=d.foi;d=null;box.classList.remove('leva');if(!foi)return grande();
+const c=D(),r=box.getBoundingClientRect();c.lugar=[r.left/Math.max(1,innerWidth-r.width),r.top/Math.max(1,innerHeight-r.height)];U.save()};
+pg.onpointercancel=()=>{d=null;box.classList.remove('leva')};
+}
+function poe(l,t){box.style.left=Math.max(6,Math.min(innerWidth-box.offsetWidth-6,l))+'px';box.style.top=Math.max(6,Math.min(innerHeight-box.offsetHeight-6,t))+'px'}
+function arruma(){
+if(!box||!box.classList.contains('on'))return;
+if(mini){box.style.width=box.style.height='';const p=D().lugar;
+if(p)poe(p[0]*(innerWidth-box.offsetWidth),p[1]*(innerHeight-box.offsetHeight));
+else{const n=document.querySelector('#nav'),r=n&&n.getBoundingClientRect(),chao=r&&r.height&&r.top>innerHeight/2?r.top:innerHeight;poe(10,chao-box.offsetHeight-8)}
+return}
+const t=el&&$('.cl-tela');if(!t)return;const r=t.getBoundingClientRect();
+Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+}
+addEventListener('resize',()=>{arruma();setTimeout(arruma,300)});
+function pequeno(){
+if(!yt)return;const volta=sobre;mini=true;some();box.className='on janela';arruma();botoes();if(!volta)U.go('play');
+}
+function grande(){
+if(!yt)return;mini=false;sobre=true;box.className='on';tela();
+}
+/* quem ouve ou fala mais alto que a música: nas histórias, na dança, no Move e no microfone ela espera quietinha */
+const precisaSilencio=()=>!!document.querySelector('#aula.on,#danca.on,#mover.on,#micarea .mic.on');
+function convive(){
+const q=mini&&precisaSilencio(),st=estado();
+if(q!==calado){calado=q;box.classList.toggle('cala',q);if(q)tocava=st!==2;else if(tocava)yt.playVideo()}
+if(calado&&(st===1||st===3))yt.pauseVideo();
+const fala=document.querySelector('#pet').classList.contains('talk'),som=U.S().sound!==false,v=!som?0:Math.round((mini?(fala?12:55):100)*Math.min(1,window.UVol?UVol():1));
+if(v!==volAtual&&yt.setVolume){volAtual=v;if(v){yt.unMute();yt.setVolume(v)}else yt.mute()}
+}
+/* a tela grande: vídeo, botões e a fila em miniaturas */
+function tela(){
+caixa().className='on show'+(sobre?' sobre':'');
+el.innerHTML=`<div class="cl-tela"><span class="cl-espera">🎵</span></div>
+<div class="cl-lado"><div class="cl-bts"><button class="cl-volta" aria-label="Back">←</button><button data-b="fav" aria-label="Favorite"></button><button data-b="play" class="grande" aria-label="Pause">⏸️</button><button data-b="mini" aria-label="Small window">${JANELA}</button></div>
+<div class="cl-mais"></div></div>`;
+$('.cl-volta').onclick=()=>{if(sobre&&yt)return pequeno();para();menu()};
+$('[data-b=mini]').onclick=pequeno;
+$('[data-b=play]').onclick=alterna;
+$('[data-b=fav]').onclick=()=>{const f=D().fav,k=f.indexOf(cur);if(k<0)f.unshift(cur);else f.splice(k,1);U.save();fila=sequencia(cur);pos=0;desenhaFila();botoes();if(k<0)U.chime(true)};
+desenhaFila();botoes();arruma();
+}
 async function abrir(id){
 para();window.Voz&&Voz.parar();try{speechSynthesis.cancel()}catch(e){}
-const eu=vez;cur=id;contou=false;erros=0;el.className='on show';
-el.innerHTML=`<div class="cl-tela"><span class="cl-espera">🎵</span></div>
-<div class="cl-bts"><button class="cl-volta" aria-label="Back">←</button><button data-b="fav" aria-label="Favorite"></button><button data-b="ant" aria-label="Previous">⏮️</button><button data-b="play" class="grande" aria-label="Pause">⏸️</button><button data-b="prox" aria-label="Next">⏭️</button></div>
-<div class="cl-mais"></div>`;
-$('.cl-volta').onclick=menu;
-$('[data-b=ant]').onclick=()=>anda(-1);$('[data-b=prox]').onclick=()=>anda(1);
-$('[data-b=play]').onclick=()=>{if(!yt||!yt.getPlayerState)return;yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
-$('[data-b=fav]').onclick=()=>{const f=D().fav,k=f.indexOf(cur);if(k<0)f.unshift(cur);else f.splice(k,1);U.save();fila=sequencia(cur);pos=0;$('.cl-mais').dataset.c='';botoes();if(k<0)U.chime(true)};
-botoes();
+const eu=vez;cur=id;contou=false;erros=0;tela();
 if(!navigator.onLine)return semRede();
 try{await carrega()}catch(e){if(eu===vez)semRede();return}
 if(eu!==vez)return;
+montaBox();
 const f=document.createElement('iframe');
 f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='Music';
 f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
 f.src=`https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&autoplay=1&playsinline=1&rel=0&controls=0&fs=0&disablekb=1&iv_load_policy=3&origin=${encodeURIComponent(location.origin)}`;
-$('.cl-tela').replaceChildren(f);
+box.querySelector('.cl-vid').replaceChildren(f);box.className='on';arruma();
 yt=new YT.Player(f,{events:{
-onReady:e=>{if(eu!==vez)return;if(U.S().sound===false)e.target.mute();e.target.playVideo()},
-onError:()=>{if(eu!==vez)return;if(++erros>=Math.min(5,fila.length))return navigator.onLine?menu():semRede();anda(1)},
+onReady:e=>{if(eu!==vez)return;convive();e.target.playVideo()},
+onError:()=>{if(eu!==vez)return;if(++erros>=Math.min(5,fila.length)){if(!navigator.onLine)return semRede();const m=mini;para();if(!m)menu();return}anda(1)},
 onStateChange:e=>{if(eu!==vez)return;if(e.data===1)erros=0;if(e.data===0)return anda(1);botoes()}
 }});
 rel=setInterval(()=>{
 if(!yt||!yt.getCurrentTime||!yt.getPlayerState)return;
+convive();
 const t=yt.getCurrentTime(),d=yt.getDuration(),v=yt.getVideoData&&yt.getVideoData();
 /* se algum vídeo sugerido for tocado por engano, volta para o escolhido */
 if(v&&v.video_id&&v.video_id!==cur&&yt.getPlayerState()===1&&t>.5){yt.loadVideoById(cur);return}
@@ -85,22 +141,25 @@ if(!contou&&t>20){contou=true;const c=D();c.n[cur]=(c.n[cur]||0)+1;U.conta('clip
 if(d>5&&d-t<.7&&yt.getPlayerState()===1)anda(1);
 },300);
 }
-function anda(p){
-if(!fila.length)return menu();
-pos=(pos+p+fila.length)%fila.length;cur=fila[pos];contou=false;botoes();
-if(yt&&yt.loadVideoById)yt.loadVideoById(cur);
+function vai(p){pos=p;cur=fila[pos];contou=false;botoes();if(yt&&yt.loadVideoById)yt.loadVideoById(cur)}
+function anda(p){if(!fila.length)return;vai((pos+p+fila.length)%fila.length)}
+/* a fila inteira, como no YouTube: a que toca fica marcada, as próximas abaixo e as que já tocaram acima */
+function desenhaFila(){
+const m=$('.cl-mais'),f=D().fav;
+m.innerHTML=fila.map((id,i)=>`<button class="cl-capa" data-p="${i}"><img src="${capa(id)}" alt="" loading="lazy">${f.includes(id)?'<u>❤️</u>':''}</button>`).join('');
+m.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-label',nome(fila[+b.dataset.p]));b.onclick=()=>{if(+b.dataset.p!==pos)vai(+b.dataset.p)}});
+m.dataset.pos='';
 }
-let mostrado='';
 function botoes(){
+const poeE=(b,e)=>{if(b&&b.dataset.e!==e){b.dataset.e=e;b.textContent=e}};
+const st=estado(),ic=st===2?'▶️':'⏸️';
+if(box)poeE(box.querySelector('[data-m=play]'),ic);
 if(!el||!$('.cl-bts'))return;
-const poe=(b,e)=>{if(b.dataset.e!==e){b.dataset.e=e;b.textContent=e}};
-poe($('[data-b=fav]'),D().fav.includes(cur)?'❤️':'🤍');
-let st=-1;try{st=yt?yt.getPlayerState():-1}catch(e){}
-poe($('[data-b=play]'),st===2?'▶️':'⏸️');
-const m=$('.cl-mais');if(m.dataset.c===pos+cur)return;m.dataset.c=pos+cur;
-const prox=Array.from({length:Math.min(6,fila.length-1)},(_,i)=>(pos+1+i)%fila.length);
-m.innerHTML=prox.map(i=>`<button class="cl-capa" data-p="${i}"><img src="${capa(fila[i])}" alt="">${D().fav.includes(fila[i])?'<u>❤️</u>':''}</button>`).join('');
-m.querySelectorAll('button').forEach(b=>b.onclick=()=>{pos=+b.dataset.p;cur=fila[pos];contou=false;botoes();yt&&yt.loadVideoById&&yt.loadVideoById(cur)});
+poeE($('[data-b=fav]'),D().fav.includes(cur)?'❤️':'🤍');
+poeE($('[data-b=play]'),ic);
+const m=$('.cl-mais');if(m.dataset.pos===String(pos))return;m.dataset.pos=pos;
+m.querySelectorAll('.agora').forEach(b=>b.classList.remove('agora'));
+const a=m.children[pos];if(a){a.classList.add('agora');m.scrollTop=a.offsetTop-6}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&yt&&yt.pauseVideo)yt.pauseVideo()});
 
@@ -138,5 +197,5 @@ if(!r.ok)return msg('Não encontrei esse vídeo. Confira o link.');
 const j=await r.json();D().add.unshift([id,String(j.title||'Clipe').slice(0,80)]);U.save();q('#s-link').value='';msg('Incluído: '+j.title);pais();
 }catch(e){msg('Sem internet agora. Tente de novo daqui a pouco.')}
 };
-window.Clipes={abrir:()=>{aba='top';menu();U.say("Let's sing!")},fechar,resumo:()=>Object.entries(D().n).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([i,n])=>[nome(i)||'Clipe',n])};
+window.Clipes={abrir:()=>{aba='top';menu();U.say("Let's sing!")},fechar,ouvindo:()=>!!yt||!!(el&&el.classList.contains('on')),resumo:()=>Object.entries(D().n).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([i,n])=>[nome(i)||'Clipe',n])};
 })();

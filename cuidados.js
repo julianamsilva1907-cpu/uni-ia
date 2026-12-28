@@ -247,7 +247,9 @@ const want=document.createElement('button');want.id='want';want.hidden=true;$('#
 const FOODS=[['water','💧','some'],['apple','🍎','an'],['banana','🍌','a'],['carrot','🥕','a'],['strawberry','🍓','a'],['grapes','🍇','some'],['watermelon','🍉','some'],['broccoli','🥦','some'],['egg','🥚','an'],['salad','🥗','some'],['soup','🍲','some'],['rice and beans','🍛','some']];
 let ultimo_='';
 let need=null,asked=Date.now();
-const ocupado=()=>!!cur||!!document.querySelector('#aula.on,#danca.on,#jogo.on,#pc.on,#limite.on')||['learn','paint'].includes(U.tab());
+/* com música tocando ela não pede nada */
+const musica=()=>!!(window.Clipes&&Clipes.ouvindo());
+const ocupado=()=>!!cur||musica()||!!document.querySelector('#aula.on,#danca.on,#jogo.on,#pc.on,#limite.on')||['learn','paint'].includes(U.tab());
 window.Care.ocupado=ocupado;
 /* a limpeza se reveza: o banho é só um a cada cinco pedidos */
 const ORDEM=['hands','teeth','hands','teeth','bath'],vezLimpa=()=>(U.S().cl||0)%5;
@@ -266,6 +268,7 @@ return{k,ic:'🎈',say:"I'm bored. Let's play!",go:()=>U.go('play')};
 }
 window.Care.cuidar=async k=>{if($('#stage').classList.contains('night'))return U.go('daily');const n=pedido(k);if(k==='hunger'||k==='study'||k==='fun'){n.go();return}if(k==='love'){U.go('talk');await U.say(n.say);n.go();return}await U.say(n.say);n.go()};
 function check(){
+if(musica())asked=Date.now();
 const S=U.S(),night=$('#stage').classList.contains('night');
 const list=['hunger','clean','energy','fun','love','study'].map(k=>[k,S[k]]).filter(x=>x[1]<40).sort((a,b)=>a[1]-b[1]);
 const k=night||!list.length?null:list[0][0];

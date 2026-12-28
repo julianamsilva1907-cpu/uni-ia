@@ -68,7 +68,7 @@ return;
 }
 if(getComputedStyle(q('#splash')).display!=='none'||q('#settings').classList.contains('open'))return;
 /* deixa terminar a história, a dança ou o jogo, por no máximo 3 minutos */
-if(ocupado()&&falta>-180)return;
+if((ocupado()||window.Clipes&&Clipes.ouvindo())&&falta>-180)return;
 dormir();
 }
 setInterval(()=>{
