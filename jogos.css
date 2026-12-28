@@ -121,6 +121,13 @@
 .a-uni.outra,html.simples .a-uni.outra{filter:hue-rotate(150deg)!important}
 .a-uni.outra.c1,html.simples .a-uni.outra.c1{filter:hue-rotate(75deg) saturate(1.5)!important}
 .a-uni.outra.c2,html.simples .a-uni.outra.c2{filter:hue-rotate(240deg) saturate(1.3)!important}
+.a-cena.vira>.a-fundo,.a-cena.vira>.a-uni{scale:-1 1}
+.a-quem{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(circle,#5b3fd0,#1b104a);border-radius:20px;transition:opacity .35s}
+.a-quem img{height:min(74%,420px);max-width:80%;object-fit:contain;filter:drop-shadow(0 0 16px #fff9);animation:j-pulsa 1.4s infinite}
+.a-quem.foi{opacity:0;pointer-events:none}
+#jogo .a-cartao{position:absolute;left:7px;top:78px;aspect-ratio:1;padding:5px;border-radius:22px;background:#fff;border:4px solid #ffe14d;box-shadow:0 4px 14px #0006;z-index:3}
+.a-cartao img{display:block;width:100%;height:100%;object-fit:contain}.a-cartao.olha{animation:shake .4s 3}
+@media (orientation:portrait){#jogo .a-cartao{top:-68px;left:134px;width:60px!important;padding:3px;border-radius:18px}}
 .a-salta{z-index:4;transform-origin:50% 100%;filter:drop-shadow(0 0 10px #fff)}
 .a-uni.viu{animation:j-pulsa .5s 2}
 .a-uni.nao{animation:shake .4s}
@@ -162,3 +169,6 @@
 /* fim de fase: os três botões sempre cabem, em qualquer altura de tela */
 .j-card{max-height:calc(100% - 12px);box-sizing:border-box;overflow:auto;max-width:calc(100% - 20px)}
 @media (orientation:landscape) and (max-height:430px){.j-card{padding:8px 26px;gap:4px 12px}.j-card>img{height:17vh}.j-stars{font-size:38px}.j-card h3{font-size:24px}#jogo .j-card .btn{padding-top:8px;padding-bottom:8px}}
+
+/* celular em pé: sem espaço para o cartão; o contador quebra em linhas */
+@media (orientation:portrait) and (max-width:560px){#jogo .a-cartao{display:none}.j-acha .j-top{gap:6px;padding:12px 8px}.j-acha .a-conta{flex-wrap:wrap;max-width:112px}#jogo.j-acha .a-dica{margin-right:4px}}
