@@ -45,7 +45,7 @@
 #clipes.show .cl-mais{grid-template-columns:repeat(3,1fr);gap:12px}
 }
 @media (max-height:400px) and (orientation:landscape){.cl-tela{width:min(calc(100vw - 156px),calc((100dvh - 16px)*16/9))}.cl-lado{width:128px}.cl-bts{gap:6px}.cl-bts button,#clipes .cl-bts .cl-volta{width:52px;height:52px}.cl-bts img,.cl-bts svg{width:30px;height:30px}}
-@media (max-width:480px){.cl-grade{grid-template-columns:repeat(2,1fr);gap:10px;padding:6px 10px 20px}.cl-topo{gap:6px;padding:10px 8px}}
+@media (max-width:480px){.cl-grade{grid-template-columns:repeat(2,1fr);gap:10px;padding:6px 10px 20px}.cl-topo{gap:4px;padding:10px 8px}.cl-topo .cl-volta{width:44px;height:44px;min-width:44px;flex:none}.cl-topo .cl-aba{font-size:10px;padding:0}}
 #s-clipes{margin:12px 0;background:#f6f3ff;border-radius:18px;padding:10px 14px}
 #s-clipes summary{font-weight:700;min-height:40px;display:flex;align-items:center;cursor:pointer}
 #s-clista{max-height:300px;overflow-y:auto}
