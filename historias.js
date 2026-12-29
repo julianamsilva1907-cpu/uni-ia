@@ -1,7 +1,8 @@
 /* Learn, níveis 5 a 26. Cada nível tem 3 histórias e muda o que ela aprende e o jeito de falar.
    Passos: toque (pontos que brilham), acha (tocar na imagem), conta (contar tocando), opcoes (escolher a resposta certa),
    fala (repetir com a Uni), responde (ela responde sozinha), escolhe (ela decide e pede),
-   livre (resposta aberta), monta (tocar os desenhos na ordem da frase), qual (qual imagem é; a primeira é a certa), cena (troca a imagem), ordem (o que vem primeiro), diz (a Uni conta).
+   livre (resposta aberta), monta (tocar os desenhos na ordem da frase), qual (qual imagem é; a primeira é a certa), cena (troca a imagem), ordem (o que vem primeiro), diz (a Uni conta),
+   cria (ela decide e a história muda: {a.f} nos passos seguintes usa a escolha 'a'), sozinha (com os quadros da história na tela, ela conta tudo sozinha).
    Posições em % da imagem. Partes da frase: "emoji palavra|emoji palavra". */
 (()=>{
 const lugar=(y,x=24)=>`<svg viewBox="0 0 48 48" width="1em" height="1em"><path d="M8 ${y==='in'?18:y==='on'?24:10}h32v${y==='under'?5:20}H8z" fill="#c98a4b" stroke="#2b2150" stroke-width="2"/>${y==='under'?'<path d="M11 15v27M37 15v27" stroke="#2b2150" stroke-width="4"/>':''}<circle cx="${x}" cy="${y==='in'?17:y==='on'?15:33}" r="8" fill="#ff5fa2" stroke="#2b2150" stroke-width="2"/>${y==='in'?'<path d="M8 22h32v16H8z" fill="#e0a463" stroke="#2b2150" stroke-width="2"/>':''}</svg>`;
@@ -13,8 +14,8 @@ const NIVEIS=[
 {e:'👨‍👩‍👧',n:'Family',pt:'Família: mãe, pai, avó e dizer que ama'},{e:'🌦️',n:'Weather',pt:'O tempo: sol, chuva e neve'},{e:'↔️',n:'Opposites',pt:'Opostos: grande e pequeno, alto e baixo, rápido e devagar'},
 {e:'🚜',n:'The farm',pt:'A fazenda: o que cada bicho faz e tem'},{e:'🚌',n:"Let's go",pt:'Passeio: aonde vai e o que consegue fazer'},{e:'⏰',n:'My day',pt:'Meu dia: frases com três ações em ordem'},
 {e:'🚒',n:'Jobs',pt:'Profissões: quem é e quem ajuda'},{e:'🤝',n:'Good friends',pt:'Amizade: explicar o porquê, dividir e pedir desculpas'},{e:'🍕',n:'Big conversations',pt:'Conversas maiores: pedir, perguntar e responder'},{e:'👑',n:'My storybook',pt:'O livro dela: histórias no passado, contadas por ela'},
-{e:'🖐️',n:'My body',pt:'Meu corpo: mostrar, dizer o nome e mexer'},{e:'👗',n:'My clothes',pt:'Minhas roupas: dizer o que está vestindo'},{e:'🏖️',n:'Where am I?',pt:'Onde estou: praia, neve, festa e jardim'},
-{e:'😋',n:'Yummy food',pt:'Comidas: quente, fria, doce e as cores'},{e:'💪',n:'I can!',pt:'O que eu sei fazer: pular, dançar, bater palmas'},{e:'💖',n:'What I like',pt:'Do que eu gosto: responder sim e não'}
+{e:'🔎',n:'Mysteries',pt:'Mistérios: seguir pistas e explicar por que acha isso'},{e:'📅',n:'Tomorrow',pt:'O que vai acontecer: planos e o que ela vai fazer'},{e:'⏪',n:'Yesterday',pt:'Ontem: contar o que já aconteceu, na ordem'},
+{e:'📏',n:'Bigger, faster',pt:'Comparar: maior, mais rápido, o melhor'},{e:'💡',n:'Good ideas',pt:'Resolver problemas: a ideia dela muda a história'},{e:'📖',n:'My own stories',pt:'Ela cria a história e conta sozinha, do começo ao fim'}
 ];
 const CORES=[['🔴','red'],['🔵','blue'],['🟢','green']];
 const SENTE=[['😢','sad'],['😋','hungry'],['😴','tired']];
@@ -289,82 +290,169 @@ const H=[
 ['cena','party'],['fala','Then, his friends came with a big cake!','👫 his friends came|🎂 with a big cake'],
 ['responde','How was the elephant at the end?','He was very happy!','🐘 he was|🥳 very happy'],
 ['livre','Now you are the storyteller! Tell me a story!','What a beautiful story! You are amazing!','📖 my story']]},
-/* 21. meu corpo: mostrar, nomear e mexer */
-{id:'bodyface',n:21,eq:'🦄',curta:'My face',cheia:'Open your eyes!',p:[
-['toque',[[53,73],'Nose!','👃','nose'],[[73,31],'Ears!','👂','ears']],
-['acha','Find the eyes!',[52,63],'👀'],['acha','Find the mouth!',[52,81],'👄'],
-['opcoes','What is this?',[['👃','nose'],['👂','ears'],['🦶','foot']],0,'Nose!'],
-['fala','Open your eyes!','👐 open|👀 your eyes'],['fala','Open your mouth!','👐 open|👄 your mouth']]},
-{id:'bodyarms',n:21,eq:'🦄',curta:'My arms and legs',cheia:'Open your arms!',p:[
-['toque',[[72,41],'Hand!','🖐️','hand'],[[38,81],'Foot!','🦶','foot']],
-['acha','Find the arm!',[64,43,36,43],'💪'],['acha','Find the leg!',[61,72,42,75],'🦵'],
-['fala','Open your arms!','👐 open|💪 your arms'],['cena','bodyleg'],['fala','Stand on one leg!','🧍 stand|🦵 on one leg'],
-['qual','Open your arms!',['bodyarms','bodyleg','ugarden']]]},
-{id:'bodyup',n:21,eq:'🦄',curta:'Move with me',cheia:'Put your arms up!',p:[
-['fala','Put your arms up!','⬆️ put|💪 your arms up'],['cena','ugarden'],['fala','Sit down!','🪑 sit|⬇️ down'],['cena','cclap'],['fala','Clap your hands!','👏 clap|🖐️ your hands'],
-['qual','Put your arms up!',['bodyup','ugarden','cclap']],['qual','Sit down!',['ugarden','bodyup','bodyleg']],
-['responde','Do you want to play?','Yes, please!','👍 yes|💖 please']]},
-/* 22. minhas roupas */
-{id:'wdress',n:22,eq:'🦄',curta:'I wear a dress.',cheia:'I wear a dress.',p:[
-['toque',[[50,68],'Dress!','👗','dress'],[[50,20],'Hat!','👒','hat']],['acha','Find the shoes!',[50,91],'👠'],
-['fala','I wear a dress.','👉 I wear|👗 a dress'],['fala','I wear a hat.','👉 I wear|👒 a hat'],
-['responde','What is this?',"It's a hat!","👉 it's|👒 a hat"]]},
-{id:'wglasses',n:22,eq:'🦄',curta:'I wear glasses.',cheia:'I wear pants.',p:[
-['toque',[[50,33],'Glasses!','👓','glasses'],[[48,77],'Pants!','👖','pants']],['acha','Find the shirt!',[50,57],'👕'],
-['fala','I wear glasses.','👉 I wear|👓 glasses'],['fala','I wear pants.','👉 I wear|👖 pants'],
-['qual','I wear glasses.',['wglasses','wdress','wjacket']]]},
-{id:'wjacket',n:22,eq:'🦄',curta:'I wear a jacket.',cheia:'I wear a jacket.',p:[
-['acha','Find the jacket!',[50,60],'🧥'],['fala','I wear a jacket.','👉 I wear|🧥 a jacket'],
-['escolhe','What do you want to wear?',[['👗','dress','I wear a dress.','👉 I wear|👗 a dress'],['👖','pants','I wear pants.','👉 I wear|👖 pants'],['👠','shoes','I wear shoes.','👉 I wear|👠 shoes']],'So pretty!'],
-['livre','What do you want to wear?','Wow! I love it!','👗 I wear']]},
-/* 23. onde eu estou */
-{id:'ubeach',n:23,eq:'🏖️',curta:"I'm at the beach!",cheia:"I'm in the snow!",p:[
-['diz',"I'm at the beach!",'🦄 I am|🏖️ at the beach'],['acha','Find the hat!',[50,28],'👒'],['fala',"I'm at the beach!",'🦄 I am|🏖️ at the beach'],
-['cena','usnow'],['responde','How is the weather?',"It's snowy!","👉 it's|❄️ snowy"],['fala',"I'm in the snow!",'🦄 I am|❄️ in the snow'],
-['qual',"I'm at the beach!",['ubeach','usnow','uparty']]]},
-{id:'uparty',n:23,eq:'🎉',curta:"I'm at the party!",cheia:"I'm in the garden!",p:[
-['acha','Find the hat!',[55,24],'🎩'],['fala',"I'm at the party!",'🦄 I am|🎉 at the party'],
-['cena','ugarden'],['toque',[[16,23],'Butterfly!','🦋','butterfly'],[[88,86],'Flower!','🌸','flower']],['fala',"I'm in the garden!",'🦄 I am|🌷 in the garden'],
-['qual',"I'm in the garden!",['ugarden','uparty','usnow']]]},
-{id:'usky',n:23,eq:'🎈',curta:'Where do you want to go?',cheia:"Let's go together!",p:[
-['toque',[[50,22],'Balloon!','🎈','balloon'],[[17,51],'Rainbow!','🌈','rainbow']],['diz','In the sky!','🎈 in the sky'],
-['fala',"Let's go together!","🚀 let's go|👫 together"],['qual',"I'm in the snow!",['usnow','ubeach','ugarden']],['qual',"I'm at the party!",['uparty','usky','ubeach']],
-['livre','Where do you want to go?',"Good idea! Let's go!",'👉 I want to go']]},
-/* 24. comidas gostosas: quente, fria, doce e as cores */
-{id:'fcake',n:24,eq:'🎂',curta:'The cake is sweet.',cheia:'I want some cake, please.',p:[
-['opcoes','What is it?',[['🎂','cake'],['🍕','pizza'],['🍎','apple']],0,'Cake!'],['acha','Where is the cake?',[37,55],'🎂'],
-['fala','The cake is sweet.','🎂 the cake|🍬 is sweet'],['responde','What do you want?','I want some cake, please.','👉 I want|🎂 some cake|💖 please']]},
-{id:'fhot',im:'pizza',n:24,eq:'🍕',curta:'The pizza is hot.',cheia:'The ice cream is cold.',p:[
-['diz','The pizza is hot!','🍕 the pizza|🔥 is hot'],['fala','The pizza is hot.','🍕 the pizza|🔥 is hot'],['responde','Do you like the pizza?','It is delicious!','😋 it is delicious'],
-['cena','icecream'],['fala','The ice cream is cold.','🍦 the ice cream|❄️ is cold'],
-['qual','The pizza is hot.',['pizza','icecream','fcake']]]},
-{id:'fapple',n:24,eq:'🍎',curta:'The apple is red.',cheia:'The banana is yellow.',p:[
-['acha','Find the apple!',[50,58],'🍎'],['monta','The apple is red.','🍎 apple|🔴 red'],['fala','The apple is red.','🍎 the apple|🔴 is red'],
-['cena','banana'],['fala','The banana is yellow.','🍌 the banana|🟡 is yellow'],['cena','cow'],['fala','The milk is white.','🥛 the milk|⚪ is white'],
-['qual','The apple is red.',['fapple','banana','cow']]]},
-/* 25. o que eu sei fazer */
-{id:'cjump',n:25,eq:'🦘',curta:'I can jump!',cheia:'I can jump!',p:[
-['fala','I can jump!','💪 I can|🦘 jump'],['responde','Can you jump?','Yes, I can!','👍 yes|💪 I can'],
-['cena','cclap'],['fala','I can clap!','💪 I can|👏 clap'],['qual','I can jump!',['cjump','cclap','csleep']]]},
-{id:'cdance',n:25,eq:'💃',curta:'I can dance!',cheia:'I love to dance!',p:[
-['fala','I can dance!','💪 I can|💃 dance'],['responde','Can you dance?','Yes, I can!','👍 yes|💪 I can'],['fala','I love to dance!','💖 I love|💃 to dance'],
-['qual','I can dance!',['cdance','csleep','fapple']],['livre','What do you like to do?','Wow! I like that too!','💖 I like']]},
-{id:'csleep',n:25,eq:'😴',curta:'I can sleep.',cheia:'I sleep in my bed.',p:[
-['responde','What do you want to do?','I want to sleep.','👉 I want|😴 to sleep'],['fala','I can sleep.','💪 I can|😴 sleep'],
-['responde','Where do you sleep?','I sleep in my bed.','😴 I sleep|🛏️ in my bed'],
-['responde','Can the cat fly a plane?',"No, I can't!","👎 no|🙅 I can't"],['qual','I can sleep.',['csleep','cjump','cdance']]]},
-/* 26. do que eu gosto: sim, eu gosto / não, eu não gosto */
-{id:'lcat',n:26,eq:'🐱',curta:'I like cats.',cheia:'Yes, I do!',p:[
-['acha','Where is the cat?',[37,71],'🐱'],['fala','I like cats.','💖 I like|🐱 cats'],['responde','Do you like cats?','Yes, I do!','👍 yes|💖 I do'],
-['escolhe','Do you like cats?',[['👍','yes','Yes, I do!','👍 yes|💖 I do'],['👎','no',"No, I don't.","👎 no|🙅 I don't"]],'Thank you for telling me!']]},
-{id:'ldog',n:26,eq:'🐶',curta:'I like dogs.',cheia:'I like bunnies.',p:[
-['acha','Where is the dog?',[62,71],'🐶'],['fala','I like dogs.','💖 I like|🐶 dogs'],
-['escolhe','Do you like dogs?',[['👍','yes','Yes, I do!','👍 yes|💖 I do'],['👎','no',"No, I don't.","👎 no|🙅 I don't"]],'Thank you for telling me!'],
-['cena','lbunny'],['acha','Where is the rabbit?',[82,75],'🐰'],['fala','I like bunnies.','💖 I like|🐰 bunnies']]},
-{id:'lplay',im:'uparty',n:26,eq:'💖',curta:'What do you like?',cheia:'I like to dance.',p:[
-['escolhe','What do you like to do?',[['💃','dance','I like to dance.','💖 I like|💃 to dance'],['🦘','jump','I love to jump.','💖 I love|🦘 to jump'],['🍕','pizza','I like pizza.','💖 I like|🍕 pizza']],'I like that too!'],
-['responde','What is your favorite color?','I like pink!','💖 I like|🌸 pink'],['cena','bodyarms'],['fala','I love to play with you!','💖 I love|🎲 to play|👫 with you'],
-['livre','Tell me about your favorite animal!','I love that animal too!','💖 my favorite animal']]}
+/* 21. mistério: seguir pistas e explicar por que acha isso */
+{id:'mcake',n:21,eq:'🔎',curta:'Who ate the cake?',cheia:'We solved the mystery!',p:[
+['diz','Oh no! Someone ate the birthday cake! Who was it?','😮 someone ate|🎂 the birthday cake'],
+['acha','Look for clues! Touch the footprints!',[70,84,74,66],'🐾'],
+['fala','The footprints are small, so it was not the elephant.','🐾 the footprints are small|➡️ so|🐘 it was not the elephant'],
+['escolhe','Who do you think it was?',[['🐭','The mouse?','I think it was the mouse because the footprints are small.','🤔 I think|🐭 it was the mouse|❓ because|🐾 the footprints are small'],['🐱','The cat?','I think it was the cat because cats are very quiet.','🤔 I think|🐱 it was the cat|❓ because|🤫 cats are very quiet'],['🐻','The bear?','I think it was the bear because bears are always hungry.','🤔 I think|🐻 it was the bear|❓ because|😋 bears are always hungry']],"Good thinking! Let's find out!"],
+['cena','mmouse'],['diz','Look! The mouse has cake on his face! We solved the mystery!','🐭 the mouse|🎂 has cake on his face|🔎 mystery'],
+['responde','How do you know it was the mouse?','I know because he has cake on his face!','🤔 I know|❓ because|🎂 he has cake on his face'],
+['livre','What will you say to the mouse?','I like your idea! Next time, the mouse will share!','🐭 to the mouse']]},
+{id:'mhat',n:21,eq:'🎩',curta:'The missing hat',cheia:'The hat is a nest for the birds.',p:[
+['diz','The bear is worried because he cannot find his red hat.','🐻 the bear is worried|❓ because|🎩 he cannot find his red hat'],
+['responde','Why is the bear worried?','He is worried because he lost his red hat.','🐻 he is worried|❓ because|🎩 he lost his red hat'],
+['escolhe','Where do you think the hat is?',[['🌳','In the garden?','I think it is in the garden because the window is open.','🤔 I think|🌳 it is in the garden|❓ because|🪟 the window is open'],['🛏️','Under the bed?','I think it is under the bed because it is dark there.','🤔 I think|🛏️ it is under the bed|❓ because|🌑 it is dark there'],['🍽️','In the kitchen?','I think it is in the kitchen because he ate breakfast there.','🤔 I think|🍽️ it is in the kitchen|❓ because|🥣 he ate breakfast there']],"Good thinking! Let's find out!"],
+['cena','mnest'],['diz','The wind took the hat, and now it is a nest for the little birds!','💨 the wind took the hat|🪺 now it is a nest|🐤 for the little birds'],
+['monta','The wind took the hat, and now it is a nest.','💨 the wind|🎩 took the hat|➡️ and now|🪺 it is a nest'],
+['fala','The wind took the hat, and now it is a nest.','💨 the wind took the hat|➡️ and now|🪺 it is a nest'],
+['livre','Should the bear take the hat back? Tell me why!','That is very kind! Thank you for explaining!','🎩 the hat|❓ because']]},
+{id:'mshadow',n:21,eq:'🌙',curta:'The noise at night',cheia:'It was only the bunny.',p:[
+['diz','It was a dark night, and the cat heard a strange noise.','🌙 a dark night|🐱 the cat|👂 heard a strange noise'],
+['fala','The cat was scared because he saw a big shadow.','🐱 the cat was scared|❓ because|👤 he saw a big shadow'],
+['opcoes','The shadow has long ears. Who has long ears?',[['🐰','bunny'],['🦆','duck'],['🐻','bear']],0,'The bunny has long ears!'],
+['fala','I think it is the bunny because the shadow has long ears.','🤔 I think|🐰 it is the bunny|❓ because|👂 the shadow has long ears'],
+['cena','mbunny'],['diz','Yes! It was only the bunny! She was thirsty, so she got some water.','🐰 it was only the bunny|💧 she got some water'],
+['ordem','What happened first?',['mshadow','mbunny']],
+['cena','mbunny'],['responde','Why did the bunny wake up?','She woke up because she was thirsty.','🐰 she woke up|❓ because|💧 she was thirsty'],
+['livre','What do you do when you are scared?','Thank you for telling me! You are very brave!','🫂 when I am scared']]},
+/* 22. o que vai acontecer: planos e futuro */
+{id:'tpack',n:22,eq:'🧳',curta:'Tomorrow at the beach',cheia:'They are going to build a sandcastle.',p:[
+['diz','Tomorrow, the dog and the bunny are going to the beach.','📅 tomorrow|🐶 the dog and the bunny|🏖️ are going to the beach'],
+['escolhe','What are they going to take?',[['🕶️','Sunglasses?','They are going to take sunglasses because it is going to be sunny.','👉 they are going to take|🕶️ sunglasses|❓ because|☀️ it is going to be sunny'],['⚽','A ball?','They are going to take a ball because they want to play.','👉 they are going to take|⚽ a ball|❓ because|🤸 they want to play'],['🍉','Watermelon?','They are going to take watermelon because they are going to be hungry.','👉 they are going to take|🍉 watermelon|❓ because|😋 they are going to be hungry']],'What a good plan!'],
+['monta','Tomorrow, they are going to build a big sandcastle.','📅 tomorrow|👉 they are going to|🏗️ build|🏰 a big sandcastle'],
+['fala','Tomorrow, they are going to build a big sandcastle.','📅 tomorrow|🏗️ they are going to build|🏰 a big sandcastle'],
+['ordem','What are they going to do first?',['tpack','tbeach']],
+['cena','tbeach'],['diz','The next day, they went to the beach and built the biggest sandcastle!','📅 the next day|🏖️ they went to the beach|🏰 the biggest sandcastle'],
+['livre','What are you going to do tomorrow?','That sounds like a great day!','📅 tomorrow|👉 I am going to']]},
+{id:'tdream',n:22,eq:'🚀',curta:'When I grow up',cheia:'He is going to be an astronaut.',p:[
+['diz','Every night, the monkey looks at the moon and dreams.','🌙 every night|🐵 the monkey looks at the moon|💭 and dreams'],
+['fala','When the monkey grows up, he is going to be an astronaut.','🐵 when the monkey grows up|👉 he is going to be|👨‍🚀 an astronaut'],
+['opcoes','How is he going to get to the moon?',[['🚌','bus'],['🚀','rocket'],['⛵','boat']],1,'He is going to fly in a rocket!'],
+['cena','trocket'],['responde','What is the monkey going to do?','He is going to fly to the moon in a big rocket.','👉 he is going to|🌙 fly to the moon|🚀 in a big rocket'],
+['escolhe','What are you going to be when you grow up?',[['👩‍⚕️','A doctor?','When I grow up, I am going to be a doctor because I like to help.','🎂 when I grow up|👩‍⚕️ I am going to be a doctor|❓ because|🤝 I like to help'],['👩‍🎨','An artist?','When I grow up, I am going to be an artist because I love to paint.','🎂 when I grow up|👩‍🎨 I am going to be an artist|❓ because|🖌️ I love to paint'],['👩‍🏫','A teacher?','When I grow up, I am going to be a teacher because I love to learn.','🎂 when I grow up|👩‍🏫 I am going to be a teacher|❓ because|📚 I love to learn']],'You can be anything you want!'],
+['livre','What else do you want to do when you grow up?','Wow! What a beautiful dream!','💭 my dream']]},
+{id:'tclouds',n:22,eq:'⛈️',curta:'The dark clouds',cheia:'They are not going to get wet.',p:[
+['diz','Look at the dark clouds! The elephant and the duck are having a picnic.','☁️ the dark clouds|🐘 the elephant and the duck|🧺 are having a picnic'],
+['acha','Touch the dark clouds!',[68,24,86,14],'☁️'],
+['fala','The sky is dark, so it is going to rain soon.','☁️ the sky is dark|➡️ so|🌧️ it is going to rain soon'],
+['escolhe','What are they going to do?',[['⛺','Make a tent?','They are going to make a tent, so they can stay dry.','👉 they are going to|⛺ make a tent|➡️ so|👍 they can stay dry'],['🏃','Run home?','They are going to run home before it rains.','👉 they are going to|🏠 run home|🌧️ before it rains'],['🌳','Hide under a tree?','They are going to hide under a tree until the rain stops.','👉 they are going to|🌳 hide under a tree|🌧️ until the rain stops']],"Good idea! Let's see what they did!"],
+['cena','ttent'],['diz','They made a tent with the blanket, and they finished the picnic inside!','⛺ they made a tent|🧺 they finished the picnic|👉 inside'],
+['responde','Are they going to get wet?','No, they are not going to get wet because they are inside the tent.','👎 no|💧 they are not going to get wet|❓ because|⛺ they are inside the tent'],
+['livre','What are you going to do on the next rainy day?','I want to do that too!','🌧️ on a rainy day']]},
+/* 23. ontem: contar o que já aconteceu */
+{id:'yshells',n:23,eq:'🐚',curta:'A shell for mom',cheia:'She gave a shell to her mom.',p:[
+['diz','Yesterday, the bunny went to the beach and found five shells.','📅 yesterday|🏖️ the bunny went to the beach|🐚 and found five shells'],
+['responde','What did the bunny do yesterday?','She went to the beach and found five shells.','🏖️ she went to the beach|➡️ and|🐚 found five shells'],
+['cena','yhome'],['diz','Then, she went home and gave the most beautiful shell to her mom.','🏠 then she went home|🎁 and gave|🐚 the most beautiful shell|💛 to her mom'],
+['ordem','What happened first?',['yshells','yhome']],
+['cena','yhome'],['fala','She went home and gave the shell to her mom.','🏠 she went home|🎁 and gave the shell|💛 to her mom'],
+['responde','Why was her mom so happy?','She was happy because the bunny gave her a present.','😊 she was happy|❓ because|🎁 the bunny gave her a present'],
+['livre','What did you do yesterday?','Wow! Thank you for telling me about your day!','📅 yesterday|👉 I']]},
+{id:'ycookies',n:23,eq:'🍪',curta:'The burned cookies',cheia:'They ate fruit and laughed.',p:[
+['diz','Yesterday, the bear and the cat made cookies, but they went out to play.','📅 yesterday|🍪 the bear and the cat made cookies|⚠️ but|⚽ they went out to play'],
+['escolhe','What do you think happened to the cookies?',[['🔥','They burned?','I think the cookies burned because nobody was watching.','🤔 I think|🔥 the cookies burned|❓ because|👀 nobody was watching'],['🐭','A mouse ate them?','I think a mouse ate the cookies when they were outside.','🤔 I think|🐭 a mouse ate the cookies|🚪 when they were outside'],['😋','They were perfect?','I think the cookies were perfect and very sweet.','🤔 I think|🍪 the cookies were perfect|😋 and very sweet']],"Good thinking! Let's find out!"],
+['cena','yburned'],['diz','Oh no! They forgot the cookies in the oven, and the cookies burned!','😮 they forgot the cookies|🔥 in the oven|🍪 and the cookies burned'],
+['fala','They forgot the cookies in the oven, so the cookies burned.','🍪 they forgot the cookies|🔥 in the oven|➡️ so|😮 the cookies burned'],
+['cena','yfruit'],['diz','But they were not sad! They made a fruit salad and laughed together.','😊 they were not sad|🍓 they made a fruit salad|😂 and laughed together'],
+['responde','What did they eat in the end?','In the end, they made a fruit salad and ate it together.','🏁 in the end|🍓 they made a fruit salad|👫 and ate it together'],
+['livre','Tell me about something funny that happened to you!','That is so funny! I love your stories!','😂 it was funny']]},
+{id:'ytooth',n:23,eq:'🦷',curta:'The first tooth',cheia:'He found a shiny coin.',p:[
+['diz','Last night, the puppy lost his first tooth, and he was very proud.','🌙 last night|🐶 the puppy lost|🦷 his first tooth|😊 he was very proud'],
+['fala','Last night, the puppy lost his first tooth.','🌙 last night|🐶 the puppy lost|🦷 his first tooth'],
+['diz','He put the tooth under his pillow and went to sleep.','🦷 he put the tooth|🛏️ under his pillow|😴 and went to sleep'],
+['responde','Where did he put the tooth?','He put the tooth under his pillow and went to sleep.','🦷 he put the tooth|🛏️ under his pillow|😴 and went to sleep'],
+['cena','ycoin'],['diz','When he woke up in the morning, he found a shiny coin!','☀️ when he woke up|🔎 he found|🪙 a shiny coin'],
+['monta','When he woke up, he found a shiny coin.','☀️ when he woke up|🔎 he found|🪙 a shiny coin'],
+['responde','What happened in the morning?','When he woke up, he found a shiny coin.','☀️ when he woke up|🔎 he found|🪙 a shiny coin'],
+['livre','What would you buy with the shiny coin?','What a great idea!','🪙 I would buy']]},
+/* 24. comparar: maior, mais rápido, o melhor */
+{id:'krace',n:24,eq:'🏁',curta:'The big race',cheia:'The rabbit was the fastest.',p:[
+['diz','The giraffe, the rabbit and the turtle are ready for a race.','🦒 the giraffe|🐰 the rabbit|🐢 the turtle|🏁 ready for a race'],
+['fala','The giraffe is taller than the rabbit, and the turtle is the shortest.','🦒 the giraffe is taller|🐰 than the rabbit|🐢 the turtle is the shortest'],
+['escolhe','Who do you think is going to win?',[['🐰','The rabbit?','I think the rabbit is going to win because he is faster than the turtle.','🐰 I think the rabbit|🏆 is going to win|❓ because|💨 he is faster than the turtle'],['🦒','The giraffe?','I think the giraffe is going to win because she has the longest legs.','🦒 I think the giraffe|🏆 is going to win|❓ because|🦵 she has the longest legs'],['🐢','The turtle?','I think the turtle is going to win because she never stops.','🐢 I think the turtle|🏆 is going to win|❓ because|💪 she never stops']],'Ready, set, go!'],
+['cena','kfinish'],['diz','The rabbit was the fastest, but he waited for the turtle, and they finished together!','🐰 the rabbit was the fastest|🤝 but he waited|🐢 for the turtle|🏁 they finished together'],
+['responde','Who was faster, the rabbit or the turtle?','The rabbit was faster than the turtle, but he waited for her.','🐰 the rabbit was faster|🐢 than the turtle|🤝 but he waited for her'],
+['livre','Are you faster than your friends? Tell me about it!','Wow! I want to race with you!','💨 I am faster']]},
+{id:'kboxes',n:24,eq:'🎁',curta:'Three presents',cheia:'The smallest box had the best surprise.',p:[
+['diz','There are three presents, and the monkey can choose only one.','🎁 three presents|🐵 the monkey|☝️ can choose only one'],
+['acha','Touch the biggest present!',[32,72],'🎁'],['acha','Now, touch the smallest present!',[77,82],'🎁'],
+['fala','The red box is bigger than the blue box, and the golden box is the smallest.','🟥 the red box is bigger|🟦 than the blue box|🟨 the golden box is the smallest'],
+['escolhe','Which box would you choose?',[['🟥','The red box?','I would choose the red box because it is the biggest.','👉 I would choose|🟥 the red box|❓ because|🐘 it is the biggest'],['🟦','The blue box?','I would choose the blue box because it is not too big and not too small.','👉 I would choose|🟦 the blue box|❓ because|👌 not too big and not too small'],['🟨','The golden box?','I would choose the golden box because it is the most beautiful.','👉 I would choose|🟨 the golden box|❓ because|✨ it is the most beautiful']],"Good choice! Let's see what the monkey did!"],
+['cena','kopen'],['diz','The monkey chose the smallest box, and it had the best surprise!','🐵 the monkey chose|🟨 the smallest box|🎉 it had the best surprise'],
+['responde','What was inside the smallest box?','There was a shining star inside the smallest box.','⭐ there was a shining star|🟨 inside the smallest box'],
+['livre','What is the best present you ever got?','That is the best present ever!','🎁 the best present']]},
+{id:'kplaces',n:24,eq:'🐧',curta:'The penguin on vacation',cheia:'The beach is hotter than the snow.',p:[
+['diz','The penguin lives in the snow, and the lion lives where it is hot.','🐧 the penguin|❄️ lives in the snow|🦁 the lion|☀️ lives where it is hot'],
+['fala',"The penguin's home is colder than the lion's home.","🐧 the penguin's home|❄️ is colder|🦁 than the lion's home"],
+['opcoes','Which one is the coldest?',[['🍲','soup'],['🌞','sun'],['🧊','ice']],2,'The ice is the coldest!'],
+['cena','kvisit'],['diz','One day, the penguin visited the lion, and they ate the biggest ice cream in the world!','📅 one day|🐧 the penguin visited the lion|🍦 the biggest ice cream'],
+['fala','The penguin thinks ice cream is better than snow.','🐧 the penguin thinks|🍦 ice cream|👍 is better than|❄️ snow'],
+['responde','Why did the penguin like the ice cream?','He liked it because it was colder and sweeter than snow.','🐧 he liked it|❓ because|❄️ it was colder|🍬 and sweeter than snow'],
+['livre','Which is better, the beach or the snow? Tell me why!','I love how you explain things!','👍 it is better|❓ because']]},
+/* 25. resolver problemas: a ideia dela muda a cena */
+{id:'rriver',n:25,eq:'🌉',curta:'The broken bridge',cheia:'They crossed the river.',p:[
+['diz','The bridge is broken, so the cat and the dog cannot cross the river.','🌉 the bridge is broken|➡️ so|🐱 the cat and the dog|🌊 cannot cross the river'],
+['responde','What is the problem?','They cannot cross the river because the bridge is broken.','🌊 they cannot cross the river|❓ because|🌉 the bridge is broken'],
+['cria','a','You are the helper! What can they do?',[
+['🛶','Make a boat?','boat',{f:'They can make a boat because there is a lot of wood.',p:'👉 they can|🛶 make a boat|❓ because|🪵 there is a lot of wood',r:'They made a boat with the wood, and they crossed the river!',q:'🛶 they made a boat|🌊 they crossed the river',w:'They made a boat, so they crossed the river.',x:'🛶 they made a boat|➡️ so|🌊 they crossed the river'}],
+['🐘','Ask the elephant?','elephant',{f:'They can ask the elephant for help because he is very strong.',p:'👉 they can|🐘 ask the elephant for help|❓ because|💪 he is very strong',r:'The elephant carried them on his back, and they crossed the river!',q:'🐘 the elephant carried them|🌊 they crossed the river',w:'The elephant helped them, so they crossed the river.',x:'🐘 the elephant helped them|➡️ so|🌊 they crossed the river'}],
+['🎈','Fly with balloons?','balloons',{f:'They can fly over the river if they have a lot of balloons.',p:'👉 they can|🌊 fly over the river|🎈 if they have a lot of balloons',r:'They used a lot of balloons, and they flew over the river!',q:'🎈 they used balloons|🌊 they flew over the river',w:'They used balloons, so they flew over the river.',x:'🎈 they used balloons|➡️ so|🌊 they flew over the river'}]],"What a smart idea!"],
+['fala','{a.f}','{a.p}'],
+['cena','rriver{a.s}'],['diz','{a.r}','{a.q}'],
+['responde','How did they solve the problem?','{a.w}','{a.x}'],
+['livre','Tell me another idea to cross the river!','Wow! You are so good at solving problems!','💡 another idea']]},
+{id:'rkite',n:25,eq:'🪁',curta:'The kite in the tree',cheia:'They got the kite back.',p:[
+['diz','The bunny was flying her kite, but the wind blew, and now it is in a tall tree.','🐰 the bunny|💨 the wind blew|🪁 the kite|🌳 is in a tall tree'],
+['responde','Why is the bunny sad?','She is sad because her kite is in a tall tree.','🐰 she is sad|❓ because|🪁 her kite|🌳 is in a tall tree'],
+['cria','a','Who can help the bunny?',[
+['🦒','The giraffe?','giraffe',{f:'If the giraffe helps, she can get the kite with her long neck.',p:'❓ if the giraffe helps|🪁 she can get the kite|🦒 with her long neck',r:'The giraffe got the kite with her long neck! The bunny said thank you!',q:'🦒 the giraffe|🪁 got the kite|🙏 thank you',w:'The giraffe helped because she is the tallest.',x:'🦒 the giraffe helped|❓ because|⬆️ she is the tallest'}],
+['🐵','The monkey?','monkey',{f:'If the monkey helps, he can climb the tree and get the kite.',p:'❓ if the monkey helps|🌳 he can climb the tree|🪁 and get the kite',r:'The monkey climbed the tree and got the kite! The bunny said thank you!',q:'🐵 the monkey|🌳 climbed the tree|🙏 thank you',w:'The monkey helped because he can climb very well.',x:'🐵 the monkey helped|❓ because|🌳 he can climb very well'}],
+['🐻','The bear?','bear',{f:'If the bear helps, he can bring a ladder and get the kite.',p:'❓ if the bear helps|🪜 he can bring a ladder|🪁 and get the kite',r:'The bear brought a ladder and got the kite! The bunny said thank you!',q:'🐻 the bear|🪜 brought a ladder|🙏 thank you',w:'The bear helped because he had a long ladder.',x:'🐻 the bear helped|❓ because|🪜 he had a long ladder'}]],'What a smart idea!'],
+['fala','{a.f}','{a.p}'],
+['cena','rkite{a.s}'],['diz','{a.r}','{a.q}'],
+['responde','Who helped the bunny, and why?','{a.w}','{a.x}'],
+['livre','Tell me about a time when you helped someone!','You have a big heart! I am proud of you!','🤝 I helped']]},
+{id:'rrain',n:25,eq:'🌧️',curta:'If it rains',cheia:'They had fun in the rain.',p:[
+['diz','The friends want to play outside, but it is raining a lot.','👫 the friends|⚽ want to play outside|🌧️ but it is raining a lot'],
+['fala','They want to play outside, but it is raining a lot.','⚽ they want to play outside|⚠️ but|🌧️ it is raining a lot'],
+['cria','a','What can we do if it rains?',[
+['🏰','Build a fort?','fort',{f:'If it rains, we can build a fort in the living room.',p:'🌧️ if it rains|🏰 we can build a fort|🛋️ in the living room',r:'They built a fort with blankets and told stories inside!',q:'🏰 they built a fort|📖 and told stories',w:'They stayed inside and built a fort with blankets.',x:'🏠 they stayed inside|➡️ and|🏰 built a fort with blankets'}],
+['👢','Jump in puddles?','puddles',{f:'If it rains, we can put on our boots and jump in the puddles.',p:'🌧️ if it rains|👢 we can put on our boots|💦 and jump in the puddles',r:'They put on their boots and jumped in all the puddles!',q:'👢 they put on their boots|💦 and jumped in the puddles',w:'They put on their boots and jumped in the puddles.',x:'👢 they put on their boots|➡️ and|💦 jumped in the puddles'}],
+['🎂','Bake a cake?','cake',{f:'If it rains, we can stay inside and bake a cake together.',p:'🌧️ if it rains|🏠 we can stay inside|🎂 and bake a cake together',r:'They baked a chocolate cake together, and it was delicious!',q:'🎂 they baked a cake|😋 it was delicious',w:'They stayed inside and baked a chocolate cake.',x:'🏠 they stayed inside|➡️ and|🎂 baked a chocolate cake'}]],'What a smart idea!'],
+['fala','{a.f}','{a.p}'],
+['cena','rrain{a.s}'],['diz','{a.r}','{a.q}'],
+['responde','What did they do when it rained?','{a.w}','{a.x}'],
+['livre','What do you do if your friend is sad?','You are a wonderful friend!','💛 if my friend is sad']]},
+/* 26. ela cria a história: escolhe quem, onde e como termina, e conta sozinha do começo ao fim */
+{id:'shero',im:'sherocatcastle',n:26,eq:'🦸',curta:'My hero',cheia:'I made my own story!',p:[
+['cria','a','You are the writer today! Who is the hero of your story?',[['🐱','A brave cat?','cat',{h:'a brave cat',t:'the cat'}],['🐻','A funny bear?','bear',{h:'a funny bear',t:'the bear'}],['🐰','A little bunny?','bunny',{h:'a little bunny',t:'the bunny'}]],'Great choice!'],
+['cria','b','Where does the story happen?',[['🏰','In a castle?','castle',{g:'went to a magic castle',l:'🏰 went to a magic castle'}],['🌊','Under the sea?','sea',{g:'went to the bottom of the sea',l:'🌊 went to the bottom of the sea'}],['🌙','On the moon?','moon',{g:'went to the moon in a rocket',l:'🌙 went to the moon in a rocket'}]],'Great choice!'],
+['cena','shero{a.s}{b.s}'],['fala','Once upon a time, {a.h} {b.g}.','📖 once upon a time|{a.e} {a.h}|{b.l}'],
+['cria','c','What happened next?',[['💎','A treasure?','treasure',{g:'found a golden treasure',l:'💎 found a golden treasure'}],['🐲','A baby dragon?','dragon',{g:'made friends with a baby dragon',l:'🐲 made friends with a baby dragon'}],['💃','A big party?','party',{g:'danced all night at a big party',l:'💃 danced all night at a big party'}]],'I love your story!'],
+['cena','send{a.s}{c.s}'],['fala','Then, {a.t} {c.g}.','➡️ then|{a.e} {a.t}|{c.l}'],
+['sozinha','Now tell me the whole story, from the beginning to the end!',['shero{a.s}{b.s}','send{a.s}{c.s}'],'What a wonderful story! You are a real writer!']]},
+{id:'sdragon',im:'sdragoncold',n:26,eq:'🐲',curta:'The little dragon',cheia:'I made a dragon story!',p:[
+['diz','This is the little dragon, and today he has a problem.','🐲 the little dragon|⚠️ has a problem'],
+['cria','a','What is his problem?',[['🥶','He is cold?','cold',{f:'The little dragon was cold because he could not make fire.',p:'🐲 the little dragon|🥶 was cold|❓ because|🔥 he could not make fire'}],['🍽️','He is hungry?','hungry',{f:'The little dragon was hungry because he lost his lunch.',p:'🐲 the little dragon|🍽️ was hungry|❓ because|🧺 he lost his lunch'}],['😢','He is lonely?','lonely',{f:'The little dragon was lonely because he had no friends.',p:'🐲 the little dragon|😢 was lonely|❓ because|👫 he had no friends'}]],'Poor little dragon!'],
+['cena','sdragon{a.s}'],['fala','{a.f}','{a.p}'],
+['cria','b','Who is going to help him?',[['🧚','A kind fairy?','fairy',{h:'a kind fairy'}],['🐘','A strong elephant?','elephant',{h:'a strong elephant'}],['🐵','A clever monkey?','monkey',{h:'a clever monkey'}]],'Great choice!'],
+['cena','shelp{b.s}'],['fala','But {b.h} came to help him.','⚠️ but|{b.e} {b.h}|🤝 came to help him'],
+['cria','c','How does your story end?',[['🥞','With pancakes?','pancakes',{g:'they ate pancakes and laughed together',l:'🥞 they ate pancakes|😂 and laughed together'}],['✨','With the stars?','stars',{g:'they looked at the stars together',l:'✨ they looked at the stars|👫 together'}],['🎵','With a song?','song',{g:'they sang a beautiful song together',l:'🎵 they sang a beautiful song|👫 together'}]],'I love your story!'],
+['cena','sfim{b.s}{c.s}'],['fala','In the end, {c.g}.','🏁 in the end|{c.l}'],
+['sozinha','Now tell me the whole story, from the beginning to the end!',['sdragon{a.s}','shelp{b.s}','sfim{b.s}{c.s}'],'What a wonderful story! You are a real writer!']]},
+{id:'suni',im:'sunicandy',n:26,eq:'🦄',curta:'Uni and I',cheia:'Our own adventure!',p:[
+['diz','This story is about you and me! We are going on an adventure!','🦄 you and me|🗺️ on an adventure'],
+['cria','a','Where do we go?',[
+['🍭','To candy land?','candy',{g:'went to candy land',l:'🍭 went to candy land',e1:'🍫',l1:'A chocolate river?',g1:'a chocolate river',e2:'🍪',l2:'A cookie house?',g2:'a house made of cookies'}],
+['🐠','To the ocean?','ocean',{g:'went deep into the ocean',l:'🐠 went deep into the ocean',e1:'🐋',l1:'A friendly whale?',g1:'a friendly whale',e2:'🧜‍♀️',l2:'A little mermaid?',g2:'a little mermaid'}],
+['🌴','To the jungle?','jungle',{g:'went to the jungle',l:'🌴 went to the jungle',e1:'🐯',l1:'A sleeping tiger?',g1:'a sleeping tiger',e2:'🦜',l2:'A talking parrot?',g2:'a talking parrot'}]],'I am so excited!'],
+['cena','suni{a.s}'],['fala','One day, Uni and I {a.g}.','📅 one day|🦄 Uni and I|{a.l}'],
+['cria','b','What did we see there?',[['{a.e1}','{a.l1}','1',{h:'{a.g1}'}],['{a.e2}','{a.l2}','2',{h:'{a.g2}'}]],'Wow! That is amazing!'],
+['cena','suni{a.s}{b.s}'],['fala','We were surprised because we saw {b.h}.','😮 we were surprised|❓ because|{b.e} we saw {b.h}'],
+['cria','c','How does our adventure end?',[['📸','With a photo?','photo',{g:'we took a photo, so we will always remember',l:'📸 we took a photo|➡️ so|💖 we will always remember'}],['🎁','With a present?','present',{g:'we brought a present home for the family',l:'🎁 we brought a present|🏠 home for the family'}],['😴','With a good sleep?','sleep',{g:'we came home and slept like babies',l:'🏠 we came home|😴 and slept like babies'}]],'I love our story!'],
+['cena','sunifim{c.s}'],['fala','In the end, {c.g}.','🏁 in the end|{c.l}'],
+['sozinha','Now tell me the whole story, from the beginning to the end!',['suni{a.s}','suni{a.s}{b.s}','sunifim{c.s}'],'What a wonderful story! You are a real writer!']]}
 ];
 /* perguntas soltas: só aparecem na lição surpresa, de vez em quando */
 const SOLTAS=[

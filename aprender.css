@@ -147,3 +147,9 @@
 
 .au-presente.au-mix{background:linear-gradient(90deg,#7657ff,#c455ea);color:#fff;animation:none}
 #aula .au-op.posta{opacity:.35;transform:scale(.88)}
+
+/* a história inteira em quadros, para ela contar sozinha */
+.au-quadros{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:2%;padding:2%;align-content:center;justify-content:center;background:#2b2150;counter-reset:q}
+.au-quadros img{width:47%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:3px solid #fff}
+/* histórias com muitos passos: a fileira encolhe em vez de alargar a tela no celular */
+@media (max-width:620px) and (orientation:portrait){#aula .au-top{gap:8px;min-width:0}#aula.novo .au-passos{flex:1;min-width:0;gap:3px;justify-content:center}#aula.novo .au-passos i{flex:0 1 36px;min-width:0;width:auto;height:auto;aspect-ratio:1;font-size:clamp(11px,3.4vw,17px)}#aula .au-volta,#aula .au-ouvir{flex-shrink:0}#aula .au-passos i.on{transform:scale(1.1)}}

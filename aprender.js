@@ -20,7 +20,7 @@ const NIVEIS=HISTORIAS.NIVEIS;
 C.push(...HISTORIAS.H.map(c=>({...c,img:`aula/${c.im||c.id}.jpg`})));
 const FALA_NIVEL={5:"Let's learn colors!",6:"Let's learn numbers!",7:"Let's learn where things are!",8:"Let's learn about feelings!",9:"Let's have a conversation!",10:"Let's tell big stories!",
 11:"Let's talk about family!",12:"Let's talk about the weather!",13:"Let's learn opposites!",14:"Let's go to the farm!",15:"Let's go for a ride!",16:"Let's talk about our day!",17:"Let's learn about jobs!",18:"Let's be good friends!",19:"Let's have a big conversation!",20:"Let's make your storybook!",
-21:'My body!',22:"Let's dress up!",23:"Let's go on an adventure!",24:"Let's eat something yummy!",25:"Let's move!",26:"Let's be good friends!"};
+21:"Let's solve a mystery!",22:"Let's plan for tomorrow!",23:"Let's talk about yesterday!",24:"Let's compare!",25:"Let's solve a problem!",26:"Let's make your own story!"};
 const partir=p=>typeof p==='string'?p.split('|').map(x=>{const i=x.startsWith('<')?x.lastIndexOf('>')+1:x.indexOf(' ');return [x.slice(0,i),x.slice(i+1)]}):p;
 const VERBOS={playing:'🤸',eating:'😋',sleeping:'😴',reading:'📖',jumping:'🦘',swimming:'🏊'};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -67,7 +67,7 @@ function fechar(){vivo++;if(parada){parada();parada=null}window.Voz&&Voz.parar()
 function sair(){fechar();U.go('learn')}
 
 const UNI=n=>`uni/${n}-${window.PARADA?'s':'l'}.webp`;
-const ICO={toque:'👆',acha:'👆',conta:'🔢',opcoes:'🤔',fala:'🎤',responde:'💬',escolhe:'👉',livre:'💖',ordem:'🔀',diz:'👂',monta:'🧩',qual:'🔎'};
+const ICO={toque:'👆',acha:'👆',conta:'🔢',opcoes:'🤔',fala:'🎤',responde:'💬',escolhe:'👉',livre:'💖',ordem:'🔀',diz:'👂',cria:'💡',sozinha:'📖',monta:'🧩',qual:'🔎'};
 function palco(c,icones=['👀','👆','🎤','🎬']){
 cena=c.img;
 el.innerHTML=`<div class="au-top"><button class="au-volta" aria-label="Back">←</button><div class="au-passos">${icones.map(e=>`<i>${e}</i>`).join('')}</div><button class="au-ouvir" aria-label="Listen again">🔊</button></div>
@@ -146,7 +146,7 @@ $('.au-escolha').innerHTML='';el.classList.remove('escolha');return true;
 }
 
 /* 3. falar: ela grava a própria voz; para sozinho quando faz silêncio */
-async function gravar(id,livre){
+async function gravar(id,livre,longa){
 let fluxo;try{fluxo=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return {semMic:true}}
 if(id!==vivo){fluxo.getTracks().forEach(t=>t.stop());return {}}
 const AC=new (window.AudioContext||window.webkitAudioContext)();await AC.resume().catch(()=>{});
@@ -161,18 +161,18 @@ an.getFloatTimeDomainData(dados);let s=0;for(const v of dados)s+=v*v;const rms=M
 barras.forEach((b,i)=>b.style.height=Math.min(100,12+rms*900*(.6+.4*Math.sin(t/90+i)))+'%');
 if(t<250){ruido=Math.max(ruido,rms);return}
 if(rms>Math.max(.025,ruido*2.5)){falou=true;quieto=0}else quieto+=80;
-if(falou&&quieto>(livre?2200:1300)||t>(livre?20000:8000)||!falou&&t>(livre?9000:6000))acabar();
+if(falou&&quieto>(longa?3500:livre?2200:1300)||t>(longa?45000:livre?20000:8000)||!falou&&t>(longa?12000:livre?9000:6000))acabar();
 },80);
 const acabar=()=>{clearInterval(tick);parada=null;rec.onstop=fim;try{rec.stop()}catch(e){fim()}fluxo.getTracks().forEach(t=>t.stop());AC.close()};
 parada=acabar;
 const b=el.querySelector('.au-mic');if(b)b.onclick=acabar;
 });
-return {falou,url:pedacos.length?URL.createObjectURL(new Blob(pedacos,{type:rec.mimeType})):null};
+return {falou,dur:performance.now()-t0,url:pedacos.length?URL.createObjectURL(new Blob(pedacos,{type:rec.mimeType})):null};
 }
-function ouvirDela(url){return new Promise(r=>{const a=new Audio(url);let t=setTimeout(r,21000);const f=()=>{clearTimeout(t);r()};a.onended=f;a.onerror=f;a.play().catch(f)})}
+function ouvirDela(url){return new Promise(r=>{const a=new Audio(url);let t=setTimeout(r,48000);const f=()=>{clearTimeout(t);r()};a.onended=f;a.onerror=f;a.play().catch(f)})}
 /* o.q: ela responde sozinha a uma pergunta (a lâmpada ajuda). o.livre: resposta aberta. Sem o.q: repete com a Uni. */
 async function falar(frase,partes,id,o={}){
-const {q,livre}=o,dica=!q;
+const {q,livre,imgs}=o,dica=!q;
 legenda(q?[...partir(partes).slice(0,1),['❓','']]:partes);
 const acende=ms=>[...el.querySelectorAll('.au-frase span')].forEach((s,i)=>{s.classList.remove('lido');setTimeout(()=>s.classList.add('lido'),200+i*ms)});
 acende(650);
@@ -198,7 +198,7 @@ $('.au-ouvir').onclick=()=>U.say(q);pronto();
 await toque;if(id!==vivo)return false;
 window.Voz&&Voz.parar();try{speechSynthesis.cancel()}catch(e){}U.chime(true);await dorme(450);if(id!==vivo)return false;
 $('.au-acao').innerHTML=`<button class="au-mic ouvindo" aria-label="Done"><em>👂</em></button><div class="au-ondas">${'<i></i>'.repeat(9)}</div><p>I'm listening!</p>`;
-const g=await gravar(id,livre);if(id!==vivo)return false;
+const g=await gravar(id,livre,!!imgs);if(id!==vivo)return false;
 if(g.semMic){
 $('.au-acao').innerHTML='<button class="au-grande pulsa" aria-label="I said it"><em>✅</em></button><p>Say it, then tap!</p>';
 await new Promise(r=>$('.au-grande').onclick=r);if(id!==vivo)return false;$('.au-acao').innerHTML='';
@@ -206,7 +206,7 @@ if(!livre)filme.push({img:cena,q,frase,partes});
 if(!await diz('Great job!',id))return false;if(q&&!livre){legenda(partes);acende(300);return diz(frase,id)}return true;
 }
 if(!g.falou&&tentativas++<1){ajudou=!livre;if(!await diz("Good try! Let's try again!",id))return false;continue}
-const item={img:cena,q,frase,partes,livre};
+const item={img:cena,q,frase,partes,livre,imgs,dur:g.dur};
 if(g.falou&&g.url){
 item.voz=vozes[frase]=g.url;U.conta('fala');
 $('.au-acao').innerHTML='<div class="au-mic toca"><em>🎧</em></div><p>That was you!</p>';
@@ -238,6 +238,10 @@ if(ouvindo&&!await diz('Tap the picture!',id))return -1;
 const i=await feito;if(id!==vivo)return -1;await dorme(450);if(id!==vivo)return -1;
 $('.au-escolha').innerHTML='';el.classList.remove('escolha');return i;
 }
+/* escolhas dela na história: {a.f} vira o texto da opção escolhida */
+let escolhas={};
+const troca=v=>typeof v==='string'?v.replace(/\{(\w)\.(\w+)\}/g,(t,k,c)=>escolhas[k]&&escolhas[k][c]!=null?escolhas[k][c]:t):Array.isArray(v)?v.map(troca):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,troca(x)])):v;
+const carregar=nome=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=`aula/${nome}.jpg`});
 function trocar(nome){cena=`aula/${nome}.jpg`;$('.au-pontos').innerHTML='';$('.au-foto').src=cena}
 
 /* os passos das histórias novas (níveis 5 a 20) */
@@ -262,7 +266,15 @@ async escolhe([,q,ops,resp],id){
 const i=await escolher(ops,-1,q,id,false);if(i<0)return false;const [,,f,partes]=ops[i];
 if(!await falar(f,partes,id))return false;filme.length&&(filme[filme.length-1].q=q);return diz(resp,id)},
 async livre([,q,resp,partes],id){return await falar(q,partes,id,{q,livre:true})&&diz(resp,id)},
-async cena([,nome],id){trocar(nome);U.chime(true);await dorme(700);return id===vivo},
+async cria([,k,q,ops,resp],id){
+const i=await escolher(ops.map(o=>[o[0],o[1]]),-1,q,id,false);if(i<0)return false;
+escolhas[k]={e:ops[i][0],s:ops[i][2],...ops[i][3]};return diz(resp,id)},
+/* os quadros da história ficam na tela e ela conta tudo sozinha, com tempo para pensar */
+async sozinha([,q,nomes,resp],id){
+$('.au-pontos').innerHTML=`<div class="au-quadros">${nomes.map(n=>`<img src="aula/${n}.jpg" alt="">`).join('')}</div>`;
+const ok=await falar(q,'📖 my story',id,{q,livre:true,imgs:nomes});if(!ok)return false;
+if(!await diz(resp,id))return false;$('.au-pontos').innerHTML='';return true},
+async cena([,nome],id){await Promise.race([carregar(nome),dorme(2500)]);if(id!==vivo)return false;trocar(nome);U.chime(true);await dorme(700);return id===vivo},
 async ordem([,q,nomes],id){return await escolher(nomes.map(n=>[`aula/${n}.jpg`,'']),0,q,id)>=0&&diz('Great job!',id)},
 async qual([,q,nomes],id){return await escolher(nomes.map(n=>[`aula/${n}.jpg`,'']),0,q,id)>=0&&diz('Great job!',id)},
 /* montar a frase: ela ouve e toca os desenhos na ordem em que as palavras aparecem */
@@ -285,10 +297,12 @@ async function roteiro(c,vez,id){
 /* repetindo a história, sobra só a parte em que ela fala */
 const P=c.p.filter(p=>!vez||!['toque','opcoes','acha','qual'].includes(p[0])),vis=P.filter(p=>p[0]!=='cena');
 palco(c,[...vis.map(p=>ICO[p[0]]),'🎬']);el.classList.add('novo');
-c.p.forEach(p=>{if(p[0]==='cena')new Image().src=`aula/${p[1]}.jpg`});
+escolhas={};
+const prepara=()=>c.p.forEach(p=>{const n=p[0]==='cena'&&troca(p[1]);if(n&&!n.includes('{'))carregar(n)});prepara();
 for(const p of P){
 if(p[0]!=='cena')passo(vis.indexOf(p));$('.au-acao').innerHTML='';
-if(!await PASSOS[p[0]](p,id))return false;
+if(!await PASSOS[p[0]](troca(p),id))return false;
+if(p[0]==='cria')prepara();
 }
 passo(vis.length);return historia(id,false);
 }
@@ -299,14 +313,17 @@ $('.au-pontos').innerHTML='';$('.au-acao').innerHTML='';$('.au-frase').innerHTML
 const foto=$('.au-foto');foto.classList.remove('viva');el.classList.add('filme');
 if(!await diz("Now let's watch our story!",id))return false;
 foto.classList.add('cine');
+/* quando ela contou a história inteira sozinha, o filme é só dela */
+if(filme.some(f=>f.imgs&&f.voz))filme=filme.filter(f=>f.imgs);
 for(const f of filme){
 if(!f.voz&&f.livre)continue;
 if(cena!==f.img){cena=f.img;foto.src=cena}
 legenda(f.partes);el.querySelectorAll('.au-frase span').forEach(s=>s.classList.add('lido'));
 /* níveis novos: a Uni pergunta e quem conta é ela */
-if(f.q&&!await diz(f.q,id))return false;
+if(f.q&&!f.imgs&&!await diz(f.q,id))return false;
 if((junto||!f.voz)&&!f.livre&&!await diz(f.frase,id))return false;
-if(f.voz){$('.au-uni').classList.add('quieta');$('.au-acao').innerHTML='<div class="au-mic toca"><em>🌟</em></div>';await ouvirDela(f.voz);if(id!==vivo)return false;$('.au-acao').innerHTML='';$('.au-uni').classList.remove('quieta')}
+if(f.voz){$('.au-uni').classList.add('quieta');$('.au-acao').innerHTML='<div class="au-mic toca"><em>🌟</em></div>';let vira=0,k=0;if(f.imgs){const mostra=()=>{cena=`aula/${f.imgs[k]}.jpg`;foto.src=cena};mostra();vira=setInterval(()=>{if(id===vivo&&k<f.imgs.length-1){k++;mostra()}},Math.max(1200,(f.dur||6000)/f.imgs.length))}
+await ouvirDela(f.voz);clearInterval(vira);if(id!==vivo)return false;$('.au-acao').innerHTML='';$('.au-uni').classList.remove('quieta')}
 await dorme(500);if(id!==vivo)return false;
 }
 return true;
@@ -314,10 +331,12 @@ return true;
 
 /* lição surpresa: de vez em quando, um cartão à parte com 3 perguntas de histórias já feitas e 1 pergunta solta. Nunca entra no meio de uma história. */
 const nFeitas=()=>C.filter(c=>feitas()[c.id]).length;
-const temMistura=()=>nFeitas()>=6&&nFeitas()-(U.S().mixEm||0)>=5;
+const temMistura=()=>{const n=nFeitas();if((U.S().mixEm||0)>n)U.S().mixEm=n;return n>=6&&n-(U.S().mixEm||0)>=5};
+/* passos que dependem de uma escolha dela não servem para revisar */
+const revisaveis=v=>{const cand=[];let im=v.im||v.id;v.p.forEach(p=>{if(p[0]==='cena')im=p[1];if(['opcoes','acha','responde'].includes(p[0])&&!JSON.stringify([im,p]).includes('{'))cand.push([im,p])});return cand};
 async function mistura(){
 const id=++vivo,S=U.S();montar();filme=[];
-const v=C.filter(c=>feitas()[c.id]).sort(()=>Math.random()-.5).slice(0,3),k=S.mixN||0,solta=HISTORIAS.SOLTAS[k%HISTORIAS.SOLTAS.length];
+const v=C.filter(c=>feitas()[c.id]&&(!c.p||revisaveis(c).length)).sort(()=>Math.random()-.5).slice(0,3),k=S.mixN||0,solta=HISTORIAS.SOLTAS[k%HISTORIAS.SOLTAS.length];
 for(let i=0;i<v.length;i++){if(!await revisar(v[i],id,i,!i))return;filme=[];await dorme(350);if(id!==vivo)return}
 palco({img:`aula/${solta[0]}.jpg`},['💭','💭','💭','💖']);passo(3);
 if(!await PASSOS.livre(['livre',...solta.slice(1)],id))return;
@@ -333,7 +352,7 @@ palco(v,['💭','💭','💭','💖']);passo(vezN);
 if(abre&&!await diz('Do you remember?',id))return false;
 if(!v.p){const q=`Where is the ${v.obj}?`;legenda([['💭',q]]);$('.au-frase span').classList.add('lido');const espera=tocarEm(v.po,q,id);
 if(!await diz(q,id))return false;await espera;return id===vivo&&diz(v.cheia,id)}
-const cand=[];let im=v.im||v.id;v.p.forEach(p=>{if(p[0]==='cena')im=p[1];if(['opcoes','acha','responde'].includes(p[0]))cand.push([im,p])});
+const cand=revisaveis(v);
 if(!cand.length)return true;const [nome,p]=cand[Math.floor(Math.random()*cand.length)];trocar(nome);
 return PASSOS[p[0]](p,id);
 }
@@ -360,12 +379,12 @@ passo(3);if(!await historia(id,!vez))return;
 }
 feitas()[c.id]=ja+1;(U.S().auD=U.S().auD||{})[c.id]=Date.now();U.conta('story');U.bump({study:35});U.save();U.addStar(vez?1:3);U.bump({fun:8});
 el.classList.add('fim');
-const subiu=!ja&&C.filter(x=>x.n===c.n).every(x=>feitas()[x.id]);
+const subiu=!ja&&C.filter(x=>x.n===c.n).every(x=>feitas()[x.id]),premia=subiu&&!(U.S().pres||{})[c.n];
 if(subiu)$('.au-pontos').innerHTML=`<div class="au-chega"><em>🏆</em><b>Level ${c.n}</b><span>${NIVEIS[c.n-1].n}</span></div>`;
 $('.au-frase').innerHTML='';
-$('.au-acao').innerHTML=`<div class="au-estrelas">⭐⭐⭐</div><button class="au-op mapa" aria-label="Stories"><em>🗺️</em></button>${subiu?'<button class="au-grande pulsa vai" aria-label="Open your present"><em>🎁</em></button>':i+1<C.length?'<button class="au-grande pulsa vai" aria-label="Next story"><em>▶️</em></button>':''}`;
-$('.mapa').onclick=sair;const v=el.querySelector('.vai');if(v)v.onclick=()=>subiu?presente(c.n):abrir(i+1);
-if(subiu&&await diz('Level up! You finished the level!',id)){await dorme(300);if(id===vivo)presente(c.n);return}
+$('.au-acao').innerHTML=`<div class="au-estrelas">⭐⭐⭐</div><button class="au-op mapa" aria-label="Stories"><em>🗺️</em></button>${premia?'<button class="au-grande pulsa vai" aria-label="Open your present"><em>🎁</em></button>':i+1<C.length?'<button class="au-grande pulsa vai" aria-label="Next story"><em>▶️</em></button>':''}`;
+$('.mapa').onclick=sair;const v=el.querySelector('.vai');if(v)v.onclick=()=>premia?presente(c.n):abrir(i+1);
+if(premia&&await diz('Level up! You finished the level!',id)){await dorme(300);if(id===vivo)presente(c.n);return}
 diz(subiu?'Level up! You finished the level! You are amazing!':'You did it! You are amazing!',id);
 }
 document.addEventListener('click',e=>{if(e.target.closest('.nb')&&el&&el.classList.contains('on'))fechar()},true);
