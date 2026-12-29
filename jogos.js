@@ -37,7 +37,8 @@ let livre=1;while(feitas[livre])livre++;
 let h='';
 for(let i=1;i<=J.n;i++){const s=feitas[i]||0,ok=i<=livre;
 h+=`<button class="j-fase ${ok?'':'lock'} ${i===livre?'agora':''}" data-n="${i}"><b>${ok?i:'🔒'}</b><small>${'⭐'.repeat(s)}</small></button>`}
-tela(`${J.ic} ${J.nome}`,`<div class="j-mapa">${h}</div>`,fechar);
+tela(`${J.ic} ${J.nome}`,`<div class="j-mapa">${g==='acha'?topoAcha(livre):''}${h}</div>`,fechar);
+if(g==='acha')ligaTopo(livre);
 el.querySelectorAll('.j-fase').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(n>livre){U.say("This level is locked. Finish the one before!");return}fase(g,n)});
 const at=$('.j-fase.agora');at&&at.scrollIntoView({block:'center'});
 }
@@ -404,17 +405,57 @@ const nome=ORDEM[(n-1)%20],grau=GRAU(n);
 /* unicórnios de outra cor: poucos no começo, até 7 no fim */
 let falsas=n<=2?0:n<=5?2:n<=10?3:n<=20?4:n<=30?5:n<=40?6:7;
 const vagos=CENAS[nome].length,q=Math.max(6,Math.min(n<=3?6:n<=8?7:n<=14?8:9,vagos-falsas));falsas=Math.min(falsas,vagos-q);
-const L=CENAS[nome].map(b=>{const g=grau===2?b[8]:grau===1?b[7]:0;return g?[...g,(g[0]+g[2])/2,(g[1]+g[3])/2,b[6],grau]:[...b.slice(0,7),0]});
+procura(n,id,nome,sorteia1(nome,grau,q,falsas,0),q,null);
+}
 /* espalha pela cena toda, sem repetir pose nem canto */
+function sorteia1(nome,grau,q,falsas,esp){
+const L=CENAS[nome].map(b=>{const g=grau===2?b[8]:grau===1?b[7]:0,c=g?g:b.slice(0,4),x0=esp?1536-c[2]:c[0],x1=esp?1536-c[0]:c[2];return [x0,c[1],x1,c[3],g||esp?(x0+x1)/2:b[4],g?(c[1]+c[3])/2:b[5],b[6],g?grau:0]});
 const usa=[],vagas=new Set(L.keys());
 while(usa.length<q+falsas&&vagas.size){let m=null,nota=-1e9;for(const i of vagas){const d=Math.min(520,...usa.map(j=>Math.hypot(L[i][4]-L[j][4],L[i][5]-L[j][5])));const t=d-usa.filter(j=>L[j][6]===L[i][6]).length*45+Math.random()*(usa.length?130:900);if(t>nota){nota=t;m=i}}usa.push(m);vagas.delete(m)}
-const mist=shuffle(usa);usa.splice(0,usa.length,...mist);
-const certas=new Set(usa.slice(0,q));
-procura(n,id,nome,usa.map(i=>({i,ok:certas.has(i),b:L[i],src:ARQ(nome,i,L[i][7])})).sort((a,b)=>a.b[3]-b.b[3]),q,null);
+const certas=new Set(shuffle(usa).slice(0,q));
+return usa.map(i=>({i,ok:certas.has(i),b:L[i],src:ARQ(nome,i,L[i][7])})).sort((a,b)=>a.b[3]-b.b[3]);
 }
-function procura(n,id,nome,xs,q,nv){
-const vira=nv&&nv.v[3]?' vira':'',rosto=nv?`jg/uni7/rosto_${nome}.webp`:'jg/uni5/rosto.webp';
-tela(`Level ${n}`,`<div class="a-mundo"><div class="a-cena${vira}"><img class="a-fundo" src="jg/uni${nv?7:3}/${nome}.webp" alt="" draggable="false">${xs.map(o=>`<img class="a-uni ${o.ok||o.x?'':'outra c'+(o.i%3)}" src="${o.src}" alt="" draggable="false" style="left:${o.b[0]/15.36}%;top:${o.b[1]/10.24}%;width:${(o.b[2]-o.b[0])/15.36}%">`).join('')}</div></div><button class="a-lado e" aria-label="Left">‹</button><button class="a-lado d" aria-label="Right">›</button>`,()=>mapa('acha'),`<button class="a-dica a-zoom" aria-label="Zoom">🔍</button>`+conta(q,`<img src="${rosto}" alt="">`));
+
+/* ---------- fase surpresa (sem fim) e desafio do dia ---------- */
+/* d = dificuldade de 0 a 8: sobe quando ela acerta e desce quando erra muito; n = surpresas vencidas; dia = último desafio feito; dias = desafios feitos; ult = cenas recentes */
+const sup=()=>{const j=prog(),x=j.sup=j.sup||{};x.d=x.d||0;x.n=x.n||0;x.dias=x.dias||0;x.ult=x.ult||[];return x};
+const diaN=()=>{const h=new Date();return Math.floor(Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())/864e5)};
+/* por dificuldade: [certas, de outra cor, com outra fantasia] nos cenários cheios e [certas, de outra cor] nos outros */
+const DUROS=[[8,4,5],[9,4,6],[9,5,7],[10,5,8],[10,5,9],[10,6,10],[10,7,11],[10,8,12],[10,9,14]];
+const LEVES=[[7,4],[7,5],[8,5],[8,6],[9,6],[9,7],[10,7],[10,8],[10,9]];
+const nivelSup=()=>Math.max(0,Math.min(8,Math.floor(sup().d)));
+const novaCena=()=>{const x=sup(),cheia=!ORDEM2.includes(x.ult[0]),l=cheia?ORDEM2:ORDEM,fora=x.ult.filter(c=>l.includes(c)).slice(0,cheia?4:14);
+return {nome:rnd(l.filter(c=>!fora.includes(c))),esp:Math.random()<.5?1:0}};
+/* o do dia passa por todos os cenários antes de repetir */
+const cenaDoDia=()=>{const d=diaN(),t=[...ORDEM2,...ORDEM];return {nome:t[(d*7)%26],esp:Math.floor(d/26)%2}};
+function topoAcha(livre){const ab=livre>JOGOS.acha.n,x=sup(),feito=x.dia===diaN(),k=feito?((x.dias-1)%7)+1:x.dias%7;
+return `<div class="a-topo"><button class="a-esp${ab?'':' lock'}" data-e="sup" aria-label="Surprise"><i>${ab?'🎲':'🔒'}</i><span><b>Surprise</b><small>${x.n?'🏆 '+x.n:'✨'}</small></span></button><button class="a-esp dia${ab?'':' lock'}${feito?' feito':''}" data-e="dia" aria-label="Today"><i>${ab?feito?'✅':'🎁':'🔒'}</i><span><b>Today</b><small>${Array.from({length:7},(_,i)=>`<u class="${i<k?'ok':''}"></u>`).join('')}</small></span></button></div>`}
+function ligaTopo(livre){el.querySelectorAll('.a-esp').forEach(b=>b.onclick=()=>{
+if(livre<=JOGOS.acha.n){U.say("This level is locked. Finish the one before!");return}
+if(b.dataset.e==='dia'&&sup().dia===diaN()){U.say("See you tomorrow!");return}
+especial(b.dataset.e==='dia')});if(livre>JOGOS.acha.n)$('.j-mapa').scrollTop=0}
+function especial(dia){
+parar();const id=vivo;comClasse('j-acha');
+const x=sup(),d=nivelSup(),hoje=diaN(),{nome,esp}=dia?cenaDoDia():novaCena();
+const cheia=ORDEM2.includes(nome);let xs,q,nv=null;
+if(cheia){const v=[...DUROS[d],esp];nv={nome,v};xs=sorteia2(nome,v)}
+else{const vagos=CENAS[nome].length,c=Math.min(LEVES[d][0],vagos-4);xs=sorteia1(nome,2,c,Math.min(LEVES[d][1],vagos-c),esp)}
+q=xs.filter(o=>o.ok).length;
+if(!dia){x.ult=[nome,...x.ult].slice(0,20);U.save()}
+procura(0,id,nome,xs,q,nv,{esp,oi:dia?"Today is a special day!":"Surprise!",fim:stars=>{
+if(!dia)x.n++;x.d=Math.max(0,Math.min(8,x.d+(stars===3?.5:stars===2?.25:-.5)));
+const vale=dia&&x.dia!==hoje;let ganha=1;
+if(vale){x.dia=hoje;x.dias++;ganha=x.dias%7?5:15}
+U.addStar(ganha);U.bump({fun:15});U.conta('jogo');U.save();
+const k=((x.dias-1)%7)+1,c=document.createElement('div');c.className='j-fim';
+c.innerHTML=`<div class="j-card"><img src="${nv?`jg/uni7/p_${nome}.webp`:'uni/feliz.webp'}" alt=""><div class="j-stars">${'⭐'.repeat(stars)}</div>${dia?`<div class="a-sete">${Array.from({length:7},(_,i)=>`<u class="${i<k?'ok':''}">${i===6?'🎁':''}</u>`).join('')}</div>`:''}<h3>${vale?`🎁 +${ganha} ⭐`:stars===3?'Amazing!':'Great job!'}</h3><button class="btn" id="j-next">🎲 ${dia?'Surprise':'Play again'} ▶</button><button class="btn alt" id="j-map">Levels</button><button class="btn alt" id="j-sair">✕ Exit</button></div>`;
+el.appendChild(c);
+U.say((stars===3?'Three stars! Amazing!':stars===2?'Two stars! Great job!':'One star! You did it!')+(vale?' You got a present!':''));
+c.querySelector('#j-next').onclick=()=>especial(false);c.querySelector('#j-map').onclick=()=>mapa('acha');c.querySelector('#j-sair').onclick=fechar}});
+}
+function procura(n,id,nome,xs,q,nv,m){
+const vira=(nv?nv.v[3]:m&&m.esp)?' vira':'',rosto=nv?`jg/uni7/rosto_${nome}.webp`:'jg/uni5/rosto.webp';
+tela(m?'':`Level ${n}`,`<div class="a-mundo"><div class="a-cena${vira}"><img class="a-fundo" src="jg/uni${nv?7:3}/${nome}.webp" alt="" draggable="false">${xs.map(o=>`<img class="a-uni ${o.ok||o.x?'':'outra c'+(o.i%3)}" src="${o.src}" alt="" draggable="false" style="left:${o.b[0]/15.36}%;top:${o.b[1]/10.24}%;width:${(o.b[2]-o.b[0])/15.36}%">`).join('')}</div></div><button class="a-lado e" aria-label="Left">‹</button><button class="a-lado d" aria-label="Right">›</button>`,()=>mapa('acha'),`<button class="a-dica a-zoom" aria-label="Zoom">🔍</button>`+conta(q,`<img src="${rosto}" alt="">`));
 const mundo=$('.a-mundo'),cena=$('.a-cena'),imgs=[...el.querySelectorAll('.a-uni')];
 xs.forEach((o,k)=>o.e=imgs[k]);
 const lados=()=>{if(id!==vivo||!cena.isConnected)return;const m=mundo.scrollWidth-mundo.clientWidth;$('.a-lado.e').classList.toggle('on',m>4&&mundo.scrollLeft>8);$('.a-lado.d').classList.toggle('on',m>4&&mundo.scrollLeft<m-8)};
@@ -442,7 +483,7 @@ const aj=ajuda(id,()=>{const novo=!alvo||alvo.f;if(novo){alvo=rnd(xs.filter(o=>o
 const o=alvo;if(!zoom)aproxima(true);const fora=novo?.22:0,lado=()=>(Math.random()<.5?-1:1)*fora;
 mundo.scrollTo({left:o.b[4]/1536*cena.clientWidth-mundo.clientWidth*(.5+lado()),top:o.b[5]/1024*cena.clientHeight-mundo.clientHeight*(.5+lado()),behavior:'smooth'});
 if(novo)return .5;poe(o,'a-luz',3600);return 1});
-junto(mundo,id,n<JOGOS.acha.n?PROX(n+1):[]);
+junto(mundo,id,!m&&n<JOGOS.acha.n?PROX(n+1):[]);
 /* mostra antes quem é para procurar: a fantasia deste cenário */
 if(nv){const quem=()=>{if($('.a-quem'))return;const d=document.createElement('div');d.className='a-quem';d.innerHTML=`<img src="jg/uni7/p_${nome}.webp" alt="Uni">`;$('.j-body').appendChild(d);const sai=()=>{d.classList.add('foi');setTimeout(()=>d.remove(),400)};d.onclick=sai;setTimeout(sai,3000)};
 const c=document.createElement('button');c.className='a-cartao';c.setAttribute('aria-label','Find this Uni');c.innerHTML=`<img src="${rosto}" alt="">`;c.onclick=quem;$('.j-body').appendChild(c);ajusta();quem()}
@@ -450,16 +491,16 @@ cena.onclick=async e=>{if(fim)return;
 const r=cena.getBoundingClientRect(),s=1536/r.width,x=(e.clientX-r.left)*s,y=(e.clientY-r.top)*s,tol=22*s;
 /* o toque vale para a Uni mais perto do dedo */
 const o=xs.filter(o=>!o.f&&x>o.b[0]-tol&&x<o.b[2]+tol&&y>o.b[1]-tol&&y<o.b[3]+tol).sort((a,b)=>Math.hypot(x-a.b[4],y-a.b[5])-Math.hypot(x-b.b[4],y-b.b[5]))[0];
-if(!o){if((OUTROS[nome]||[]).some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])){U.say("That's not me! Look again!");return}
-const m=marca(x/15.36,y/10.24,4,'a-toque');cena.appendChild(m);setTimeout(()=>m.remove(),500);return}
+if(!o){const ox=m&&m.esp?1536-x:x;if((OUTROS[nome]||[]).some(b=>ox>b[0]&&ox<b[2]&&y>b[1]&&y<b[3])){U.say("That's not me! Look again!");return}
+const mt=marca(x/15.36,y/10.24,4,"a-toque");cena.appendChild(mt);setTimeout(()=>mt.remove(),500);return}
 if(!o.ok){erros++;U.chime(false);o.e.classList.add('nao');setTimeout(()=>o.e.classList.remove('nao'),500);
 if(o.x){const c=$('.a-cartao');c.classList.remove('olha');void c.offsetWidth;c.classList.add('olha')}
 U.say("That's not me! Look again!");return}
 o.f=true;k++;U.chime(true);poe(o,'a-achou');o.e.classList.add('viu');salta(o);el.querySelectorAll('.a-conta i')[k-1].classList.add('ok');
 if(k<q){U.say(k===1?"One! You found me!":cap(N[k-1])+'!');return}
-fim=true;await U.say(cap(N[k-1])+"! You found them all!");if(id!==vivo)return;venceu('acha',n,notaPorErros(Math.floor(erros/(nv?2:1)+aj.usos()*2)))};
+fim=true;await U.say(cap(N[k-1])+"! You found them all!");if(id!==vivo)return;const nota=notaPorErros(Math.floor(erros/(nv?2:1)+aj.usos()*2));m?m.fim(nota):venceu('acha',n,nota)};
 $('.a-fundo').onload=()=>{mundo.scrollLeft=(mundo.scrollWidth-mundo.clientWidth)/2;lados()};
-U.say(((FALA_CENA[nome]||'')+" Can you find me?").trim());
+U.say(((m?m.oi+' ':'')+(FALA_CENA[nome]||'')+" Can you find me?").trim());
 }
 /* do cenário mais simples para o mais cheio */
 const DIF_ORD=[1,4,3,2,8,5,7,6,10,9,16,12,13,11,15,14,20,17,19,18];

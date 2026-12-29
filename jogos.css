@@ -172,3 +172,18 @@
 
 /* celular em pé: sem espaço para o cartão; o contador quebra em linhas */
 @media (orientation:portrait) and (max-width:560px){#jogo .a-cartao{display:none}.j-acha .j-top{gap:6px;padding:12px 8px}.j-acha .a-conta{flex-wrap:wrap;max-width:112px}#jogo.j-acha .a-dica{margin-right:4px}}
+
+/* Find Uni: fase surpresa e desafio do dia */
+.a-topo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#jogo .a-esp{display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;padding:10px 12px;border-radius:28px;background:linear-gradient(120deg,#7b5cff,#ff5fb0);color:#fff;font-size:24px;box-shadow:0 6px 0 rgba(0,0,0,.25);touch-action:pan-y}
+#jogo .a-esp.dia{background:linear-gradient(120deg,#ffb52e,#ff6f91)}
+#jogo .a-esp.lock{background:#ffffff26;box-shadow:none;color:#ffffffb0}
+#jogo .a-esp.feito{background:linear-gradient(120deg,#2fbf8f,#4aa8ff)}
+.a-esp i{font-style:normal;font-size:42px;line-height:1}.a-esp span{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.a-esp small{display:flex;gap:4px;font-size:17px;font-weight:700}
+.a-esp u{width:12px;height:12px;border-radius:50%;background:#ffffff59}.a-esp u.ok{background:#fff36b}
+.a-sete{display:flex;gap:8px}.a-sete u{width:30px;height:30px;border-radius:50%;background:#e6e1f7;text-decoration:none;display:grid;place-items:center;font-size:17px}.a-sete u.ok{background:#ffc93c}
+@media (max-width:560px){.a-topo{gap:8px}#jogo .a-esp{font-size:17px;gap:7px;padding:8px 6px;min-height:76px}.a-esp i{font-size:30px}.a-esp u{width:8px;height:8px}.a-esp small{gap:3px;font-size:14px}.a-sete{gap:4px}.a-sete u{width:24px;height:24px;font-size:13px}}
+/* em pé: as Unis a encontrar em duas linhas, para não empurrar a lupa para baixo do cartão */
+@media (orientation:portrait) and (min-width:561px){.j-acha .a-conta{display:grid;grid-template-columns:repeat(5,auto);flex:none;gap:2px 4px}}
+#jogo .j-card h3 img,#jogo .j-card .btn img,#jogo .a-sete img{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}
+#jogo .a-sete u{position:relative}#jogo .a-sete img{width:22px;height:22px}
