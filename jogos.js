@@ -424,10 +424,9 @@ const certas=new Set(shuffle(usa).slice(0,q));
 return usa.map(i=>({i,ok:certas.has(i),b:L[i],src:ARQ(nome,i,L[i][7])})).sort((a,b)=>a.b[3]-b.b[3]);
 }
 
-/* ---------- fase surpresa (sem fim) e desafio do dia ---------- */
-/* d = dificuldade de 0 a 8: sobe quando ela acerta e desce quando erra muito; n = surpresas vencidas; dia = último desafio feito; dias = desafios feitos; ult = cenas recentes */
-const sup=()=>{const j=prog(),x=j.sup=j.sup||{};x.d=x.d||0;x.n=x.n||0;x.dias=x.dias||0;x.ult=x.ult||[];if(x.d1==null)x.d1=x.d;return x};
-const diaN=()=>{const h=new Date();return Math.floor(Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())/864e5)};
+/* ---------- fase surpresa (sem fim) ---------- */
+/* d = dificuldade de 0 a 8: sobe quando ela acerta e desce quando erra muito; n = surpresas vencidas; ult = cenas recentes */
+const sup=()=>{const j=prog(),x=j.sup=j.sup||{};x.d=x.d||0;x.n=x.n||0;x.ult=x.ult||[];if(x.d1==null)x.d1=x.d;return x};
 /* por dificuldade: [certas, de outra cor, com outra fantasia] nos cenários cheios e [certas, de outra cor] nos outros */
 const DUROS=[[8,4,5],[9,4,6],[9,5,7],[10,5,8],[10,5,9],[10,6,10],[10,7,11],[10,8,12],[10,9,14]];
 const LEVES=[[7,4],[7,5],[8,5],[8,6],[9,6],[9,7],[10,7],[10,8],[10,9]];
@@ -440,36 +439,31 @@ const livreA=()=>{const f=prog().acha||{};let l=1;while(f[l])l++;return l};
 const listaDo=nv=>nv===1?ORDEM:[...ORDEM2,...ORDEM3.filter((_,i)=>livreA()>97+i)];
 const novaCena=nv=>{const l=listaDo(nv),fora=sup().ult.filter(c=>l.includes(c)).slice(0,Math.floor(l.length*.65));
 return {nome:rnd(l.filter(c=>!fora.includes(c))),esp:Math.random()<.5?1:0}};
-/* o do dia passa por todos os cenários do nível antes de repetir */
-const cenaDoDia=nv=>{const d=diaN(),t=listaDo(nv);return {nome:t[d%t.length],esp:Math.floor(d/t.length)%2}};
-function topoAcha(livre,feitas){const ab=abre(abaA,livre),x=sup(),feito=x.dia===diaN(),k=feito?((x.dias-1)%7)+1:x.dias%7;
+function topoAcha(livre,feitas){const ab=abre(abaA,livre),x=sup();
 const n=(de,ate)=>{let c=0;for(let i=de;i<=ate;i++)if(feitas[i])c++;return c},aba=(k,rosto,f,tot,ok)=>`<button class="a-aba${abaA===k?' on':''}${ok?'':' lock'}" data-k="${k}" aria-label="Level ${k}"><img src="${rosto}" alt=""><span><b>Level ${k}</b><small><i style="width:${f/tot*100}%"></i></small></span>${ok?'':'<em>🔒</em>'}</button>`;
-return `<div class="a-topo">${aba(1,'jg/uni5/rosto.webp',n(1,60),60,true)}${aba(2,'jg/uni8/rosto_piratas.webp',n(61,132),72,livre>60)}<button class="a-esp${ab?'':' lock'}" data-e="sup" aria-label="Surprise"><i>${ab?'🎲':'🔒'}</i><span><b>Surprise</b><small>${x.n?'🏆 '+x.n:'✨'}</small></span></button><button class="a-esp dia${ab?'':' lock'}${feito?' feito':''}" data-e="dia" aria-label="Today"><i>${ab?feito?'✅':'🎁':'🔒'}</i><span><b>Today</b><small>${Array.from({length:7},(_,i)=>`<u class="${i<k?'ok':''}"></u>`).join('')}</small></span></button></div>`}
+return `<div class="a-topo">${aba(1,'jg/uni5/rosto.webp',n(1,60),60,true)}${aba(2,'jg/uni8/rosto_piratas.webp',n(61,132),72,livre>60)}<button class="a-esp${ab?'':' lock'}" aria-label="Surprise"><i>${ab?'🎲':'🔒'}</i><span><b>Surprise</b><small>${x.n?'🏆 '+x.n:'✨'}</small></span></button></div>`}
 function ligaTopo(livre){
 el.querySelectorAll('.a-aba').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===2&&livre<=60){U.say("This level is locked. Finish the one before!");return}
 abaA=k;mapa('acha');U.say(k===1?'Level one!':'Level two!')});
 el.querySelectorAll('.a-esp').forEach(b=>b.onclick=()=>{
 if(!abre(abaA,livre)){U.say("This level is locked. Finish the one before!");return}
-if(b.dataset.e==='dia'&&sup().dia===diaN()){U.say("See you tomorrow!");return}
-especial(b.dataset.e==='dia',abaA)});if(abre(abaA,livre)&&(livre>JOGOS.acha.n||abaA===1))$('.j-mapa').scrollTop=0}
-function especial(dia,nivel){
+especial(abaA)});if(abre(abaA,livre)&&(livre>JOGOS.acha.n||abaA===1))$('.j-mapa').scrollTop=0}
+function especial(nivel){
 parar();const id=vivo;comClasse('j-acha');
-abaA=nivel;const x=sup(),d=nivelSup(nivel),hoje=diaN(),{nome,esp}=dia?cenaDoDia(nivel):novaCena(nivel);
+abaA=nivel;const x=sup(),d=nivelSup(nivel),{nome,esp}=novaCena(nivel);
 const cheia=nivel===2;let xs,q,nv=null;
 if(cheia){const v=[...DUROS[d],esp];nv={nome,v};xs=sorteia2(nome,v)}
 else{const vagos=CENAS[nome].length,c=Math.min(LEVES[d][0],vagos-4);xs=sorteia1(nome,2,c,Math.min(LEVES[d][1],vagos-c),esp)}
 q=xs.filter(o=>o.ok).length;
-if(!dia){x.ult=[nome,...x.ult].slice(0,40);U.save()}
-procura(0,id,nome,xs,q,nv,{esp,oi:dia?"Today is a special day!":"Surprise!",fim:stars=>{
-if(!dia)x.n++;const qd=nivel===1?'d1':'d';x[qd]=Math.max(0,Math.min(8,x[qd]+(stars===3?.5:stars===2?.25:-.5)));
-const vale=dia&&x.dia!==hoje;let ganha=1;
-if(vale){x.dia=hoje;x.dias++;ganha=x.dias%7?5:15}
-U.addStar(ganha);U.bump({fun:15});U.conta('jogo');U.save();
-const k=((x.dias-1)%7)+1,c=document.createElement('div');c.className='j-fim';
-c.innerHTML=`<div class="j-card"><img src="${nv?`${J2(nome)}p_${nome}.webp`:'uni/feliz.webp'}" alt=""><div class="j-stars">${'⭐'.repeat(stars)}</div>${dia?`<div class="a-sete">${Array.from({length:7},(_,i)=>`<u class="${i<k?'ok':''}">${i===6?'🎁':''}</u>`).join('')}</div>`:''}<h3>${vale?`🎁 +${ganha} ⭐`:stars===3?'Amazing!':'Great job!'}</h3><button class="btn" id="j-next">🎲 ${dia?'Surprise':'Play again'} ▶</button><button class="btn alt" id="j-map">Levels</button><button class="btn alt" id="j-sair">✕ Exit</button></div>`;
+x.ult=[nome,...x.ult].slice(0,40);U.save();
+procura(0,id,nome,xs,q,nv,{esp,oi:"Surprise!",fim:stars=>{
+x.n++;const qd=nivel===1?'d1':'d';x[qd]=Math.max(0,Math.min(8,x[qd]+(stars===3?.5:stars===2?.25:-.5)));
+U.addStar(1);U.bump({fun:15});U.conta('jogo');U.save();
+const c=document.createElement('div');c.className='j-fim';
+c.innerHTML=`<div class="j-card"><img src="${nv?`${J2(nome)}p_${nome}.webp`:'uni/feliz.webp'}" alt=""><div class="j-stars">${'⭐'.repeat(stars)}</div><h3>${stars===3?'Amazing!':'Great job!'}</h3><button class="btn" id="j-next">🎲 Play again ▶</button><button class="btn alt" id="j-map">Levels</button><button class="btn alt" id="j-sair">✕ Exit</button></div>`;
 el.appendChild(c);
-U.say((stars===3?'Three stars! Amazing!':stars===2?'Two stars! Great job!':'One star! You did it!')+(vale?' You got a present!':''));
-c.querySelector('#j-next').onclick=()=>especial(false,nivel);c.querySelector('#j-map').onclick=()=>mapa('acha');c.querySelector('#j-sair').onclick=fechar}});
+U.say((stars===3?'Three stars! Amazing!':stars===2?'Two stars! Great job!':'One star! You did it!'));
+c.querySelector('#j-next').onclick=()=>especial(nivel);c.querySelector('#j-map').onclick=()=>mapa('acha');c.querySelector('#j-sair').onclick=fechar}});
 }
 function procura(n,id,nome,xs,q,nv,m){
 const vira=(nv?nv.v[3]:m&&m.esp)?' vira':'',rosto=nv?`${J2(nome)}rosto_${nome}.webp`:'jg/uni5/rosto.webp';
