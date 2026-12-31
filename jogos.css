@@ -187,3 +187,14 @@
 @media (orientation:portrait) and (min-width:561px){.j-acha .a-conta{display:grid;grid-template-columns:repeat(5,auto);flex:none;gap:2px 4px}}
 #jogo .j-card h3 img,#jogo .j-card .btn img,#jogo .a-sete img{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}
 #jogo .a-sete u{position:relative}#jogo .a-sete img{width:22px;height:22px}
+
+/* Find Uni em dois níveis */
+#jogo .a-aba{position:relative;display:flex;align-items:center;gap:12px;min-height:84px;padding:8px 16px;border-radius:28px;background:#ffffff26;color:#fff;font-size:24px;touch-action:pan-y}
+#jogo .a-aba.on{background:#fff;color:#3b2163;box-shadow:0 0 0 5px #ffe14d}
+.a-aba img{width:62px;height:62px;object-fit:contain}.a-aba.lock img{opacity:.45}
+.a-aba span{flex:1;display:flex;flex-direction:column;gap:7px;align-items:stretch;text-align:left}
+.a-aba small{display:block;height:10px;border-radius:9px;background:#b9a8e6;overflow:hidden}.a-aba small i{display:block;height:100%;background:#2fbf8f;border-radius:9px}
+.a-aba em{font-style:normal;font-size:26px}
+@media (max-width:560px){#jogo .a-aba{font-size:17px;gap:7px;padding:6px 10px;min-height:66px}.a-aba img{width:42px;height:42px}.a-aba em{font-size:18px}}
+#jogo.j-acha .a-dica{flex:none}
+@media (orientation:landscape){.j-acha .a-conta i:first-child:nth-last-child(n+10),.j-acha .a-conta i:first-child:nth-last-child(n+10)~i{font-size:clamp(14px,4.3vh,28px)}}
