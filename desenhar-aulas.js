@@ -78,10 +78,26 @@ const AULAS=[
 ['Draw two round eyes and a smile.',[c(168,112,17),p(168,112,7),c(232,112,17),p(232,112,7),'M172 146Q200 168 228 146']],
 ['Draw a heart in the middle.',['M200 272C166 250 168 216 186 218Q196 219 200 232Q204 219 214 218C232 216 234 250 200 272']]]}
 ].map(a=>({q:a.q||'a',...a,p:a.p.map(([f,t])=>({f,t:t.map(x=>typeof x==='string'?{d:x}:x)}))}));
-/* aquecimento: um risco só, bem curto. Muda de aula para aula. */
-const AQUECE=[
-["Let's draw waves!",'M20 120Q50 60 80 120T140 120T200 120T260 120T320 120T380 120'],
-["Let's draw loops!",'M20 140C120 140 110 60 75 60C40 60 40 140 125 140C205 140 195 60 160 60C125 60 125 140 210 140C290 140 280 60 245 60C210 60 210 140 295 140C375 140 365 60 330 60C295 60 295 140 380 140'],
-["Let's draw mountains!",'M20 140L65 60L110 140L155 60L200 140L245 60L290 140L335 60L380 140']];
-window.DESENHAR={NIVEIS,AULAS,AQUECE};
+/* folha de linhas e formas: vem antes dos desenhos e muda a cada vez. y = altura da linha na folha; x = centro da forma, na parte de baixo */
+const liga=l=>'M'+l.map(q=>q.join(' ')).join('L');
+const LINHAS=[
+["Let's draw a long line!",y=>`M25 ${y}H375`],
+["Let's draw waves!",y=>`M25 ${y}Q54 ${y-44} 83 ${y}T141 ${y}T199 ${y}T257 ${y}T315 ${y}T373 ${y}`],
+["Let's draw mountains!",y=>liga([0,1,2,3,4,5,6,7,8].map(i=>[25+i*43.75,i%2?y-24:y+20]))],
+["Let's draw little hills!",y=>'M25 '+(y+18)+[0,1,2,3,4].map(i=>`A35 38 0 0 1 ${95+i*70} ${y+18}`).join('')],
+["Let's draw a castle wall!",y=>`M25 ${y+18}`+[0,1,2,3].map(i=>`V${y-20}H${75+i*100}`+(i<3?`V${y+18}H${125+i*100}`:`V${y+18}`)).join('')],
+["Let's draw loops!",y=>{let d='';for(let i=0;i<=160;i++){const a=i/160*8*Math.PI;d+=(i?'L':'M')+(48+i/160*304-26*Math.sin(a)).toFixed(1)+' '+(y+23*Math.cos(a)).toFixed(1)}return d}]];
+const FORMAS=[
+["Let's draw a circle!",x=>c(x,308,46)],
+["Let's draw a square!",x=>ret(x-43,265,86,86)],
+["Let's draw a triangle!",x=>`M${x} 260L${x+50} 350H${x-50}Z`],
+["Let's draw a heart!",x=>`M${x} 352C${x-72} 306 ${x-52} 256 ${x-24} 262Q${x-6} 265 ${x} 284Q${x+6} 265 ${x+24} 262C${x+52} 256 ${x+72} 306 ${x} 352`],
+["Let's draw a star!",x=>liga([...Array(10).keys()].map(i=>{const a=(i*36-90)*Math.PI/180,r=i%2?22:52;return [(x+r*Math.cos(a)).toFixed(1),(310+r*Math.sin(a)).toFixed(1)]}))+'Z'],
+["Let's draw a spiral!",x=>{let d='';for(let i=0;i<=100;i++){const k=i/100,a=k*5.5*Math.PI;d+=(i?'L':'M')+(x+(3+47*k)*Math.cos(a)).toFixed(1)+' '+(308+(3+47*k)*Math.sin(a)).toFixed(1)}return d}],
+["Let's draw a moon!",x=>`M${x+14} 262A47 47 0 1 0 ${x+44} 332A40 40 0 0 1 ${x+14} 262`],
+["Let's draw a diamond!",x=>`M${x} 256L${x+42} 308L${x} 360L${x-42} 308Z`]];
+const tres=l=>l.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(v=>v[1]);
+const monta=(l,f)=>({id:'linhas',p:[...l.map(([fala,d],i)=>({f:fala,t:[{d:d([52,122,192][i])}]})),...f.map(([fala,d],i)=>({f:fala,t:[{d:d([75,200,325][i])}]}))]});
+const TREINO=()=>monta(tres(LINHAS),tres(FORMAS)),EXEMPLO=monta([LINHAS[1],LINHAS[5],LINHAS[2]],[FORMAS[0],FORMAS[3],FORMAS[4]]);
+window.DESENHAR={NIVEIS,AULAS,LINHAS,FORMAS,TREINO,EXEMPLO};
 })();

@@ -102,3 +102,7 @@
 }
 /* touca com pompom: a Uni diminui um pouquinho para o pompom não ficar atrás do balão */
 body:not(.espelho) #stage #roupa.alto{scale:.86;transform-origin:50% 100%}
+
+/* linhas e formas */
+.ds-faixa{display:block;width:100%;height:clamp(84px,17vh,130px);background:#fffefb;border:2px solid #e6e0fb;border-radius:22px;padding:10px 14px;cursor:pointer}
+.ds-faixa.vez{border-color:#ffc93c}
