@@ -96,7 +96,7 @@ function grande(){
 if(!yt)return;mini=false;sobre=true;box.className='on';tela();
 }
 /* quem ouve ou fala mais alto que a música: nas histórias, na dança, no Move e no microfone ela espera quietinha */
-const precisaSilencio=()=>!!document.querySelector('#aula.on,#pc.on,.au-prog,.pc-menu,#danca.on,#mover.on,#micarea .mic.on');
+const precisaSilencio=()=>!!document.querySelector('#aula.on,#pc.on,#desenhar.on,.au-prog,.pc-menu,#danca.on,#mover.on,#micarea .mic.on');
 function convive(){
 const q=mini&&precisaSilencio(),st=estado();
 if(q!==calado){calado=q;box.classList.toggle('cala',q);if(q)tocava=st!==2;else if(tocava)yt.playVideo()}

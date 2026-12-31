@@ -6,7 +6,7 @@ const limiteMin=()=>Math.max(5,Math.min(180,+S().limMin||30));
 const hoje=()=>new Date().toDateString();
 function uso(){const s=S();if(!s.uso||s.uso.d!==hoje())s.uso={d:hoje(),sec:0,extra:0,aviso:0,livre:0};return s.uso}
 const escondido=()=>getComputedStyle(q('#splash')).display!=='none'||!!q('.modal.open');
-const ocupado=()=>!!q('#aula.on,#danca.on,#clipes.on,#jogo.on,#pc.on');
+const ocupado=()=>!!q('#aula.on,#danca.on,#clipes.on,#jogo.on,#pc.on,#desenhar.on');
 
 /* ---------- campos na Área dos pais ---------- */
 const salvar=q('#s-save');
@@ -50,7 +50,7 @@ U().save();conferir();
 };
 function dormir(){
 if(sono.classList.contains('on'))return;window.Clipes&&Clipes.fechar();
-window.Aprender&&Aprender.fechar();window.Danca&&Danca.fechar();window.Care&&Care.close&&Care.close();
+window.Aprender&&Aprender.fechar();window.Danca&&Danca.fechar();window.Desenhar&&Desenhar.fechar();window.Care&&Care.close&&Care.close();
 q('#jogo')&&q('#jogo').classList.remove('on');q('#menu').classList.remove('open');tiraDedo();
 const h=new Date().getHours(),noite=h>=19||h<6;
 sono.querySelector('h2').textContent=noite?'Good night!':'Time to rest!';sono.querySelector('p').textContent=noite?'See you tomorrow!':'See you later!';
@@ -72,7 +72,7 @@ if((ocupado()||window.Clipes&&Clipes.ouvindo())&&falta>-180)return;
 dormir();
 }
 setInterval(()=>{
-if(!document.hidden&&!escondido()&&!sono.classList.contains('on')){uso().sec+=5;U().save()}
+if(!document.hidden&&!escondido()&&!sono.classList.contains('on')&&!(window.Desenhar&&Desenhar.noPapel())){uso().sec+=5;U().save()}
 conferir();
 },5000);
 q('#start').addEventListener('click',()=>setTimeout(conferir,300));
@@ -86,6 +86,7 @@ wear:['#panel .item',"Tap the clothes to dress me up!"],
 paint:['#panel .tb.on',"Choose a tool and paint!"],
 daily:['#panel .item',"Pick something to do together!"],
 play:['#panel .item',"Choose a game!"],
+draw:['#panel .au-hero',"Tap a drawing to start!"],
 write:['#panel .c-magica',"Press any key!"],
 barras:['#bars',"These show what I need. Tap one to help me!"],
 menu:['#nav .nb[data-tab="eat"]',"These buttons take you to new places!"]

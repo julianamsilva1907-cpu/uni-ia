@@ -249,7 +249,7 @@ let ultimo_='';
 let need=null,asked=Date.now();
 /* com música tocando ela não pede nada */
 const musica=()=>!!(window.Clipes&&Clipes.ouvindo());
-const ocupado=()=>!!cur||musica()||!!document.querySelector('#aula.on,#danca.on,#jogo.on,#pc.on,#limite.on')||['learn','paint'].includes(U.tab());
+const ocupado=()=>!!cur||musica()||!!document.querySelector('#aula.on,#danca.on,#jogo.on,#pc.on,#desenhar.on,#limite.on')||['learn','paint'].includes(U.tab());
 window.Care.ocupado=ocupado;
 /* a limpeza se reveza: o banho é só um a cada cinco pedidos */
 const ORDEM=['hands','teeth','hands','teeth','bath'],vezLimpa=()=>(U.S().cl||0)%5;
